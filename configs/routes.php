@@ -1,3 +1,3 @@
 <?php
-    $routes['default_controller'] = 'home';
+    $routes['default_controller'] = 'dashboard';
     $routes['default_action'] = 'index';
