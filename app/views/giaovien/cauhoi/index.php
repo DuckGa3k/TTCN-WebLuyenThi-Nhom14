@@ -15,12 +15,11 @@
             ?>
                 <div class="option-item" style="margin-bottom: 5px;">
                     <strong><?php echo $labels[$index] ?? ($index + 1); ?>.</strong> 
-                    <?php echo $option['Noidung']; ?>
+                    <span <?php if($option['Ladapandung']) echo "style='color: green; font-weight: bold;'" ?>><?php echo $option['Noidung']; ?></span>
                 </div>
             <?php endforeach; ?>
         </div>
-
-        <div class="solution" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #ccc; color: #d9534f;">
+        <div class="solution" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #ccc; color: #000000;">
             <details>
                 <summary>Xem lời giải mẫu (LaTeX)</summary>
                 <p><?php echo $cau_hoi['Loigiai']; ?></p>
