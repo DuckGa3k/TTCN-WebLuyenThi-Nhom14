@@ -15,7 +15,7 @@
             $url = trim($url,"/");
             $handleUrl = $url;
             if(empty($routes)){
-                return;
+                return $handleUrl;
             }
             // Kiểm tra danh sách các định tuyến trong $routes
             foreach($routes as $key=>$value){

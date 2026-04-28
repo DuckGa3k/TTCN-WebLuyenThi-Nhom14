@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title??"Không tồn tại"?></title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/bootstrap.css">
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/font.css">
     <?php
