@@ -14,14 +14,23 @@
             foreach($cau_hoi['Luachon'] as $index => $option): 
             ?>
                 <div class="option-item" style="margin-bottom: 5px;">
-                    <strong><?php echo $labels[$index] ?? ($index + 1); ?>.</strong> 
+                    <strong><?php 
+                        switch($cau_hoi['Dangcauhoi']){
+                            case "Trắc nghiệm": echo ($labels[$index]  ?? ($index + 1)) . "."; break;
+                            case "Nhận định": echo (strtolower($labels[$index])  ?? ($index + 1)) . "."; break;
+                            case "Điền đáp án": echo "Đáp án:";
+                        }
+                    ?></strong> 
                     <span <?php if($option['Ladapandung']) echo "style='color: green; font-weight: bold;'" ?>><?php echo $option['Noidung']; ?></span>
                 </div>
             <?php endforeach; ?>
         </div>
         <div class="solution" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed #ccc; color: #000000;">
             <details>
-                <summary>Xem lời giải mẫu (LaTeX)</summary>
+                <summary>Xem lời giải mẫu (LaTeX hoặc ảnh)</summary>
+                <?php if(!empty($cau_hoi['HinhanhLoigiai'])): ?>
+                    <img src="<?php echo _WEB_ROOT . "/" . $cau_hoi['HinhanhLoigiai']; ?>" style="max-width: 600px; display: block; margin: 10px 0;">
+                <?php endif; ?>
                 <p><?php echo $cau_hoi['Loigiai']; ?></p>
             </details>
         </div>
