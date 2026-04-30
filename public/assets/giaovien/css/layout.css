@@ -1,0 +1,7 @@
+/* Đảm bảo page-content-wrapper là một Flex Container theo chiều dọc */
+#page-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Chiều cao tối thiểu bằng màn hình */
+}
+

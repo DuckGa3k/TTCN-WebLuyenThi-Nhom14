@@ -1,0 +1,40 @@
+#sidebar-wrapper{
+    max-width: 100px;
+    min-height: 100vh;
+    color: white;
+    transition: margin 0.5s;
+    border-radius: 0 0 5px 0;
+}
+.separate-line{
+    width: 80%;
+    height: 1px;
+}
+.sidebar-content-item{
+    border-radius: 5px;
+}
+.sidebar-content-item:hover{
+    background-color: #32383e; /* Giữ nguyên nền dark */
+    filter: brightness(1.2);    /* Tự động làm sáng lên 20% */
+    transition: 0.3s;
+    cursor: pointer;
+}
+.sidebar-toggled{
+    margin-left: -100px;
+}
+@media screen and (min-width:576px) {
+    #sidebar-wrapper{
+        max-width: 150px;
+    }
+    .sidebar-toggled{
+        margin-left: -150px;
+    }
+}
+@media screen and (min-width:768px) {
+    #sidebar-wrapper{
+        max-width: 250px;
+        width: 250px;
+    }
+    .sidebar-toggled{
+        margin-left: -250px;
+    }
+}

@@ -4,9 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $title??"Không tồn tại"?></title>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Thư viện JS được load ở đầu trước khi trang được render -->
+    <?php
+        if(isset($special_link)){
+            foreach($special_link as $link){
+                echo $link;
+            }
+        }
+    ?>
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/bootstrap.css">
     <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/font.css">
+    <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/sidebar.css">
+    <link rel="stylesheet" href="<?php echo _WEB_ROOT; ?>/public/assets/giaovien/css/layout.css">
     <?php
         if(isset($css_cdn)){
             foreach($css_cdn as $link){
@@ -26,14 +35,22 @@
 </head>
 <body>
     <!-- Do file này sẽ được hiển thị trong class Controller nên có thể dùng $this->render() -->
-    <?php $this->render("giaovien/blocks/header") ?>
+    
+    <div class="d-flex" id="wrapper">
+        <?php $this->render("giaovien/blocks/sidebar") ?>
+        <div id="page-content-wrapper" class="w-100">
+            <?php 
+                $this->render("giaovien/blocks/header", $sub_content??[]);
+                $this->render("giaovien/" . ($content??"trangchu/index"), $sub_content??[]); 
+                $this->render("giaovien/blocks/footer");
+            ?>
+        </div>
+    </div>
      <!-- $sub_content ở đây thực chất là 1 biến mảng sau khi extract($data)
       Còn $content xác định xem file nào sẽ được mở -->
-    <?php 
-        $this->render("giaovien/" . $content, $sub_content) 
-    ?>
-    <?php $this->render("giaovien/blocks/footer") ?>
+    
     <script src="<?php echo _WEB_ROOT . "/public/assets/giaovien/js/bootstrap.bundle.js" ?>"></script>
+    <script src="<?php echo _WEB_ROOT . "/public/assets/giaovien/js/sidebar.js" ?>"></script>
     <?php
         if(isset($js_cdn)){
             foreach($js_cdn as $link){
