@@ -6,7 +6,7 @@
     <div id="sidebar-content" class="d-flex flex-column">
         <a href="#" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-home fa-fw me-2"></i>Trang chủ</a>
         <a href="#" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-file-alt fa-fw me-2"></i>Đề thi</a>
-        <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-question-circle fa-fw me-2"></i>Câu hỏi</a>
+        <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-question-circle fa-fw me-2"></i>Ngân hàng câu hỏi</a>
     <!--<li class=" mb-2 "> -->
         <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-chalkboard-teacher fa-fw me-2"></i>Lớp học</a>
     </div>
