@@ -1,0 +1,95 @@
+<!-- <?php print_r($pagination_info??""); ?> -->
+<?php 
+  if(!isset($duoc_giang_day)){
+    exit;
+  }
+  if($duoc_giang_day === false){ 
+    echo "<p class='mt-2 fs-3 fw-bold text-center'>Thầy/Cô không có quyền truy cập lớp không được phân công giảng dạy</p>"; 
+    exit;
+  }
+  if(!isset($dsHocVien)){ 
+    echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>"; 
+    exit;
+  }
+  if(empty($dsHocVien)){ 
+    echo "<p class='mt-2 fs-3 fw-bold text-center'>Lớp học chưa có học viên nào</p>"; 
+    exit;
+  }
+?>
+<form action="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>" method="GET" class="input-group my-3 mx-auto w-50">
+  <input type="search" class="form-control" name="ten-hoc-vien" placeholder="Tìm kiếm học viên theo tên...">
+  <button type="submit" class="btn btn-outline-success">Tìm kiếm</button>
+</form>
+<table id="table-hoc-vien" class="table table-bordered mx-auto mt-2 text-center">
+  <thead>
+    <tr>
+      <th scope="col">STT</th>
+      <th scope="col">Họ tên</th>
+      <th scope="col">Giới tính</th>
+      <th scope="col">Email</th>
+      <th scope="col">SĐT</th>
+      <th scope="col">Ngày sinh</th>
+      <th scope="col">Ngày tham gia</th>
+      <th scope="col">Trạng thái</th>
+      <th scope="col">Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <?php 
+      // Xác định giá trị của cột STT
+      $trang_hien_tai = $pagination_info['trang_hien_tai']??1;;
+      $so_ban_ghi_moi_trang = $pagination_info['so_ban_ghi_moi_trang']??5;
+      $so_trang = $pagination_info['so_trang']??1;
+      $i = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
+    ?>
+    <?php 
+      foreach($dsHocVien as $hocvien){ ?>
+    <tr>
+      <th scope="row"><?php echo $i; ?></th>
+      <td scope="row"><?php echo $hocvien['Hoten']??""; ?></td>
+      <td scope="row"><?php echo $hocvien['Gioitinh']??""; ?></td>
+      <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo $hocvien['Email']??""; ?></td>
+      <td scope="row"><?php echo $hocvien['SDT']??""; ?></td>
+      <td scope="row"><?php echo isset($hocvien['Ngaysinh'])?date("d/m/Y", strtotime($hocvien['Ngaysinh'])):""; ?></td>
+      <td scope="row"><?php echo isset($hocvien['Ngaythamgia'])?date("d/m/Y", strtotime($hocvien['Ngaythamgia'])):""; ?></td>
+      <?php 
+          $bg = "";
+          if($hocvien['Trangthai'] == 'Đang hoạt động') 
+              $bg = "bg-success"; 
+          else 
+              $bg = "bg-danger"; 
+      ?>
+      <td scope="row"><span class="badge bg-opacity-10 text-white <?php echo $bg; ?>">
+          <?php echo $hocvien['Trangthai']; ?></span>
+      </td>
+      <td scope="row" style="max-width: 50px;"><button class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i><span class="d-none d-xl-inline">Thống kê</span></button></td>
+    </tr>
+    <?php $i++; } ?>
+  </tbody>
+</table>
+<div id="my-pagination" class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>?page=1" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-left fs-3"></i></a>
+    <!-- chặn tương tác khi ở trang đầu -->
+  <?php if ($trang_hien_tai <= 1) { ?>
+      <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
+          rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
+  <?php }else{ ?>
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . ($trang_hien_tai - 1); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
+  <?php } ?>
+  <?php for ($i = 1; $i <= $so_trang; $i++) { ?>
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . $i; ?>" class="pagination-item d-none p-1 px-3 
+          border border-secondary rounded fs-4 text-dark text-decoration-none"><?php echo $i; ?></a>
+  <?php } ?>
+  <!-- chặn tương tác khi ở trang cuối -->
+  <?php if ($trang_hien_tai >= $so_trang) { ?>
+      <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
+          rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
+  <?php }else{ ?>
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . ($trang_hien_tai + 1); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
+  <?php } ?>
+  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>?page=<?php echo $so_trang; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+          border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
+</div>
