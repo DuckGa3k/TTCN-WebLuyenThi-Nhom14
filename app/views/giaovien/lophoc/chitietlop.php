@@ -11,14 +11,12 @@
     echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>"; 
     exit;
   }
-  if(empty($dsHocVien)){ 
-    echo "<p class='mt-2 fs-3 fw-bold text-center'>Lớp học chưa có học viên nào</p>"; 
-    exit;
-  }
+  $malop = $ma_lop??1; //nếu nhận được giá trị malop từ controller thì gán, ngược lại để bằng 1
 ?>
-<form action="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>" method="GET" class="input-group my-3 mx-auto w-50">
+<form action="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop; ?>" method="GET" class="input-group my-3 mx-auto w-50">
   <input type="search" class="form-control" name="ten-hoc-vien" placeholder="Tìm kiếm học viên theo tên...">
   <button type="submit" class="btn btn-outline-success">Tìm kiếm</button>
+  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop; ?>" class="btn btn-outline-secondary">Reset</a>
 </form>
 <table id="table-hoc-vien" class="table table-bordered mx-auto mt-2 text-center">
   <thead>
@@ -67,19 +65,26 @@
     <?php $i++; } ?>
   </tbody>
 </table>
+<?php 
+  //Dùng để giữ lại thông tin về điều kiện tìm kiếm khi chuyển trang
+  $params = $_GET;
+  unset($params['page']);
+  $query_string = http_build_query($params);
+  $search_string = !empty($query_string)?("&" . $query_string):""; //nếu ko tìm kiếm gì thì ko nối thêm gì vào URL 
+ ?>
 <div id="my-pagination" class="d-flex flex-wrap justify-content-center gap-3 mb-3">
-  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>?page=1" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+  <a href="<?php echo (_WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop . "?page=1" . $search_string); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-left fs-3"></i></a>
     <!-- chặn tương tác khi ở trang đầu -->
   <?php if ($trang_hien_tai <= 1) { ?>
       <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
           rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
   <?php }else{ ?>
-      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . ($trang_hien_tai - 1); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop . "?page=" . ($trang_hien_tai - 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-left fs-3"></i></a>
   <?php } ?>
   <?php for ($i = 1; $i <= $so_trang; $i++) { ?>
-      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . $i; ?>" class="pagination-item d-none p-1 px-3 
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop . "?page=" . $i . $search_string; ?>" class="pagination-item d-none p-1 px-3 
           border border-secondary rounded fs-4 text-dark text-decoration-none"><?php echo $i; ?></a>
   <?php } ?>
   <!-- chặn tương tác khi ở trang cuối -->
@@ -87,9 +92,9 @@
       <a class="disabled-pagination-item p-2 px-3 d-flex align-items-center border border-secondary
           rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
   <?php }else{ ?>
-      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1) . "?page=" . ($trang_hien_tai + 1); ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+      <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop . "?page=" . ($trang_hien_tai + 1) . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-right fs-3"></i></a>
   <?php } ?>
-  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . ($ma_lop??1); ?>?page=<?php echo $so_trang; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
+  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop .  "?page=" . $so_trang . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
 </div>
