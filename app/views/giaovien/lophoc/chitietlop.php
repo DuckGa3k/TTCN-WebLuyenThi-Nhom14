@@ -28,7 +28,7 @@ class="input-group my-3 mx-auto w-75">
   <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop; ?>" class="btn btn-outline-secondary">Reset</a>
 </form>
 <!-- Hiển thị dạng bảng từ breakpoint lg -->
-<table id="table-hoc-vien" class="d-none d-lg-table table table-bordered mx-auto mt-2 text-center">
+<table id="table-hoc-vien" class="d-none d-lg-table table table-bordered table-hover mx-auto mt-2 text-center">
   <thead>
     <tr>
       <th scope="col">STT</th>
@@ -45,7 +45,7 @@ class="input-group my-3 mx-auto w-75">
   <tbody>
     <?php foreach($dsHocVien as $hocvien){ ?>
     <tr>
-      <th scope="row"><?php echo $stt_table; ?></th>
+      <td scope="row"><?php echo $stt_table; ?></td>
       <td scope="row"><?php echo $hocvien['Hoten']??""; ?></td>
       <td scope="row"><?php echo $hocvien['Gioitinh']??""; ?></td>
       <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo $hocvien['Email']??""; ?></td>
