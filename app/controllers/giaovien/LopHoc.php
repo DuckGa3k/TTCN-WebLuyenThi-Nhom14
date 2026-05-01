@@ -22,7 +22,7 @@
                  $dsLopHoc[$i]['Sohocvien'] = $this->ChiTietLopHocModel->laySoHocVienTheoMaLop($dsLopHoc[$i]['Malop']);
             }
             $this->data['sub_content']['dsLopHoc'] = $dsLopHoc;
-            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien)['Hoten'];
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
         public function chitietlop($ma_lop){
@@ -50,14 +50,14 @@
             }
             $this->data['sub_content']['duoc_giang_day'] = $this->ChiTietGiangDayModel->kiemTraGiaoVienCoPhanCongGD($ma_lop, $this->ma_giao_vien);
             $this->data['sub_content']['ma_lop'] = $ma_lop;
-            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien)['Hoten'];
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
         public function thongkelop($ma_lop){
             $this->data['content'] = "lophoc/thongke";
             $this->data['title'] = "Thống kê lớp học";
             $this->data['sub_content']['duoc_giang_day'] = $this->ChiTietGiangDayModel->kiemTraGiaoVienCoPhanCongGD($ma_lop, $this->ma_giao_vien);
-            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien)['Hoten'];
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
     }
