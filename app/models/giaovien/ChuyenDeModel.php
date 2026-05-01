@@ -7,4 +7,9 @@
             $this->data = $this->query($sql, [":ma_chuyen_de"=>$ma_chuyen_de], true)->fetch();
             return $this->data; 
         }
+        public function layDSChuyenDe(){
+            $sql = "SELECT * FROM {$this->table};";
+            $this->data = $this->query($sql, [], true)->fetchAll();
+            return $this->data;
+        }
     }

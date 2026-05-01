@@ -1,0 +1,25 @@
+#filter-form{
+    width: 95%;
+}
+#table-cau-hoi{
+    width: 95%;
+}
+#list-hoc-vien{
+    width: 95%;
+}
+@media screen and (min-width: 576px) {
+    #list-hoc-vien{
+        width: 85%;
+    }
+}
+@media screen and (min-width: 768px) {
+    #list-hoc-vien{
+        width: 75%;
+    }
+}
+.nd-truncate{
+    display: -webkit-box;        /* Sử dụng Flexbox box model */
+    -webkit-box-orient: vertical; /* Hướng flexbox dọc */
+    -webkit-line-clamp: 5;       /* Giới hạn số dòng (ví dụ 3 dòng) */
+    overflow: hidden;            /* Ẩn phần text dư */
+}
