@@ -69,8 +69,9 @@
                 <div class="col-lg-3">
                     <label class="form-label fw-bold small">Trạng thái</label>
                     <select class="form-select" name="trangthai" id="filterStatus">
+                        <option value="" selected>-- Tất cả trạng thái --</option>
                         <option value="Bản nháp">Bản nháp</option>
-                        <option value="Đã phát hành" selected>Đã phát hành</option>
+                        <option value="Đã phát hành">Đã phát hành</option>
                         <option value="Lưu trữ">Lưu trữ</option>
                     </select>
                 </div>
@@ -78,13 +79,13 @@
                 <div class="col-lg-3">
                     <label class="form-label fw-bold small">Tác giả biên soạn</label>
                     <select class="form-select" name="giaovienbiensoan" id="filterAuthor">
-                        <option value="">-- Tất cả giáo viên --</option>
+                        <option value="" selected>-- Tất cả giáo viên --</option>
                         <?php 
                         if(isset($dsGiaoVien)){ 
                             foreach($dsGiaoVien as $giaovien){
                                 if(isset($_SESSION['ma_giao_vien'])){
                                     if($giaovien["Magiaovien"] == $_SESSION['ma_giao_vien']){
-                                        echo '<option value="' . $giaovien["Magiaovien"] . '" selected>' . $giaovien["Tengiaovien"] . ' (Tôi)</option>';
+                                        echo '<option value="' . $giaovien["Magiaovien"] . '">' . $giaovien["Tengiaovien"] . ' (Tôi)</option>';
                                     }else{
                                         echo '<option value="' . $giaovien["Magiaovien"] . '">' . $giaovien["Tengiaovien"] . '</option>';
                                     }
@@ -110,16 +111,15 @@
                             <label class="form-check-label" for="diffTH">Thông hiểu</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="dokho[]" value="Vận dụng" id="diffVD">
+                            <input class="form-check-input" type="checkbox" name="dokho[]" value="VD" id="diffVD">
                             <label class="form-check-label" for="diffVD">Vận dụng</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="dokho[]" value="Vận dụng cao" id="diffVDC">
+                            <input class="form-check-input" type="checkbox" name="dokho[]" value="VDC" id="diffVDC">
                             <label class="form-check-label" for="diffVDC">Vận dụng cao</label>
                         </div>
                     </div>
                 </div>
-
                 <!-- Checkboxes: Dạng câu hỏi -->
                 <div class="col-lg-6">
                     <label class="form-label fw-bold small d-block">Dạng câu hỏi</label>
@@ -141,8 +141,15 @@
             </div>
             <!-- Nút Reset -->
             <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
-                <div id="resultCount" class="text-muted small">
-                    <!-- Thông báo số kết quả sẽ hiển thị ở đây -->
+                <div id="resultCount" class="text-success">
+                    <?php 
+                        $so_cau_hoi = $so_cau_hoi??0;
+                        if(isset($is_filterd)){
+                            if($is_filterd){
+                                echo "<strong>Đã tìm thấy " . $so_cau_hoi . " câu hỏi phù hợp với điều kiện lọc!</strong>";
+                            }
+                        } 
+                    ?>
                 </div>
                 <button type="reset" class="btn btn-outline-secondary btn-sm" id="btnReset">
                     <i class="fa-solid fa-rotate-left me-1"></i> Hủy bộ lọc
