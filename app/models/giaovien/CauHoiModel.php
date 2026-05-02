@@ -75,4 +75,14 @@
             }
             return ["where_clauses"=>$where_clauses, "params"=>$params];
         }
+        public function layChiTietCauHoi($ma_cau_hoi){
+            $sql = "SELECT ch.Macauhoi, ch.Noidung, ch.Hinhanh, ch.Dokho, ch.Dangcauhoi, ch.Loigiai, ch.HinhanhLoigiai, ch.Trangthai,
+            cd.Tenchuyende as Chuyende, mh.Mamonhoc, mh.Tenmonhoc as Monhoc, 
+            nd.Hoten as Giaovienbiensoan FROM {$this->table} ch 
+            LEFT JOIN Nguoidung nd ON ch.Magiaovien = nd.Manguoidung 
+            LEFT JOIN Chuyende cd ON cd.Machuyende = ch.Machuyende 
+            LEFT JOIN Monhoc mh ON cd.Mamonhoc = mh.Mamonhoc WHERE ch.Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
+            return $this->data;
+        }
     }

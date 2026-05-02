@@ -207,11 +207,11 @@
             Tùy chọn
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" href="#">Xem chi tiết</a></li>
-            <li><a class="dropdown-item" href="#">Chỉnh sửa</a></li>
-            <li><a class="dropdown-item" href="#">Xóa</a></li>
-            <li><a class="dropdown-item" href="#">Cập nhật trạng thái</a></li>
-            <li><a class="dropdown-item" href="#">Tạo bản sao</a></li>
+            <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xem chi tiết</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Chỉnh sửa</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xóa</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Cập nhật trạng thái</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Tạo bản sao</button></li>
           </ul>
         </div>
       </td>
@@ -274,11 +274,11 @@
                         Tùy chọn
                       </button>
                       <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Xem chi tiết</a></li>
-                        <li><a class="dropdown-item" href="#">Chỉnh sửa</a></li>
-                        <li><a class="dropdown-item" href="#">Xóa</a></li>
-                        <li><a class="dropdown-item" href="#">Cập nhật trạng thái</a></li>
-                        <li><a class="dropdown-item" href="#">Tạo bản sao</a></li>
+                        <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xem chi tiết</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Chỉnh sửa</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xóa</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Cập nhật trạng thái</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Tạo bản sao</button></li>
                       </ul>
                     </div>
                 </div>
@@ -319,4 +319,25 @@
   <?php } ?>
   <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/index/?page=" . $so_trang . $search_string; ?>" class="pagination-arrow p-2 px-3 d-flex align-items-center 
           border border-secondary rounded text-dark text-decoration-none"><i class="fa fa-angle-double-right fs-3"></i></a>
+</div>
+
+<!-- Modal xem chi tiết câu hỏi -->
+<div class="modal" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chi tiết câu hỏi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modalContent">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Đang tải dữ liệu...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
 </div>

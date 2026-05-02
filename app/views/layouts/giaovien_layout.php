@@ -48,7 +48,10 @@
     </div>
      <!-- $sub_content ở đây thực chất là 1 biến mảng sau khi extract($data)
       Còn $content xác định xem file nào sẽ được mở -->
-    
+    <script>
+        // Nhúng giá trị PHP vào JS
+        const WEB_ROOT = '<?php echo _WEB_ROOT; ?>';
+    </script>
     <script src="<?php echo _WEB_ROOT . "/public/assets/giaovien/js/bootstrap.bundle.js" ?>"></script>
     <script src="<?php echo _WEB_ROOT . "/public/assets/giaovien/js/sidebar.js" ?>"></script>
     <?php

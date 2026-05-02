@@ -91,4 +91,28 @@
             $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
+        public function chitietcauhoi($ma_cau_hoi){
+            $chi_tiet_cau_hoi = $this->CauHoiModel->layChiTietCauHoi($ma_cau_hoi);
+            // print_r($chi_tiet_cau_hoi);
+            $response = ["status"=>true];
+            if($chi_tiet_cau_hoi === false){ //nếu ko tìm thấy câu hỏi
+                $response = ["status"=>false, "error"=>"Không tìm thấy câu hỏi có mã {$ma_cau_hoi}"];
+            }else{
+                $response["Macauhoi"] = $chi_tiet_cau_hoi['Macauhoi'];
+                $response["Noidung"] = $chi_tiet_cau_hoi['Noidung'];
+                $response["Hinhanh"] = $chi_tiet_cau_hoi['Hinhanh'];
+                $response["Luachon"] = $this->LuaChonModel->layLuaChonTheoMaCauHoi($chi_tiet_cau_hoi['Macauhoi']);
+                $response["Monhoc"] = $chi_tiet_cau_hoi['Monhoc'];
+                $response["Chuyende"] = $chi_tiet_cau_hoi['Chuyende'];
+                $response["Dokho"] = $chi_tiet_cau_hoi['Dokho'];
+                $response["Dangcauhoi"] = $chi_tiet_cau_hoi['Dangcauhoi'];
+                $response["Trangthai"] = $chi_tiet_cau_hoi['Trangthai'];
+                $response["Giaovienbiensoan"] = $chi_tiet_cau_hoi['Giaovienbiensoan'];
+                $response["Loigiai"] = $chi_tiet_cau_hoi['Loigiai'];
+                $response["HinhanhLoigiai"] = $chi_tiet_cau_hoi['HinhanhLoigiai'];
+            }
+            header('Content-Type: application/json');
+            echo json_encode($response);
+            exit;
+        }
     }
