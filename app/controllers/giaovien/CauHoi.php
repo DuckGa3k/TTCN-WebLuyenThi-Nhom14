@@ -23,8 +23,6 @@
             //thư viện MathJax
             $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
             //thư viện Quill.js tạo vùng nhập văn bản
-            $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
-            $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
             $this->data['custom_css'][0] = 'pagination';
             $this->data['custom_js'][0] = 'pagination';
             $this->data['custom_css'][1] = "cauhoi";
@@ -114,5 +112,18 @@
             header('Content-Type: application/json');
             echo json_encode($response);
             exit;
+        }
+        public function taocauhoi(){
+            $this->data['content'] = "cauhoi/taocauhoi";
+            $this->data['title'] = "Tạo câu hỏi";
+            $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
+            $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
+            $this->data['custom_js'][0] = "taocauhoi";
+             // $this->data['sub_content']['']
+            $this->render("layouts/giaovien_layout", $this->data);
+        }
+        public function postTaoCauHoi(){
+            echo "<pre>"; print_r($_POST); echo "</pre>";
+            echo "<pre>"; print_r($_FILES); echo "</pre>";
         }
     }
