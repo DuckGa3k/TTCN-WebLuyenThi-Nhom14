@@ -1,0 +1,150 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Tạo câu hỏi mới</h2>
+    <form action="<?php echo _WEB_ROOT . "/giaovien/cauhoi/postTaoCauHoi" ?>" method="POST" id="questionForm" enctype="multipart/form-data">
+        <!-- Thông tin chung -->
+         <!-- Nội dung câu hỏi -->
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label class="form-label">Nội dung câu hỏi <span class="text-danger">*</span></label>
+                <div id="editor-noidung" style="height: 150px;"></div>
+                <!-- Chứa nội dung câu hỏi sẽ được gửi lên server -->
+                <input type="hidden" name="noi-dung"> 
+                <small class="text-danger error-msg" id="err-noidung"></small>
+            </div> 
+        </div>
+        <!-- Hình ảnh câu hỏi -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Hình ảnh câu hỏi</label>
+                <div class="row">
+                    <div class="col-9 col-sm-10 col-md-9 col-lg-10"><input id="input-anh-cau-hoi" type="file" class=" form-control" name="anh-cau-hoi" accept="image/*"></div>
+                    <div class="col-3 col-sm-2 col-md-3 col-lg-2 ps-0 pe-xxl-4">
+                        <button id="btn-preview-anh-cau-hoi" type="button" class="btn btn-primary w-100"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <small class="text-danger file-error"></small>
+            </div>
+            <!-- Chuyên đề -->
+            <div class="col-md-3">
+                <label class="form-label">Chuyên đề <span class="text-danger">*</span></label>
+                <select id="select-chuyen-de" class="form-select" name="ma-chuyen-de">
+                    <option value="">-- Chọn chuyên đề --</option>
+                    <?php if(isset($dsChuyenDe)){ foreach($dsChuyenDe as $chuyende){ ?>
+                    <option value="<?php echo $chuyende["Machuyende"]; ?>" data-ten-mon-hoc="<?php echo $chuyende["Tenmonhoc"]; ?>"><?php echo  $chuyende["Tenchuyende"]; ?></option>
+                    <?php }} ?>
+                </select>
+            </div>
+            <!-- Môn học -->
+            <div class="col-md-3">
+                <label class="form-label">Môn học</label>
+                <input id="input-mon-hoc" type="text" class="form-control" readonly disabled>
+            </div>
+        </div>
+        <!-- Độ khó -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Độ khó <span class="text-danger">*</span></label>
+                <select class="form-select" name="do-kho">
+                    <option value="">-- Chọn độ khó --</option>
+                    <option value="Nhận biết">Nhận biết</option>
+                    <option value="Thông hiểu">Thông hiểu</option>
+                    <option value="VD">Vận dụng</option>
+                    <option value="VDC">Vận dụng cao</option>
+                </select>
+            </div>
+            <!-- Dạng câu hỏi -->
+            <div class="col-md-4">
+                <label class="form-label">Dạng câu hỏi <span class="text-danger">*</span></label>
+                <select class="form-select" name="dang-cau-hoi" id="dangcauhoi">
+                    <option value="trac-nghiem" selected>Trắc nghiệm</option>
+                    <option value="dien-dap-an">Điền đáp án</option>
+                    <option value="nhan-dinh">Nhận định đúng sai</option>
+                </select>
+            </div>
+            <!-- Giáo viên biên soạn -->
+            <div class="col-md-4">
+                <label class="form-label">Giáo viên biên soạn</label>
+                <input type="text" class="form-control" value="<?php echo isset($ten_giao_vien)?($ten_giao_vien . "(Đang đăng nhập)"):"Không tồn tại"; ?> " readonly>
+            </div>
+        </div>
+
+        <!-- Vùng hiển thị lựa chọn động -->
+        <div class="card mb-3 bg-light">
+            <div class="card-body" id="dynamic-options-container">
+                <!-- Nội dung sẽ thay đổi theo JS dựa trên Dạng câu hỏi -->
+            </div>
+            <small class="text-danger error-msg px-3 pb-2" id="err-options"></small>
+        </div>
+
+        <!-- Lời giải -->
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label class="form-label">Lời giải (Giải thích)</label>
+                <div id="editor-loigiai" style="height: 100px;"></div>
+                <!-- Chứa lời giải câu hỏi sẽ được gửi lên server -->
+                <input type="hidden" name="loi-giai">
+            </div>
+        </div>
+        <!-- Hình ảnh lời giải -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Hình ảnh lời giải</label>
+                <div class="row">
+                    <div class="col-9 col-sm-10 col-md-9 col-lg-10"><input id="input-anh-loi-giai" type="file" class="form-control" name="anh-tra-loi" accept="image/*"></div>
+                    <div class="col-3 col-sm-2 col-md-3 col-lg-2 ps-0 pe-xxl-4">
+                        <button id="btn-preview-anh-loi-giai" type="button" class="btn btn-primary w-100"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Trạng thái câu hỏi -->
+            <div class="col-md-6">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select" name="trang-thai">
+                    <option value="Bản nháp">Bản nháp</option>
+                    <option value="Đã phát hành">Đã phát hành</option>
+                </select>
+            </div>
+        </div>
+        <!-- Các nút thao tác -->
+        <hr>
+        <div class="mb-5">
+            <button type="button" class="btn btn-info" id="btnPreview">Xem trước</button>
+            <button type="submit" class="btn btn-primary">Lưu câu hỏi</button>
+        </div>
+    </form>
+</div>
+
+<!-- Preview ảnh câu hỏi -->
+<div class="modal" id="preview-anh-cau-hoi-modal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hình ảnh câu hỏi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex justify-content-center">
+        <img id="preview-anh-cau-hoi-img" class="img-fluid">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Preview ảnh lời giải -->
+<div class="modal" id="preview-anh-loi-giai-modal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hình ảnh lời giải</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex justify-content-center">
+        <img id="preview-anh-loi-giai-img" class="img-fluid">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

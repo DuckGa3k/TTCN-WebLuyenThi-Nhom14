@@ -120,6 +120,8 @@
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
             $this->data['custom_js'][0] = "taocauhoi";
              // $this->data['sub_content']['']
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
+            $this->data['sub_content']['dsChuyenDe'] = $this->ChuyenDeModel->layDSChuyenDeCungMonHoc();
             $this->render("layouts/giaovien_layout", $this->data);
         }
         public function postTaoCauHoi(){

@@ -12,4 +12,9 @@
             $this->data = $this->query($sql, [], true)->fetchAll();
             return $this->data;
         }
+        public function layDSChuyenDeCungMonHoc(){
+            $sql = "SELECT cd.*, mh.Tenmonhoc FROM {$this->table} cd LEFT JOIN Monhoc mh ON cd.Mamonhoc = mh.Mamonhoc;";
+            $this->data = $this->query($sql, [], true)->fetchAll();
+            return $this->data;
+        }
     }
