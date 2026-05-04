@@ -175,15 +175,15 @@ body::after {
 
     <form method="POST" action="<?= _WEB_ROOT ?>/admin/login/auth">
         <div class="field">
-            <label for="username">Tên đăng nhập</label>
+            <label for="email">Email</label>
             <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="admin@edumaster.vn"
-                value="<?= htmlspecialchars($_POST['username'] ?? '') ?>"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="admin@example.com"
+                value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
                 required
-                autocomplete="username"
+                autocomplete="email"
             >
         </div>
 
@@ -199,19 +199,10 @@ body::after {
             >
         </div>
 
-        <div class="field">
-            <label for="role">Vai trò</label>
-            <select id="role" name="role" required>
-                <option value="admin"   <?= (($_POST['role'] ?? '') === 'admin')   ? 'selected' : '' ?>>Quản trị viên hệ thống</option>
-                <option value="teacher" <?= (($_POST['role'] ?? '') === 'teacher') ? 'selected' : '' ?>>Giáo viên / Biên soạn đề</option>
-                <option value="monitor" <?= (($_POST['role'] ?? '') === 'monitor') ? 'selected' : '' ?>>Giám sát thi</option>
-            </select>
-        </div>
-
         <button type="submit" class="btn-login">ĐĂNG NHẬP →</button>
     </form>
 
-    <p class="hint">Demo: nhập <span>admin / 123456</span> và chọn Quản trị viên</p>
+    <p class="hint">Đăng nhập bằng Email và mật khẩu của bạn.</p>
 </div>
 
 </body>
