@@ -116,6 +116,7 @@
         public function taocauhoi(){
             $this->data['content'] = "cauhoi/taocauhoi";
             $this->data['title'] = "Tạo câu hỏi";
+            $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
             $this->data['custom_js'][0] = "taocauhoi";
@@ -127,5 +128,7 @@
         public function postTaoCauHoi(){
             echo "<pre>"; print_r($_POST); echo "</pre>";
             echo "<pre>"; print_r($_FILES); echo "</pre>";
+            if(isset($_POST['opt-trac-nghiem']) && isset($_POST['correct-index']))
+            echo "Đáp án đúng là: " . $_POST['opt-trac-nghiem'][$_POST['correct-index']];
         }
     }

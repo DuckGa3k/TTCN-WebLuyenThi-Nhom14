@@ -57,24 +57,34 @@ document.addEventListener('DOMContentLoaded', function() {
     //#endregion
 
     //#region Logic thay đổi giao diện theo Dạng câu hỏi
+    function capNhatValueCheckBoxNhanDinh(){
+        //cập nhật lại value sau mỗi lần thêm/xóa nhận định
+        const checkboxNhanDinh = document.querySelectorAll("input[name*='correct_indexes[]']");//các checkbox xác định opt được tick
+        checkboxNhanDinh.forEach((checkbox,index) => {
+            checkbox.value = index; //duyệt qua các checkbox và reset giá trị thuộc tính value về theo đúng thứ tự từ trên xuống
+        });
+    }
     const dangCauHoiSelect = document.getElementById('dangcauhoi');
     const dynamic_options_container = document.getElementById('dynamic-options-container');
-    function renderOptions() {
+    //Phương thức render giao diện điền lựa chọn tùy theo dạng câu hỏi (trắc nghiệm, nhận định, điền đáp)
+    function renderLuaChon() {
+        // correct_index là của dạng trắc nghiệm còn correct_indexes là của dạng nhận định, sử dụng value là index (0,1,2) để xác định lựa chọn đúng
         const type = dangCauHoiSelect.value;
-        dynamic_options_container.innerHTML = ''; // Clear
-
-        if (type === 'trac-nghiem') {
+        dynamic_options_container.innerHTML = ''; 
+        let i = 0;
+        if (type === 'Trắc nghiệm') {
             dynamic_options_container.innerHTML = `<h5>Các lựa chọn trắc nghiệm</h5>`;
             ['A', 'B', 'C', 'D'].forEach(label => {
                 dynamic_options_container.innerHTML += `
                     <div class="input-group mb-2">
                         <div class="input-group-text">
-                            <input type="radio" name="correct_ans" value="${label}"> <span class="ms-2">${label}</span>
+                            <input type="radio" name="correct-index" value="${i++}"> <span class="ms-2">${label}</span>
                         </div>
-                        <input type="text" class="form-control" name="opt_${label}" placeholder="Nội dung lựa chọn ${label}">
+                        <input type="text" class="form-control opt-trac-nghiem" name="opt-trac-nghiem[]" placeholder="Nội dung lựa chọn ${label}">
                     </div>`;
             });
-        } else if (type === 'nhan-dinh') {
+        } else if (type === 'Nhận định') {
+            let i = 0;
             dynamic_options_container.innerHTML = `
                 <div class="d-flex justify-content-between">
                     <h5>Danh sách nhận định</h5>
@@ -82,26 +92,27 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div id="nhan-dinh-list" class="mt-2">
                     <div class="input-group mb-2 nhandinh-item">
-                        <input type="text" class="form-control" name="nhandinh[]" placeholder="Nhập nhận định">
+                        <input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
                         <div class="input-group-text">
-                            <input type="checkbox" name="is_correct[]"> 
+                            <input type="checkbox" name="correct-indexes[]" value="${i++}"> 
                             <span class="ms-1">Đáp án đúng</span>
                         </div>
                         <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>
                     </div>
                 </div>`;
-            //Xử lý sự kiện bấm nút Thêm nhận định
+            //Xử lý sự kiện bấm nút Thêm nhận định (tạo 1 đoạn HTML giống bên trên từ đoạn name="opt-nhan-dinh[])
             document.getElementById('addNhanDinh').addEventListener('click', function() {
                 const nhan_dinh_item = document.createElement('div'); //tạo 1 phần tử div có vai trò là nhan_dinh_item
                 nhan_dinh_item.className = 'input-group mb-2 nhandinh-item';
                 nhan_dinh_item.innerHTML = 
-                `<input type="text" class="form-control" name="nhandinh[]" placeholder="Nhập nhận định">
+                `<input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
                 <div class="input-group-text">
-                    <input type="checkbox" name="is_correct[]">
+                    <input type="checkbox" name="correct-indexes[]" value="${i++}">
                     <span class="ms-1">Đáp án đúng</span>
                 </div>
                 <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>`;
                 document.getElementById('nhan-dinh-list').appendChild(nhan_dinh_item);
+                capNhatValueCheckBoxNhanDinh();
             });
             //Xử lý sự kiện bấm nút Xóa nhận định, khi người dùng bấm vào đúng nút Xóa trong dynamic-options-container 
             //thì sẽ xóa nhận định tương ứng
@@ -116,17 +127,39 @@ document.addEventListener('DOMContentLoaded', function() {
                     } else {
                         alert('Cần có ít nhất một nhận định.');
                     }
+                    capNhatValueCheckBoxNhanDinh();
                 }
             });
-        } else if (type === 'dien-dap-an') {
+        } else if (type === 'Điền đáp án') {
             dynamic_options_container.innerHTML = `
                 <h5 class="form-label">Đáp án đúng</h5>
-                <input type="text" class="form-control" name="dapan_dien" placeholder="Nhập đáp án">`;
+                <input type="text" class="form-control" name="dap-an-dien" placeholder="Nhập đáp án">`;
         }
     }
     
-    dangCauHoiSelect.addEventListener('change', renderOptions);
-    renderOptions(); // Chạy lần đầu
+    dangCauHoiSelect.addEventListener('change', renderLuaChon);
+    renderLuaChon(); // Chạy lần đầu
+    //#endregion
+
+    //#region Logic hiển thị môn học khi thay đổi chuyên đề
+        const selectChuyenDe = document.getElementById('select-chuyen-de');
+        const inputMonHoc = document.getElementById('input-mon-hoc');
+
+        // Lắng nghe sự kiện thay đổi giá trị của select
+        selectChuyenDe.addEventListener('change', function() {
+            // Lấy option đang được người dùng chọn
+            const selectedOption = this.options[this.selectedIndex];
+            
+            // Lấy giá trị từ thuộc tính data-ten-mon-hoc
+            const tenMonHoc = selectedOption.getAttribute('data-ten-mon-hoc');
+
+            // Nếu có giá trị (không phải option mặc định) thì gán vào input, ngược lại thì xóa trống
+            if (tenMonHoc) {
+                inputMonHoc.value = tenMonHoc;
+            } else {
+                inputMonHoc.value = "";
+            }
+        });
     //#endregion
     
     //#region Logic xem preview ảnh câu hỏi và ảnh lời giải
@@ -161,29 +194,108 @@ document.addEventListener('DOMContentLoaded', function() {
             const myModal = new bootstrap.Modal(previewAnhLoiGiaiModal);
             myModal.show();
         });
-
-    //#region Logic hiển thị môn học khi thay đổi chuyên đề
-        const selectChuyenDe = document.getElementById('select-chuyen-de');
-        const inputMonHoc = document.getElementById('input-mon-hoc');
-
-        // Lắng nghe sự kiện thay đổi giá trị của select
-        selectChuyenDe.addEventListener('change', function() {
-            // Lấy option đang được người dùng chọn
-            const selectedOption = this.options[this.selectedIndex];
-            
-            // Lấy giá trị từ thuộc tính data-ten-mon-hoc
-            const tenMonHoc = selectedOption.getAttribute('data-ten-mon-hoc');
-
-            // Nếu có giá trị (không phải option mặc định) thì gán vào input, ngược lại thì xóa trống
-            if (tenMonHoc) {
-                inputMonHoc.value = tenMonHoc;
-            } else {
-                inputMonHoc.value = "";
+    //#endregion
+    
+    //#region Logic xem trước câu hỏi
+        //Javascript xử lý ajax xem chi tiết câu hỏi, ảnh lời giải và ảnh câu hỏi lấy từ Logic xem ảnh câu hỏi, lời giải ở trên
+        document.getElementById('btn-preview-cau-hoi').addEventListener('click', function() {
+            const modalCauHoiContent = document.getElementById('modal-cau-hoi-content');
+            // Hiển thị modal trắng trước
+            const modalPreviewCauHoi = new bootstrap.Modal(document.getElementById('preview-cau-hoi-modal'));
+            modalPreviewCauHoi.show();
+            let luachon = "";
+            const dangcauhoi = dangCauHoiSelect.value; //lấy dạng câu hỏi
+            console.log(dangcauhoi);
+            switch(dangcauhoi){
+                case "Trắc nghiệm":{
+                    const labels = ['A', 'B', 'C', 'D'];
+                    const options = document.querySelectorAll("input.opt-trac-nghiem"); //lấy các lựa chọn
+                    const correctAns = document.querySelector("input[name*='correct-index']:checked"); //lấy radio button xác định lựa chọn đúng
+                    luachon = `<div class="d-flex flex-column"><strong>Lựa chọn: </strong>`;
+                    let i = 0;
+                    options.forEach((option, index)=>{
+                        if(correctAns !== null && index === parseInt(correctAns.value)){
+                            luachon = luachon + `<p class="my-1 ms-3 text-success fw-bold">${labels[i]}. ${option.value}</p>`;
+                        }else{
+                            luachon = luachon + `<p class="my-1 ms-3">${labels[i]}. ${option.value}</p>`;
+                        }
+                        i++;
+                    });
+                    luachon = luachon + `</div>`; 
+                    break;
+                }
+                case "Nhận định":{
+                    luachon = `<div class="d-flex flex-column"><strong>Nhận định: </strong>`;
+                    const options = document.querySelectorAll("input[name*= 'opt-nhan-dinh[]'"); //lấy các lựa chọn
+                    const correctAns = document.querySelectorAll("input[name*='correct-indexes[]']:checked"); //lấy checkbox xác định lựa chọn đúng
+                    
+                    options.forEach((option, index)=>{
+                        if(correctAns !== null && correctAns.length !== 0){
+                            is_correct = false; //biến cờ, xem lựa chọn hiện tại có nằm trong mảng chứa index các opt đúng ko
+                            correctAns.forEach((correctIndex)=>{
+                                if(parseInt(correctIndex.value) == index){
+                                    is_correct = true;
+                                    return true;
+                                }
+                            });
+                            if(is_correct){
+                                luachon = luachon + `<p class="my-1 ms-3 text-success">${index+1}. ${option.value} (Đúng)</p>`;
+                            }else{
+                                luachon = luachon + `<p class="my-1 ms-3 text-danger">${index+1}. ${option.value} (Sai)</p>`;
+                            }
+                        }else{
+                            luachon = luachon + `<p class="my-1 ms-3 text-danger">${index+1}. ${option.value} (Sai)</p>`;
+                        }
+                    });
+                    luachon = luachon + `</div>`; 
+                    break;
+                } 
+                case "Điền đáp án":{
+                    const dapAnDien = document.querySelector("input[name*='dap-an-dien']");
+                    luachon = `<p class="my-1 text-success">
+                                <strong>Đáp án: </strong> ${dapAnDien.value}
+                                </p>`;
+                    break;
+                } 
             }
+            // console.log(hinhanh);
+            modalCauHoiContent.innerHTML = 
+            `<div class="card shadow-sm mb-3" style="border-radius: 10px;">
+                <div class="card-body p-3">
+                    <div class="mb-3">
+                        <p class="mb-1" style="text-align: justify;">
+                            <strong>Nội dung: </strong> ${quillNoidung.root.innerHTML}
+                        </p>
+                        <div class="d-flex flex-column mb-1">
+                            <strong>Hình ảnh câu hỏi: </strong>
+                            <hr><img class="img-fluid mx-auto" src='${previewAnhCauHoiImg.src}'><hr>
+                        </div>
+                        ${luachon}
+                        <div class="d-flex flex-column mb-1">
+                            <strong>Hình ảnh lời giải: </strong>
+                            <hr><img class="img-fluid mx-auto" src='${previewAnhLoiGiaiImg.src}'><hr>
+                        </div>
+                        <p class="mb-1" style="text-align: justify;">
+                            <strong>Lời giải: </strong> ${quillLoigiai.root.innerHTML.trim() !== ""?quillLoigiai.root.innerHTML : "Không có"}
+                        </p>
+                    </div>
+                </div>
+            </div>`;
+            MathJax.typesetPromise([modalCauHoiContent]);
         });
     //#endregion
 
+    //#region Logic lưu câu hỏi
+        //Gán giá trị từ ô nhập Nội dung câu hỏi và và Lời giải cho thẻ input hidden
+        const btnSave = document.getElementById("btn-luu-cau-hoi");
+        btnSave.addEventListener('click', function(){
+            const inputNoiDungCauHoi = document.getElementById("input-noi-dung-cau-hoi");
+            const inputLoiGiai = document.getElementById("input-loi-giai");
+            inputNoiDungCauHoi.value = quillNoidung.root.innerHTML;
+            inputLoiGiai.value = quillLoigiai.root.innerHTML;
+        });
 
+    //#endregion
     // Kiểm tra tệp (Luồng phụ 1)
     // document.querySelectorAll('input[type="file"]').forEach(input => {
     //     input.addEventListener('change', function() {
