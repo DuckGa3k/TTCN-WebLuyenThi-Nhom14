@@ -11,7 +11,7 @@
     echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>"; 
     exit;
   }
-  $malop = $ma_lop??1; //nếu nhận được giá trị malop từ controller thì gán, ngược lại để bằng 1
+  $malop = isset($ma_lop)?htmlspecialchars($ma_lop):1; //nếu nhận được giá trị malop từ controller thì gán, ngược lại để bằng 1
 ?>
 <?php 
   // Xác định giá trị của cột STT và gán các giá trị cho việc phân trang
@@ -21,11 +21,11 @@
   $stt_table = ($trang_hien_tai-1) * $so_ban_ghi_moi_trang + 1;
   $stt_card = $stt_table;
 ?>
-<form action="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop; ?>" method="GET" 
+<form action="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . htmlspecialchars($malop); ?>" method="GET" 
 class="input-group my-3 mx-auto w-75">
   <input type="search" class="form-control" name="ten-hoc-vien" placeholder="Tìm kiếm học viên theo tên...">
   <button type="submit" class="btn btn-outline-success">Tìm kiếm</button>
-  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $malop; ?>" class="btn btn-outline-secondary">Reset</a>
+  <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . htmlspecialchars($malop); ?>" class="btn btn-outline-secondary">Reset</a>
 </form>
 <!-- Hiển thị dạng bảng từ breakpoint lg -->
 <table id="table-hoc-vien" class="d-none d-lg-table table table-bordered table-hover mx-auto mt-2 text-center">
@@ -46,10 +46,10 @@ class="input-group my-3 mx-auto w-75">
     <?php foreach($dsHocVien as $hocvien){ ?>
     <tr>
       <td scope="row"><?php echo $stt_table; ?></td>
-      <td scope="row"><?php echo $hocvien['Hoten']??""; ?></td>
-      <td scope="row"><?php echo $hocvien['Gioitinh']??""; ?></td>
+      <td scope="row"><?php echo isset($hocvien['Hoten'])?htmlspecialchars($hocvien['Hoten']):""; ?></td>
+      <td scope="row"><?php echo isset($hocvien['Gioitinh'])?htmlspecialchars($hocvien['Gioitinh']):""; ?></td>
       <td scope="row" class="text-truncate" style="max-width: 200px;"><?php echo $hocvien['Email']??""; ?></td>
-      <td scope="row"><?php echo $hocvien['SDT']??""; ?></td>
+      <td scope="row"><?php echo isset($hocvien['SDT'])?htmlspecialchars($hocvien['SDT']):""; ?></td>
       <td scope="row"><?php echo isset($hocvien['Ngaysinh'])?date("d/m/Y", strtotime($hocvien['Ngaysinh'])):""; ?></td>
       <td scope="row"><?php echo isset($hocvien['Ngaythamgia'])?date("d/m/Y", strtotime($hocvien['Ngaythamgia'])):""; ?></td>
       <?php 
@@ -77,22 +77,22 @@ class="input-group my-3 mx-auto w-75">
                         <strong>STT:</strong> <?php echo $stt_card; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Họ tên:</strong> <?php echo $hocvien['Hoten']??""; ?>
+                        <strong>Họ tên:</strong> <?php echo isset($hocvien['Hoten'])?htmlspecialchars($hocvien['Hoten']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Giới tính:</strong> <?php echo $hocvien['Gioitinh']??""; ?>
+                        <strong>Giới tính:</strong> <?php echo isset($hocvien['Gioitinh'])?htmlspecialchars($hocvien['Gioitinh']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Email:</strong> <?php echo $hocvien['Email']??""; ?>
+                        <strong>Email:</strong> <?php echo isset($hocvien['Email'])?htmlspecialchars($hocvien['Email']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>SĐT:</strong> <?php echo $hocvien['SDT']??""; ?>
+                        <strong>SĐT:</strong> <?php echo isset($hocvien['SDT'])?htmlspecialchars($hocvien['SDT']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Ngày sinh:</strong> <?php echo $hocvien['Ngaysinh']??""; ?>
+                        <strong>Ngày sinh:</strong> <?php echo isset($hocvien['Ngaysinh'])?date("d/m/Y", strtotime($hocvien['Ngaysinh'])):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Ngày tham gia:</strong> <?php echo $hocvien['Ngaythamgia']??""; ?>
+                        <strong>Ngày tham gia:</strong> <?php echo isset($hocvien['Ngaythamgia'])?date("d/m/Y", strtotime($hocvien['Ngaythamgia'])):""; ?>
                     </p>
                     <?php 
                         $bg = "";
@@ -103,7 +103,7 @@ class="input-group my-3 mx-auto w-75">
                     ?>
                     <p class="mb-2"><strong>Trạng thái:</strong> 
                         <span class="badge bg-opacity-10 text-white <?php echo $bg; ?>">
-                        <?php echo $hocvien['Trangthai']; ?></span>
+                        <?php echo isset($hocvien['Trangthai'])?htmlspecialchars($hocvien['Trangthai']):""; ?></span>
                     </p>
                     <p class="mb-0">
                         <button class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i><span class="d-none d-xl-inline">Thống kê</span>Thống kê</button>

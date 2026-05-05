@@ -30,7 +30,7 @@
                 <select id="select-chuyen-de" class="form-select" name="ma-chuyen-de">
                     <option value="">-- Chọn chuyên đề --</option>
                     <?php if(isset($dsChuyenDe)){ foreach($dsChuyenDe as $chuyende){ ?>
-                    <option value="<?php echo $chuyende["Machuyende"]; ?>" data-ten-mon-hoc="<?php echo $chuyende["Tenmonhoc"]; ?>"><?php echo  $chuyende["Tenchuyende"]; ?></option>
+                    <option value="<?php echo isset($chuyende["Machuyende"])?htmlspecialchars($chuyende["Machuyende"]):""; ?>" data-ten-mon-hoc="<?php echo isset($chuyende["Tenmonhoc"])?htmlspecialchars($chuyende["Tenmonhoc"]):""; ?>"><?php echo  isset($chuyende["Tenchuyende"])?htmlspecialchars($chuyende["Tenchuyende"]):""; ?></option>
                     <?php }} ?>
                 </select>
             </div>
@@ -64,7 +64,7 @@
             <!-- Giáo viên biên soạn -->
             <div class="col-md-4">
                 <label class="form-label">Giáo viên biên soạn</label>
-                <input type="text" class="form-control" value="<?php echo isset($ten_giao_vien)?($ten_giao_vien . "(Đang đăng nhập)"):"Không tồn tại"; ?> " readonly>
+                <input type="text" class="form-control" value="<?php echo isset($ten_giao_vien)?(htmlspecialchars($ten_giao_vien) . "(Đang đăng nhập)"):"Không tồn tại"; ?> " readonly>
             </div>
         </div>
 

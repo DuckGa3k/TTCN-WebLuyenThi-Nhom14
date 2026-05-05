@@ -51,7 +51,7 @@
                     <select class="form-select" name="monhoc" id="filterSubject">
                         <option value="">-- Tất cả môn học --</option>
                         <?php if(isset($dsMonHoc)){ foreach($dsMonHoc as $monhoc){ ?>
-                        <option value="<?php echo $monhoc["Mamonhoc"]; ?>"><?php echo  $monhoc["Tenmonhoc"]; ?></option>
+                        <option value="<?php echo htmlspecialchars($monhoc["Mamonhoc"]); ?>"><?php echo  htmlspecialchars($monhoc["Tenmonhoc"]); ?></option>
                         <?php }} ?>
                     </select>
                 </div>
@@ -61,7 +61,7 @@
                     <select class="form-select" name="chuyende" id="filterTopic">
                         <option value="">-- Tất cả chuyên đề --</option>
                         <?php if(isset($dsChuyenDe)){ foreach($dsChuyenDe as $chuyende){ ?>
-                        <option value="<?php echo $chuyende["Machuyende"]; ?>"><?php echo  $chuyende["Tenchuyende"]; ?></option>
+                        <option value="<?php echo htmlspecialchars($chuyende["Machuyende"]); ?>"><?php echo  htmlspecialchars($chuyende["Tenchuyende"]); ?></option>
                         <?php }} ?>
                     </select>
                 </div>
@@ -85,12 +85,12 @@
                             foreach($dsGiaoVien as $giaovien){
                                 if(isset($_SESSION['ma_giao_vien'])){
                                     if($giaovien["Magiaovien"] == $_SESSION['ma_giao_vien']){
-                                        echo '<option value="' . $giaovien["Magiaovien"] . '">' . $giaovien["Tengiaovien"] . ' (Tôi)</option>';
+                                        echo '<option value="' . htmlspecialchars($giaovien["Magiaovien"]) . '">' . htmlspecialchars($giaovien["Tengiaovien"]) . ' (Tôi)</option>';
                                     }else{
-                                        echo '<option value="' . $giaovien["Magiaovien"] . '">' . $giaovien["Tengiaovien"] . '</option>';
+                                        echo '<option value="' . htmlspecialchars($giaovien["Magiaovien"]) . '">' . htmlspecialchars($giaovien["Tengiaovien"]) . '</option>';
                                     }
                                 }else{
-                                    echo '<option value="' . $giaovien["Magiaovien"] . '">' . $giaovien["Tengiaovien"] . '</option>';
+                                    echo '<option value="' . htmlspecialchars($giaovien["Magiaovien"]) . '">' . htmlspecialchars($giaovien["Tengiaovien"]) . '</option>';
                                 } 
                             }
                         } 
@@ -185,33 +185,33 @@
     <?php foreach($dsCauHoi as $cauhoi){ ?>
     <tr>
       <td scope="row"><?php echo $stt_table; ?></td>
-      <td scope="row" class="text-truncate" style="max-width: 150px;"><?php echo $cauhoi['Noidung']??""; ?></td>
+      <td scope="row" class="text-truncate" style="max-width: 150px;"><?php echo isset($cauhoi['Noidung'])?htmlspecialchars($cauhoi['Noidung']):""; ?></td>
       <?php 
         if(is_null($cauhoi['Hinhanh'])){
           $html_anhcauhoi = "";
         }else{
-          $hinhanhcauhoi = _WEB_ROOT . "/" . $cauhoi['Hinhanh'];
+          $hinhanhcauhoi = _WEB_ROOT . "/" . htmlspecialchars($cauhoi['Hinhanh']);
           $html_anhcauhoi = "<span class='link-primary text-decoration-none' style='cursor: pointer;' data-image-question-link='". $hinhanhcauhoi . "'>Xem ảnh</span>";
         }
       ?>
       <td scope="row"><?php echo $html_anhcauhoi; ?></td>
-      <td scope="row"><?php echo $cauhoi['Monhoc']??""; ?></td>
-      <td scope="row"><?php echo $cauhoi['Chuyende']??""; ?></td>
-      <td scope="row"><?php echo $cauhoi['Dokho']??""; ?></td>
-      <td scope="row"><?php echo $cauhoi['Dangcauhoi']??""; ?></td>
-      <td scope="row"><?php echo $cauhoi['Trangthai']??""; ?></td>
-      <td scope="row"><?php echo $cauhoi['Giaovienbiensoan']??""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Monhoc'])?htmlspecialchars($cauhoi['Monhoc']):""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Chuyende'])?htmlspecialchars($cauhoi['Chuyende']):""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Dokho'])?htmlspecialchars($cauhoi['Dokho']):""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Dangcauhoi'])?htmlspecialchars($cauhoi['Dangcauhoi']):""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Trangthai'])?htmlspecialchars($cauhoi['Trangthai']):""; ?></td>
+      <td scope="row"><?php echo isset($cauhoi['Giaovienbiensoan'])?htmlspecialchars($cauhoi['Giaovienbiensoan']):""; ?></td>
       <td scope="row"> 
         <div class="dropdown">
           <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
             Tùy chọn
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xem chi tiết</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Chỉnh sửa</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xóa</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Cập nhật trạng thái</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Tạo bản sao</button></li>
+            <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Chỉnh sửa</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
+            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
           </ul>
         </div>
       </td>
@@ -229,13 +229,13 @@
                         <strong>STT:</strong> <?php echo $stt_card; ?>
                     </p>
                     <p class="mb-1 nd-truncate" style="text-align: justify;">
-                        <strong>Nội dung:</strong> <?php echo $cauhoi['Noidung']??""; ?>
+                        <strong>Nội dung:</strong> <?php echo isset($cauhoi['Noidung'])?htmlspecialchars($cauhoi['Noidung']):""; ?>
                     </p>
                     <?php 
                         if(is_null($cauhoi['Hinhanh'])){
                           $html_anhcauhoi = "";
                         }else{
-                          $hinhanhcauhoi = _WEB_ROOT . "/" . $cauhoi['Hinhanh'];
+                          $hinhanhcauhoi = _WEB_ROOT . "/" . htmlspecialchars($cauhoi['Hinhanh']);
                           $html_anhcauhoi = "<span class='link-primary text-decoration-none' style='cursor: pointer;' data-image-question-link='". $hinhanhcauhoi . "'>Xem ảnh</span>";
                         }
                     ?>
@@ -243,16 +243,16 @@
                         <strong>Hình ảnh:</strong> <?php echo $html_anhcauhoi; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Môn học:</strong> <?php echo $cauhoi['Monhoc']??""; ?>
+                        <strong>Môn học:</strong> <?php echo isset($cauhoi['Monhoc'])?htmlspecialchars($cauhoi['Monhoc']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Chuyên đề:</strong> <?php echo $cauhoi['Chuyende']??""; ?>
+                        <strong>Chuyên đề:</strong> <?php echo isset($cauhoi['Chuyende'])?htmlspecialchars($cauhoi['Chuyende']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Độ khó:</strong> <?php echo $cauhoi['Dokho']??""; ?>
+                        <strong>Độ khó:</strong> <?php echo isset($cauhoi['Dokho'])?htmlspecialchars($cauhoi['Dokho']):""; ?>
                     </p>
                     <p class="mb-1">
-                        <strong>Dạng câu hỏi:</strong> <?php echo $cauhoi['Dangcauhoi']??""; ?>
+                        <strong>Dạng câu hỏi:</strong> <?php echo isset($cauhoi['Dangcauhoi'])?htmlspecialchars($cauhoi['Dangcauhoi']):""; ?>
                     </p>
                     <?php 
                         $color = "";
@@ -264,21 +264,21 @@
                         } 
                     ?>
                     <p class="mb-1">
-                        <strong>Trạng thái: </strong><span <?php echo $color; ?>><?php echo $cauhoi['Trangthai']??""; ?></span> 
+                        <strong>Trạng thái: </strong><span <?php echo $color; ?>><?php echo isset($cauhoi['Trangthai'])?htmlspecialchars($cauhoi['Trangthai']):""; ?></span> 
                     </p>
                     <p class="mb-1">
-                        <strong>Giáo viên biên soạn:</strong> <?php echo $cauhoi['Giaovienbiensoan']??""; ?>
+                        <strong>Giáo viên biên soạn:</strong> <?php echo isset($cauhoi['Giaovienbiensoan'])?htmlspecialchars($cauhoi['Giaovienbiensoan']):""; ?>
                     </p>
                     <div class="dropdown">
                       <button class="btn btn-primary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         Tùy chọn
                       </button>
                       <ul class="dropdown-menu">
-                        <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xem chi tiết</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Chỉnh sửa</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Xóa</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Cập nhật trạng thái</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo $cauhoi['Macauhoi']; ?>">Tạo bản sao</button></li>
+                        <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Chỉnh sửa</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
+                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
                       </ul>
                     </div>
                 </div>

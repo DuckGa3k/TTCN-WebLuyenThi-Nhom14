@@ -14,19 +14,19 @@
             <div class="card-body p-4">
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-2">
                     <h5 class="card-title text-primary fw-bold mb-0">
-                        <?php echo $lop['Tenlop']; ?>
+                        <?php echo htmlspecialchars($lop['Tenlop']);  ?>
                     </h5>
                     <span class="text-dark fw-bold">
-                        <i class="fas fa-user"></i> <?php echo $lop['Sohocvien']; ?> học viên
+                        <i class="fas fa-user"></i> <?php echo htmlspecialchars($lop['Sohocvien']); ?> học viên
                     </span>
                 </div>
 
                 <div class="mb-3">
                     <p class="text-muted small mb-1">
-                        <strong>Môn học:</strong> <?php echo $lop['Tenmonhoc']; ?>
+                        <strong>Môn học:</strong> <?php echo htmlspecialchars($lop['Tenmonhoc']); ?>
                     </p>
                     <p class="text-muted small mb-2">
-                        <strong>Mô tả:</strong> <?php echo $lop['Mota']; ?>
+                        <strong>Mô tả:</strong> <?php echo htmlspecialchars($lop['Mota']); ?>
                     </p>
                    
                     <?php 
@@ -37,20 +37,20 @@
                             $bg = "bg-danger"; 
                     ?>
                     <span class="badge bg-opacity-10 text-white <?php echo $bg; ?>">
-                        <?php echo $lop['Trangthai']; ?>
+                        <?php echo htmlspecialchars($lop['Trangthai']); ?>
                     </span>
                 </div>
 
                 <hr class="text-muted opacity-25">
 
                 <div class="d-flex align-items-center mt-3">
-                    <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . $lop['Malop']; ?>" class="btn btn-link text-primary text-decoration-none p-0 me-2 me-sm-4 me-md-5">
+                    <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . htmlspecialchars($lop['Malop']); ?>" class="btn btn-link text-primary text-decoration-none p-0 me-2 me-sm-4 me-md-5">
                         <i class="fas fa-eye"></i> Xem chi tiết
                     </a>
                     <a href="#" class="btn btn-link text-warning text-decoration-none p-0 me-2 me-sm-4 me-md-5">
                         <i class="fas fa-download"></i> Tải về
                     </a>
-                    <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/thongkelop/" . $lop['Malop']; ?>" class="btn btn-link text-info text-decoration-none p-0">
+                    <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/thongkelop/" . htmlspecialchars($lop['Malop']); ?>" class="btn btn-link text-info text-decoration-none p-0">
                         <i class="fa-solid fa-chart-column"></i> Thống kê lớp
                     </a>
                 </div>
