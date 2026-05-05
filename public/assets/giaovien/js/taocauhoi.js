@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     //#region Logic thay đổi giao diện theo Dạng câu hỏi
     function capNhatValueCheckBoxNhanDinh(){
         //cập nhật lại value sau mỗi lần thêm/xóa nhận định
-        const checkboxNhanDinh = document.querySelectorAll("input[name*='correct_indexes[]']");//các checkbox xác định opt được tick
+        const checkboxNhanDinh = document.querySelectorAll("input[name*='correct-indexes[]']");//các checkbox xác định opt được tick
         checkboxNhanDinh.forEach((checkbox,index) => {
             checkbox.value = index; //duyệt qua các checkbox và reset giá trị thuộc tính value về theo đúng thứ tự từ trên xuống
         });
