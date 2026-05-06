@@ -1,6 +1,5 @@
 <?php
 
-
 // Bảo vệ trang — chưa đăng nhập thì về login
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
     header('Location: ' . _WEB_ROOT . '/admin/login');
