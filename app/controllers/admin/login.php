@@ -1,12 +1,22 @@
 <?php
 class Login extends Controller {
+    private $TaiKhoanModel;
+
+    public function __construct() {
+        $this->TaiKhoanModel = $this->model('web', 'TaiKhoanModel');
+    }
+
     public function index() {
+        // Kiểm tra xem có phiên đăng nhập nào không
         if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true) {
-            header('Location: ' . _WEB_ROOT . '/admin/dashboard');
-            exit;
+            $this->redirectByRole();
+            return;
         }
 
         $error = '';
+        if (isset($_GET['error'])) {
+            $error = htmlspecialchars($_GET['error']);
+        }
         $this->render('admin/login/index', ['error' => $error]);
     }
 
@@ -16,42 +26,76 @@ class Login extends Controller {
             return;
         }
 
-        $username = trim($_POST['username'] ?? '');
+        $email = htmlspecialchars(trim($_POST['email'] ?? ''));
         $password = trim($_POST['password'] ?? '');
-        $role = $_POST['role'] ?? '';
+        $selectedRole = htmlspecialchars(trim($_POST['role'] ?? 'admin'));
 
-        // Demo accounts
-        $valid_accounts = [
-            ['username' => 'admin',   'password' => '123456', 'role' => 'admin',   'display' => 'Quản trị viên'],
-            ['username' => 'teacher', 'password' => '123456', 'role' => 'teacher', 'display' => 'Giáo viên'],
-            ['username' => 'student', 'password' => '123456', 'role' => 'student', 'display' => 'Học viên'],
-        ];
+        // Kiểm tra email và mật khẩu
+        $user = $this->TaiKhoanModel->kiemTraDangNhap($email, $password);
 
-        $found = false;
-        foreach ($valid_accounts as $acc) {
-            if ($acc['username'] === $username && $acc['password'] === $password && $acc['role'] === $role) {
-                $_SESSION['admin_logged_in'] = true;
-                $_SESSION['admin_username'] = $username;
-                $_SESSION['admin_role'] = $role;
-                $_SESSION['admin_display'] = $acc['display'];
-                $found = true;
-                break;
-            }
-        }
-
-        if ($found) {
-            // Redirect theo role
-            if ($role === 'admin') {
-                header('Location: ' . _WEB_ROOT . '/admin/dashboard');
-            } else if ($role === 'teacher') {
-                header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
-            } else if ($role === 'monitor') {
-                header('Location: ' . _WEB_ROOT . '/web/dashboard');
-            }
+        if (!$user) {
+            header('Location: ' . _WEB_ROOT . '/login?error=' . urlencode('Email hoặc mật khẩu không chính xác.'));
             exit;
         }
 
-        $this->render('admin/login/index', ['error' => 'Tên đăng nhập, mật khẩu hoặc vai trò không đúng. Vui lòng thử lại.']);
+        // Kiểm tra vai trò người dùng
+        $userRole = $user['Vaitro']; 
+        
+        // Kiểm tra xem người dùng có quyền với vai trò được chọn không
+        $isAuthorized = false;
+        
+        if ($selectedRole === 'admin' && (in_array($userRole, ['Admin', 'Quản trị viên']))) {
+            $isAuthorized = true;
+        } elseif ($selectedRole === 'giaovien' && ($userRole === 'Giáo viên')) {
+            $isAuthorized = true;
+        } elseif ($selectedRole === 'hocvien' && (in_array($userRole, ['Học viên', 'Sinh viên']))) {
+            $isAuthorized = true;
+        }
+
+        if (!$isAuthorized) {
+            header('Location: ' . _WEB_ROOT . '/login?error=' . urlencode('Tài khoản của bạn không có quyền truy cập với vai trò này.'));
+            exit;
+        }
+
+        // Thiết lập session
+        $_SESSION['user_id'] = $user['Manguoidung'];
+        $_SESSION['user_email'] = $user['Email'];
+        $_SESSION['user_display'] = $user['Hoten'];
+        $_SESSION['selected_role'] = $selectedRole;
+        
+        // Chuyển hướng và thiết lập flag đăng nhập riêng cho từng vai trò
+        if ($selectedRole === 'admin') {
+            $_SESSION['admin_logged_in'] = true;
+            $_SESSION['admin_role'] = $userRole;
+            $_SESSION['admin_display'] = $user['Hoten'];
+            header('Location: ' . _WEB_ROOT . '/admin/dashboard');
+        } elseif ($selectedRole === 'giaovien') {
+            $_SESSION['teacher_logged_in'] = true;
+            $_SESSION['ma_giao_vien'] = $user['Manguoidung'];
+            header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
+        } else {
+            $_SESSION['student_logged_in'] = true;
+            header('Location: ' . _WEB_ROOT . '/web/dashboard');
+        }
+        exit;
+    }
+
+    /**
+     * Hỗ trợ hàm chuyển hướng dựa trên vai trò trong session
+     */
+    private function redirectByRole() {
+        if (isset($_SESSION['selected_role'])) {
+            $role = $_SESSION['selected_role'];
+
+            if ($role === 'admin') {
+                header('Location: ' . _WEB_ROOT . '/admin/dashboard');
+            } elseif ($role === 'giaovien') {
+                header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
+            } else {
+                header('Location: ' . _WEB_ROOT . '/web/dashboard');
+            }
+        }
+        exit;
     }
 
     public function logout() {
@@ -61,4 +105,3 @@ class Login extends Controller {
         exit;
     }
 }
-
