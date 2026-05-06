@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đăng nhập — EduMaster Admin</title>
+<title>Đăng nhập — Proex Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -160,7 +160,7 @@ body::after {
     <div class="brand">
         <div class="logo-icon">📚</div>
         <div>
-            <div class="brand-name">EduMaster</div>
+            <div class="brand-name">Proex</div>
             <div class="brand-sub">Hệ thống luyện thi trực tuyến</div>
         </div>
     </div>

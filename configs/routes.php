@@ -102,6 +102,9 @@
 
 
     //Config cho các trang Admin
+    $routes['admin/dashboard'] = "admin/dashboard/index";
+    $routes['admin/login'] = "admin/login/index";
+    $routes['admin/login/index'] = "admin/login/index";
 
 
 
@@ -145,6 +148,9 @@
 
 
 
-
-
+// Cấu hình đăng nhập dùng chung cho hệ thống ProEx
+$routes['login'] = "admin/login/index";
+$routes['login/index'] = "admin/login/index";
+$routes['login/auth'] = "admin/login/auth";
+$routes['logout'] = "admin/login/logout";
 //
