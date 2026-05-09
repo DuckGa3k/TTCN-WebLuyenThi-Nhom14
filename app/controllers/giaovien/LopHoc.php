@@ -60,4 +60,5 @@
             $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
+        
     }

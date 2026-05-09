@@ -1,4 +1,5 @@
 <?php
+    require_once(_DIR_ROOT . '/vendor/autoload.php');
     class CauHoi extends Controller{
         private $CauHoiModel; 
         private $LuaChonModel;
@@ -126,9 +127,344 @@
             $this->render("layouts/giaovien_layout", $this->data);
         }
         public function postTaoCauHoi(){
-            echo "<pre>"; print_r($_POST); echo "</pre>";
-            echo "<pre>"; print_r($_FILES); echo "</pre>";
-            if(isset($_POST['opt-trac-nghiem']) && isset($_POST['correct-index']))
-            echo "Đáp án đúng là: " . $_POST['opt-trac-nghiem'][$_POST['correct-index']];
+             header('Content-Type: application/json');
+            // Nhận dữ liệu thô từ request body
+
+            if(is_null($this->ma_giao_vien)){ //Nếu người dùng chưa đăng nhập
+                $response['status'] = false;
+                $response['message'] = "Thầy/Cô cần đăng nhập để thực hiện chức năng này";
+                echo json_encode($response);
+                exit;
+            }
+            $response = [];
+            $response['status'] = false;
+            if($_POST){
+                $validator = $this->validateCauHoi($_POST, false);
+                
+                $response['errors'] = $validator['errors'];
+                $response['validData'] = $validator['validData']; //debug
+                if(!empty($response['errors'])){ //dừng và trả về lỗi
+                    $response['message'] = 'Dữ liệu đầu vào không hợp, thầy/cô hãy kiểm tra lại';
+                    echo json_encode($response); 
+                    return;
+                }
+                $validData = $validator['validData'];
+                //chuẩn bị dữ liệu riêng cho thêm câu hỏi
+                $dataToInsertCauHoi['noi_dung_cau_hoi'] = $validData['noi_dung_cau_hoi'];
+                $dataToInsertCauHoi['do_kho'] = $validData['do_kho'];
+                $dataToInsertCauHoi['dang_cau_hoi'] = $validData['dang_cau_hoi'];
+                $dataToInsertCauHoi['loi_giai'] = $validData['loi_giai'];
+                $dataToInsertCauHoi['trang_thai'] = $validData['trang_thai'];
+                $dataToInsertCauHoi['ma_chuyen_de'] = $validData['chuyen_de'];
+                $dataToInsertCauHoi['ma_giao_vien'] = $this->ma_giao_vien;
+                $result = $this->CauHoiModel->themCauHoi($dataToInsertCauHoi);
+                // Thêm các lựa chọn và hình ảnh(nếu có) sau khi thêm câu hỏi thành công
+                if($result['success'] && isset($result['ma_cau_hoi'])){
+                    //Thêm lựa chọn
+                    $ma_cau_hoi = $result['ma_cau_hoi'];
+                    $dataToInsertLuaChon['ma_cau_hoi'] = $ma_cau_hoi;
+                    foreach($validData['lua_chon'] as $lua_chon){
+                        //chuẩn bị dữ liệu riêng cho thêm lựa chọn
+                        $dataToInsertLuaChon['noi_dung'] = $lua_chon['Noidung'];
+                        $dataToInsertLuaChon['la_dap_an_dung'] = $lua_chon['Ladapandung'];
+                        $dataToInsertLuaChon['thu_tu'] = $lua_chon['Thutu'];
+                        if(!$this->LuaChonModel->themLuaChon($dataToInsertLuaChon)){
+                            $response['message'] = 'Có lỗi khi thêm lựa chọn cho câu hỏi có mã {$ma_cau_hoi}';
+                            echo json_encode($response); 
+                            return;
+                        }
+                    }
+                    //Thêm hình ảnh câu hỏi
+                    if(isset($validData['anh_cau_hoi'])){
+                        $path_to_anh_cau_hoi = $this->uploadImage($validData['anh_cau_hoi'], $ma_cau_hoi, 'cauhoi');
+                        if($path_to_anh_cau_hoi == null){
+                            $response['message'] = 'Có lỗi khi lưu hình ảnh câu hỏi';
+                            echo json_encode($response); 
+                            return;
+                        }
+                        if(!$this->CauHoiModel->capNhatCauHoi(["Hinhanh"=>$path_to_anh_cau_hoi], $ma_cau_hoi)){
+                            $response['message'] = 'Có lỗi thêm hình ảnh câu hỏi cho câu hỏi có mã {$ma_cau_hoi}';
+                            echo json_encode($response); 
+                            return;
+                        }
+                    }
+                    //Thêm hình ảnh lời giải
+                    if(isset($validData['anh_loi_giai'])){
+                        $path_to_anh_loi_giai = $this->uploadImage($validData['anh_loi_giai'], $ma_cau_hoi, 'loigiai');
+                        if($path_to_anh_loi_giai == null){
+                            $response['message'] = 'Có lỗi khi lưu hình ảnh lời giải';
+                            echo json_encode($response); 
+                            return;
+                        }
+                        if(!$this->CauHoiModel->capNhatCauHoi(["HinhanhLoigiai"=>$path_to_anh_loi_giai], $ma_cau_hoi)){
+                            $response['message'] = 'Có lỗi khi thêm hình ảnh lời giải cho câu hỏi có mã {$ma_cau_hoi}';
+                            echo json_encode($response); 
+                            return;
+                        }
+                    }
+                    $response['status'] = true;
+                    $response['message'] = 'Thêm câu hỏi thành công';
+                }else{
+                    $response['message'] = 'Có lỗi khi thêm thông tin câu hỏi';
+                }
+            }else{
+                $response['message'] = "Không nhận được dữ liệu";
+            }
+            echo json_encode($response);
+        }
+        function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
+            // Cấu hình thư mục lưu trữ
+            $targetDir = "public/uploads/giaovien/images/cauhoi/";
+            if($target === "loigiai")
+                $targetDir = "public/uploads/giaovien/images/loigiai/";
+            // Tạo thư mục nếu chưa tồn tại
+            if (!is_dir($targetDir)) {
+                mkdir($targetDir, 0755, true);
+            }
+
+            // Lấy thông tin đuôi mở rộng của tệp gốc (jpg, png, webp...)
+            $fileExtension = strtolower(pathinfo($fileData['name'], PATHINFO_EXTENSION));
+
+            // Tạo tên file mới theo định dạng: q_{mã câu hỏi}_{mã ngẫu nhiên}
+            // Sử dụng uniqid() để đảm bảo không bị trùng tên khi upload nhiều ảnh
+            $newFileName = "q_" . $ma_cau_hoi . "_" . uniqid() . "." . $fileExtension;
+            if($target === "loigiai")
+                $newFileName = "ans_" . $ma_cau_hoi . "_" . uniqid() . "." . $fileExtension;
+            
+            // Đường dẫn đầy đủ để di chuyển tệp đến
+            $targetFilePath = $targetDir . $newFileName;
+
+            // 5. Di chuyển tệp từ thư mục tạm (tmp_name) sang thư mục uploads
+            if (move_uploaded_file($fileData['tmp_name'], $targetFilePath)) {
+                return $targetFilePath; // Thành công, trả về tên file để lưu vào Database
+            }
+
+            return null; // Thất bại
+        }
+        private function validateCauHoi($postData, $isUpdate = false){
+            // Mô tả: Nhận dữ liệu và trả về mảng các lỗi và danh sách dữ liệu hợp lệ để insert/update câu hỏi và lựa chọn
+            $errors = [];
+            $validData = [];
+
+            // Kiểm tra nội dung câu hỏi
+            // Cấu hình Purifier để chỉ cho phép các thẻ an toàn
+            $config = HTMLPurifier_Config::createDefault();
+            $purifier = new HTMLPurifier($config);
+            if(!isset($postData['noi_dung_cau_hoi'])){
+                $errors['noi_dung_cau_hoi'] = "Chưa nhận được dữ liệu về nội dung câu hỏi";
+            }else{
+                $noi_dung_cau_hoi_an_toan_html = $purifier->purify($postData['noi_dung_cau_hoi']);
+                $noi_dung_cau_hoi_plain_text = strip_tags($noi_dung_cau_hoi_an_toan_html);//xóa toàn bộ thẻ html xem người dùng có nhập nội dung gì thật ko
+                if(empty(trim($noi_dung_cau_hoi_plain_text))){
+                    $errors['noi_dung_cau_hoi'] = "Thầy/Cô chưa chọn nhập nội dung cho câu hỏi";
+                }else{
+                    //giới hạn 10000 ký tự
+                    if(strlen($noi_dung_cau_hoi_an_toan_html) > 10000){
+                        $errors['noi_dung_cau_hoi'] = "Nội dung câu hỏi quá dài, thầy/cô vui lòng kiểm tra lại";
+                    }else{
+                        $validData['noi_dung_cau_hoi'] = $noi_dung_cau_hoi_an_toan_html;
+                    }
+                }
+            }
+            
+            //Kiểm tra ảnh câu hỏi
+            if(isset($_FILES['anh-cau-hoi']) && $_FILES['anh-cau-hoi']['error'] === UPLOAD_ERR_OK){
+                $allowed = ['image/jpeg', 'image/png'];
+                if (!in_array($_FILES['anh-cau-hoi']['type'], $allowed)) {
+                    $errors['anh_cau_hoi'] = "Định dạng ảnh không hợp lệ (yêu cầu .png hoặc jpeg)";
+                }else{
+                    if ($_FILES['anh-cau-hoi']['size'] > 5 * 1024 * 1024) {
+                        $errors['anh_cau_hoi'] = "Ảnh tải lên quá lớn (tối đa 5MB)";
+                    }else{
+                        $validData['anh_cau_hoi'] = $_FILES['anh-cau-hoi'];
+                    }
+                }
+            }
+            //Kiểm tra ảnh lời giải
+            if(isset($_FILES['anh-loi-giai']) && $_FILES['anh-loi-giai']['error'] === UPLOAD_ERR_OK){
+                $allowed = ['image/jpeg', 'image/png'];
+                if (!in_array($_FILES['anh-loi-giai']['type'], $allowed)) {
+                    $errors['anh_loi_giai'] = "Định dạng ảnh không hợp lệ.";
+                }else{
+                    if ($_FILES['anh-loi-giai']['size'] > 5 * 1024 * 1024) {
+                        $errors['anh_loi_giai'] = "Ảnh tải lên quá lớn (tối đa 5MB)";
+                    }else{
+                        $validData['anh_loi_giai'] = $_FILES['anh-loi-giai'];
+                    }
+                }
+            }
+
+            //Kiểm tra chuyên đề
+            if(!isset($postData['chuyen_de'])){
+                $errors['chuyen_de'] = "Chưa nhận được dữ liệu về chuyên đề câu hỏi";
+            }elseif(empty(trim($postData['chuyen_de']))){
+                $errors['chuyen_de'] = "Thầy/Cô chưa chọn chuyên đề cho câu hỏi";
+            }elseif(!filter_var($postData['chuyen_de'], FILTER_VALIDATE_INT)){
+                $errors['chuyen_de'] = "Mã chuyên đề không hợp lệ";
+            }else{
+                $chuyen_de_ton_tai = $this->ChuyenDeModel->layChuyenDeTheoMa($postData['chuyen_de']);
+                if($chuyen_de_ton_tai === false){
+                    $errors['chuyen_de'] = "Chuyên đề không tồn tại, có thể chuyên đề đã bị xóa hoặc dữ liệu gửi lên không chính xác";
+                }else{
+                    $validData['chuyen_de'] = $postData['chuyen_de'];
+                }
+            }
+
+            //Kiểm tra độ khó
+            $allowed_do_kho = ['Nhận biết', 'Thông hiểu', 'VD', 'VDC'];
+            if(!isset($postData['do_kho'])){
+                $errors['do_kho'] = "Chưa nhận được dữ liệu về độ khó câu hỏi";
+            }elseif(empty(trim($postData['do_kho']))){
+                $errors['do_kho'] = "Thầy/Cô chưa chọn độ khó cho câu hỏi";
+            }else{
+                if(!in_array($postData['do_kho'], $allowed_do_kho)){
+                    $errors['do_kho'] = "Độ khó câu hỏi không hợp lệ, hãy kiểm tra lại";
+                }else{
+                    $validData['do_kho'] = $postData['do_kho'];
+                }
+            }
+
+            //Kiểm tra dạng câu hỏi
+            $allowed_dang_cau_hoi = ['Trắc nghiệm', 'Nhận định', 'Điền đáp án'];
+            if(!isset($postData['dang_cau_hoi'])){
+                $errors['dang_cau_hoi'] = "Chưa nhận được dữ liệu về dạng câu hỏi";
+            }else{
+                if(!in_array($postData['dang_cau_hoi'], $allowed_dang_cau_hoi)){
+                    $errors['dang_cau_hoi'] = "Dạng câu hỏi không hợp lệ, hãy kiểm tra lại";
+                }else{
+                    $validData['dang_cau_hoi'] = $postData['dang_cau_hoi'];
+                }
+            }
+
+            //Kiểm tra các lựa chọn của câu hỏi
+            if(isset($validData['dang_cau_hoi'])){
+                switch($validData['dang_cau_hoi']){
+                    case "Trắc nghiệm":{
+                        //Kiểm tra người dùng đã nhập đầy đủ nội dung các lựa chọn chưa
+                        if(!isset($postData['opt_trac_nghiem'])){
+                            $errors['lua_chon'] = "Chưa nhận được dữ liệu về các lựa chọn của câu hỏi";
+                        }else{
+                            //nếu opt_trac_nghiem ko phải dạng mảng và ko có đúng 4 lựa chọn
+                            if(is_array($postData['opt_trac_nghiem']) && count($postData['opt_trac_nghiem']) == 4){
+                                foreach($postData['opt_trac_nghiem'] as $lua_chon){
+                                    if(empty(trim($purifier->purify($lua_chon)))){
+                                        $errors['lua_chon'] = "Thầy/Cô chưa điền đầy đủ nội dung cho các lựa chọn";
+                                        break;
+                                    }
+                                }
+                            }else{
+                                $errors['lua_chon'] = "Dữ liệu về các lựa chọn không hợp lệ";
+                            }
+                        }
+                        //Kiểm tra người dùng đã tick đáp án đúng chưa
+                        if(!isset($postData['correct_index'])){
+                            $errors['dap_an'] = " Thầy/Cô chưa chọn đáp án đúng cho câu hỏi";
+                        }else{
+                            $allowed_correct_index = ['0', '1', '2', '3'];
+                            if(!in_array($postData['correct_index'], $allowed_correct_index)){
+                                $errors['dap_an'] = "Dữ liệu xác định lựa chọn đúng không hợp lệ";
+                            }
+                        }
+                        if(!isset($errors['lua_chon']) && !isset($errors['dap_an'])){ //nếu dữ liệu về lựa chọn và đáp án đúng đã hợp lệ 
+                            $validData['lua_chon'] = [];
+                            foreach($postData['opt_trac_nghiem'] as $index=>$lua_chon){
+                                $validData['lua_chon'][$index]['Noidung'] = $purifier->purify($lua_chon);
+                                $validData['lua_chon'][$index]['Thutu'] = $index;
+                                //vì correct_index lưu thứ tự lựa chọn đúng (0->3) nên ta kiểm tra như này
+                                if($index === (int) $postData['correct_index']){
+                                    $validData['lua_chon'][$index]['Ladapandung'] = 1;
+                                }else{
+                                    $validData['lua_chon'][$index]['Ladapandung'] = 0;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    case "Nhận định":{
+                        //Kiểm tra người dùng đã nhập đầy đủ nội dung các lựa chọn chưa
+                        if(!isset($postData['opt_nhan_dinh'])){
+                            $errors['lua_chon'] = "Chưa nhận được dữ liệu về các nhận định của câu hỏi";
+                        }else{
+                            if(is_array($postData['opt_nhan_dinh']) && count($postData['opt_nhan_dinh']) >=1){
+                                foreach($postData['opt_nhan_dinh'] as $nhan_dinh){
+                                    if(empty(trim($purifier->purify($nhan_dinh)))){
+                                        $errors['lua_chon'] = "Thầy/Cô chưa điền đầy đủ nội dung cho các nhận định";
+                                        break;
+                                    }
+                                }
+                            }else{
+                                $errors['lua_chon'] = "Dữ liệu về các nhận định không hợp lệ";
+                            }
+                        }
+                        //Kiểm tra người dùng tick đúng sai cho nhận định như nào
+                        if(!isset($postData['correct_indexes'])){
+                            $errors['dap_an'] = "Dữ liệu xác định nhận định đúng không hợp lệ";
+                        }else{
+                            if(!isset($errors['lua_chon'])){
+                                if(count($postData['correct_indexes']) != count($postData['opt_nhan_dinh'])){
+                                    $errors['dap_an'] = "Dữ liệu xác định nhận định đúng không hợp lệ";
+                                }
+                            }
+                        }
+                        if(!isset($errors['lua_chon']) && !isset($errors['dap_an'])){
+                            $validData['lua_chon'] = [];
+                            foreach($postData['opt_nhan_dinh'] as $index=>$nhan_dinh){
+                                $validData['lua_chon'][$index]['Noidung'] = $purifier->purify($nhan_dinh);
+                                $validData['lua_chon'][$index]['Thutu'] = $index;
+                                //correct_indexes có dạng [0=>0, 1=>0, 2=>1], suy ra nhận định thứ 1 và 2 sai, thứ 3 đúng
+                                //nếu vị trí thứ index của correct_indexes là 1 chứng tỏ nhận định đc tick đúng
+                                if((int)$postData['correct_indexes'][$index] === 1){
+                                    $validData['lua_chon'][$index]['Ladapandung'] = 1;
+                                }else{
+                                    $validData['lua_chon'][$index]['Ladapandung'] = 0;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    case "Điền đáp án":{
+                        if(!isset($postData['dap_an_dien'])){
+                            $errors['dap_an_dien'] = "Chưa nhận được dữ liệu về các đáp án của câu hỏi";
+                        }else{
+                            if(empty($purifier->purify($postData['dap_an_dien']))){
+                                $errors['lua_chon'] = "Thầy/Cô chưa điền đáp án cho câu hỏi";
+                                break;
+                            }else{
+                                $validData['lua_chon'][0]['Noidung'] = $purifier->purify($postData['dap_an_dien']);
+                                $validData['lua_chon'][0]['Thutu'] = 0;
+                                $validData['lua_chon'][0]['Ladapandung'] = 1;
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            //Kiểm tra lời giải câu hỏi
+            if(isset($postData['loi_giai'])){
+                $loi_giai_an_toan_html = $purifier->purify($postData['loi_giai']);
+                $loi_giai_plain_text = strip_tags($loi_giai_an_toan_html);//xóa toàn bộ thẻ html xem người dùng có nhập nội dung gì thật ko
+                //giới hạn 10000 ký tự
+                if(strlen($loi_giai_an_toan_html) > 10000){
+                    $errors['loi_giai'] = "Lời giải câu hỏi quá dài, thầy/cô vui lòng kiểm tra lại";
+                }else{
+                    $validData['loi_giai'] = $loi_giai_an_toan_html;
+                }
+            }
+
+            //Kiểm tra trạng thái
+            $allowed_trang_thai = ['Bản nháp', 'Đã phát hành'];
+            if(!isset($postData['trang_thai'])){
+                $errors['trang_thai'] = "Chưa nhận được dữ liệu về trạng thái câu hỏi";
+            }elseif(empty(trim($postData['trang_thai']))){
+                $errors['trang_thai'] = "Thầy/Cô chưa chọn trạng thái cho câu hỏi";
+            }else{
+                if(!in_array($postData['trang_thai'], $allowed_trang_thai)){
+                    $errors['trang_thai'] = "Trạng thái câu hỏi không hợp lệ, hãy kiểm tra lại";
+                }else{
+                    $validData['trang_thai'] = $postData['trang_thai'];
+                }
+            }
+            return ['errors'=>$errors, 'validData'=>$validData];
         }
     }

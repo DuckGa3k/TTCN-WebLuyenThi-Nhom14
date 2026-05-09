@@ -7,4 +7,15 @@
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetchAll();
             return $this->data;
         }
+        public function themLuaChon($data){
+            $sql = "INSERT INTO {$this->table}(Noidung, Ladapandung, Thutu, Macauhoi) 
+            VALUES(:noi_dung, :la_dap_an_dung, :thu_tu, :ma_cau_hoi);"; 
+            $this->data = $this->query($sql, 
+            [":noi_dung"=>$data['noi_dung'],
+            ":la_dap_an_dung"=>$data['la_dap_an_dung'],
+            ":thu_tu"=>$data['thu_tu'],
+            ":ma_cau_hoi"=>$data['ma_cau_hoi']],
+            false);
+            return $this->data;
+        }
     }

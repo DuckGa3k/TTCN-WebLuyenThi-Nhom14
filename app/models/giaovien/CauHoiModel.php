@@ -85,4 +85,34 @@
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
             return $this->data;
         }
+        public function themCauHoi($data){
+            $sql = "INSERT INTO {$this->table}(Noidung, Dokho, Dangcauhoi, Loigiai, Trangthai, Magiaovien, Machuyende) VALUES(:noi_dung_cau_hoi, :do_kho, :dang_cau_hoi, :loi_giai, :trang_thai, :ma_giao_vien, :ma_chuyen_de);";
+            $this->data = $this->query($sql, 
+            [":noi_dung_cau_hoi"=>$data['noi_dung_cau_hoi'],
+            ":do_kho"=>$data['do_kho'],
+            ":dang_cau_hoi"=>$data['dang_cau_hoi'],
+            ":loi_giai"=>$data['loi_giai'],
+            ":trang_thai"=>$data['trang_thai'],
+            ":ma_giao_vien"=>$data['ma_giao_vien'],
+            ":ma_chuyen_de"=>$data['ma_chuyen_de']], 
+            false);
+            return ["success"=> $this->data, "ma_cau_hoi"=>$this->lastInsertId()];
+        }
+        public function capNhatCauHoi($data, $ma_cau_hoi){
+            //$data có dạng ['column'=>value]
+            $allowed_column = ["Noidung", "Hinhanh", "Dokho", "Dangcauhoi", "Loigiai", "HinhanhLoigiai", "Trangthai", "Magiaovien", "Machuyende"]; 
+            $fields = [];
+            $params[':ma_cau_hoi'] = $ma_cau_hoi;
+            foreach($data as $column=>$value){
+                if(in_array($column, $allowed_column)){
+                    $placeholder = ":" . $column;
+                    $fields[] =  $column . "=" . $placeholder; //Tạo mảng có dạng ["Noidung=:Noidung", "Hinhanh=:Hinhanh"]
+                    $params[$placeholder] = $value;
+                }
+            }
+            $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
+            $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }
     }

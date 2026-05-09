@@ -57,88 +57,88 @@ document.addEventListener('DOMContentLoaded', function() {
     //#endregion
 
     //#region Logic thay đổi giao diện theo Dạng câu hỏi
-    function capNhatValueCheckBoxNhanDinh(){
-        //cập nhật lại value sau mỗi lần thêm/xóa nhận định
-        const checkboxNhanDinh = document.querySelectorAll("input[name*='correct-indexes[]']");//các checkbox xác định opt được tick
-        checkboxNhanDinh.forEach((checkbox,index) => {
-            checkbox.value = index; //duyệt qua các checkbox và reset giá trị thuộc tính value về theo đúng thứ tự từ trên xuống
-        });
-    }
-    const dangCauHoiSelect = document.getElementById('dangcauhoi');
-    const dynamic_options_container = document.getElementById('dynamic-options-container');
-    //Phương thức render giao diện điền lựa chọn tùy theo dạng câu hỏi (trắc nghiệm, nhận định, điền đáp)
-    function renderLuaChon() {
-        // correct_index là của dạng trắc nghiệm còn correct_indexes là của dạng nhận định, sử dụng value là index (0,1,2) để xác định lựa chọn đúng
-        const type = dangCauHoiSelect.value;
-        dynamic_options_container.innerHTML = ''; 
-        let i = 0;
-        if (type === 'Trắc nghiệm') {
-            dynamic_options_container.innerHTML = `<h5>Các lựa chọn trắc nghiệm</h5>`;
-            ['A', 'B', 'C', 'D'].forEach(label => {
-                dynamic_options_container.innerHTML += `
-                    <div class="input-group mb-2">
-                        <div class="input-group-text">
-                            <input type="radio" name="correct-index" value="${i++}"> <span class="ms-2">${label}</span>
-                        </div>
-                        <input type="text" class="form-control opt-trac-nghiem" name="opt-trac-nghiem[]" placeholder="Nội dung lựa chọn ${label}">
-                    </div>`;
+        function capNhatValueCheckBoxNhanDinh(){
+            //cập nhật lại value sau mỗi lần thêm/xóa nhận định
+            const checkboxNhanDinh = document.querySelectorAll("input[name*='correct-indexes[]']");//các checkbox xác định opt được tick
+            checkboxNhanDinh.forEach((checkbox,index) => {
+                checkbox.value = index; //duyệt qua các checkbox và reset giá trị thuộc tính value về theo đúng thứ tự từ trên xuống
             });
-        } else if (type === 'Nhận định') {
-            let i = 0;
-            dynamic_options_container.innerHTML = `
-                <div class="d-flex justify-content-between">
-                    <h5>Danh sách nhận định</h5>
-                    <button type="button" class="btn btn-sm btn-success" id="addNhanDinh">+ Thêm nhận định</button>
-                </div>
-                <div id="nhan-dinh-list" class="mt-2">
-                    <div class="input-group mb-2 nhandinh-item">
-                        <input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
-                        <div class="input-group-text">
-                            <input type="checkbox" name="correct-indexes[]" value="${i++}"> 
-                            <span class="ms-1">Đáp án đúng</span>
-                        </div>
-                        <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>
-                    </div>
-                </div>`;
-            //Xử lý sự kiện bấm nút Thêm nhận định (tạo 1 đoạn HTML giống bên trên từ đoạn name="opt-nhan-dinh[])
-            document.getElementById('addNhanDinh').addEventListener('click', function() {
-                const nhan_dinh_item = document.createElement('div'); //tạo 1 phần tử div có vai trò là nhan_dinh_item
-                nhan_dinh_item.className = 'input-group mb-2 nhandinh-item';
-                nhan_dinh_item.innerHTML = 
-                `<input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
-                <div class="input-group-text">
-                    <input type="checkbox" name="correct-indexes[]" value="${i++}">
-                    <span class="ms-1">Đáp án đúng</span>
-                </div>
-                <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>`;
-                document.getElementById('nhan-dinh-list').appendChild(nhan_dinh_item);
-                capNhatValueCheckBoxNhanDinh();
-            });
-            //Xử lý sự kiện bấm nút Xóa nhận định, khi người dùng bấm vào đúng nút Xóa trong dynamic-options-container 
-            //thì sẽ xóa nhận định tương ứng
-            document.getElementById('dynamic-options-container').addEventListener('click', function(e) {
-                // Kiểm tra nếu phần tử được click có class xóa nhận định
-                if (e.target && e.target.classList.contains('btn-remove-nhandinh')) {
-                    const items = document.querySelectorAll('.nhandinh-item'); //lấy tất cả các nhận định item hiện có
-                    // Luồng phụ: Chỉ cho phép xóa nếu có nhiều hơn 1 nhận định
-                    // (Tránh trường hợp xóa sạch không còn ô nhập nào)
-                    if (items.length > 1) {
-                        e.target.closest('.nhandinh-item').remove(); //xóa phần tử div có .nhandinh-item gần nhất của nút xóa được bấm
-                    } else {
-                        alert('Cần có ít nhất một nhận định.');
-                    }
-                    capNhatValueCheckBoxNhanDinh();
-                }
-            });
-        } else if (type === 'Điền đáp án') {
-            dynamic_options_container.innerHTML = `
-                <h5 class="form-label">Đáp án đúng</h5>
-                <input type="text" class="form-control" name="dap-an-dien" placeholder="Nhập đáp án">`;
         }
-    }
-    
-    dangCauHoiSelect.addEventListener('change', renderLuaChon);
-    renderLuaChon(); // Chạy lần đầu
+        const dangCauHoiSelect = document.getElementById('select-dang-cau-hoi');
+    //Phương thức render giao diện điền lựa chọn tùy theo dạng câu hỏi (trắc nghiệm, nhận định, điền đáp)
+        function renderLuaChon() {
+            const dynamic_options_container = document.getElementById('dynamic-options-container');
+            // correct_index là của dạng trắc nghiệm còn correct_indexes là của dạng nhận định, sử dụng value là index (0,1,2) để xác định lựa chọn đúng
+            const type = dangCauHoiSelect.value;
+            dynamic_options_container.innerHTML = ''; 
+            let i = 0;
+            if (type === 'Trắc nghiệm') {
+                dynamic_options_container.innerHTML = `<h5>Các lựa chọn trắc nghiệm</h5>`;
+                ['A', 'B', 'C', 'D'].forEach(label => {
+                    dynamic_options_container.innerHTML += `
+                        <div class="input-group mb-2">
+                            <div class="input-group-text">
+                                <input type="radio" name="correct-index" value="${i++}"> <span class="ms-2">${label}</span>
+                            </div>
+                            <input type="text" class="form-control opt-trac-nghiem" name="opt-trac-nghiem[]" placeholder="Nội dung lựa chọn ${label}">
+                        </div>`;
+                });
+            } else if (type === 'Nhận định') {
+                let i = 0;
+                dynamic_options_container.innerHTML = `
+                    <div class="d-flex justify-content-between">
+                        <h5>Danh sách nhận định</h5>
+                        <button type="button" class="btn btn-sm btn-success" id="addNhanDinh">+ Thêm nhận định</button>
+                    </div>
+                    <div id="nhan-dinh-list" class="mt-2">
+                        <div class="input-group mb-2 nhandinh-item">
+                            <input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
+                            <div class="input-group-text">
+                                <input type="checkbox" name="correct-indexes[]" value="${i++}"> 
+                                <span class="ms-1">Đáp án đúng</span>
+                            </div>
+                            <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>
+                        </div>
+                    </div>`;
+                //Xử lý sự kiện bấm nút Thêm nhận định (tạo 1 đoạn HTML giống bên trên từ đoạn name="opt-nhan-dinh[])
+                document.getElementById('addNhanDinh').addEventListener('click', function() {
+                    const nhan_dinh_item = document.createElement('div'); //tạo 1 phần tử div có vai trò là nhan_dinh_item
+                    nhan_dinh_item.className = 'input-group mb-2 nhandinh-item';
+                    nhan_dinh_item.innerHTML = 
+                    `<input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
+                    <div class="input-group-text">
+                        <input type="checkbox" name="correct-indexes[]" value="${i++}">
+                        <span class="ms-1">Đáp án đúng</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>`;
+                    document.getElementById('nhan-dinh-list').appendChild(nhan_dinh_item);
+                    capNhatValueCheckBoxNhanDinh();
+                });
+                //Xử lý sự kiện bấm nút Xóa nhận định, khi người dùng bấm vào đúng nút Xóa trong dynamic-options-container 
+                //thì sẽ xóa nhận định tương ứng
+                document.getElementById('dynamic-options-container').addEventListener('click', function(e) {
+                    // Kiểm tra nếu phần tử được click có class xóa nhận định
+                    if (e.target && e.target.classList.contains('btn-remove-nhandinh')) {
+                        const items = document.querySelectorAll('.nhandinh-item'); //lấy tất cả các nhận định item hiện có
+                        // Luồng phụ: Chỉ cho phép xóa nếu có nhiều hơn 1 nhận định
+                        // (Tránh trường hợp xóa sạch không còn ô nhập nào)
+                        if (items.length > 1) {
+                            e.target.closest('.nhandinh-item').remove(); //xóa phần tử div có .nhandinh-item gần nhất của nút xóa được bấm
+                        } else {
+                            alert('Cần có ít nhất một nhận định.');
+                        }
+                        capNhatValueCheckBoxNhanDinh();
+                    }
+                });
+            } else if (type === 'Điền đáp án') {
+                dynamic_options_container.innerHTML = `
+                    <h5 class="form-label">Đáp án đúng</h5>
+                    <input type="text" class="form-control" name="dap-an-dien" placeholder="Nhập đáp án">`;
+            }
+        }
+
+        dangCauHoiSelect.addEventListener('change', renderLuaChon);
+        renderLuaChon(); // Chạy lần đầu
     //#endregion
 
     //#region Logic hiển thị môn học khi thay đổi chuyên đề
@@ -288,63 +288,166 @@ document.addEventListener('DOMContentLoaded', function() {
     //#region Logic lưu câu hỏi
         //Gán giá trị từ ô nhập Nội dung câu hỏi và và Lời giải cho thẻ input hidden
         const btnSave = document.getElementById("btn-luu-cau-hoi");
-        btnSave.addEventListener('click', function(){
-            const inputNoiDungCauHoi = document.getElementById("input-noi-dung-cau-hoi");
-            const inputLoiGiai = document.getElementById("input-loi-giai");
-            inputNoiDungCauHoi.value = quillNoidung.root.innerHTML;
-            inputLoiGiai.value = quillLoigiai.root.innerHTML;
+        btnSave.addEventListener('click', function(e){
+            e.preventDefault();
+
+            const formTaoCauHoi = document.getElementById('form-tao-cau-hoi');
+            const formData = formTaoCauHoi!=null?new FormData(formTaoCauHoi):null;
+
+            const noidungcauhoi = quillNoidung !== null?quillNoidung.root.innerHTML:"";
+            formData.append("noi_dung_cau_hoi", noidungcauhoi);
+
+            const loigiai = quillLoigiai !== null?quillLoigiai.root.innerHTML:"";
+            formData.append("loi_giai", loigiai);
+
+            const inputChuyenDe = document.getElementById("select-chuyen-de");
+            const chuyende = inputChuyenDe !== null?inputChuyenDe.value:null;
+            formData.append("chuyen_de", chuyende);
+
+            const inputDoKho = document.getElementById("select-do-kho");
+            const dokho = inputDoKho !== null?inputDoKho.value:null;
+            formData.append("do_kho", dokho);
+            
+            const inputDangCauHoi = document.getElementById("select-dang-cau-hoi");
+            const dangcauhoi = inputDangCauHoi !== null?inputDangCauHoi.value:null;
+            formData.append("dang_cau_hoi", dangcauhoi);
+
+            //Trắc nghiệm
+            const inputOptTracNghiem = document.querySelectorAll("input.opt-trac-nghiem"); //lấy các lựa chọn
+            if(inputOptTracNghiem !== null){
+                inputOptTracNghiem.forEach(input => {
+                    formData.append('opt_trac_nghiem[]', input.value);
+                });
+            }
+            const correctAnsTracNghiem = document.querySelector("input[name*='correct-index']:checked"); //lấy radio button xác định lựa chọn đúng
+            if(correctAnsTracNghiem != null){
+                formData.append('correct_index', correctAnsTracNghiem.value);
+            }
+
+            //Nhận định
+            const inputOptNhanDinh = document.querySelectorAll("input[name*='opt-nhan-dinh[]'"); //lấy các nhận định
+            if(inputOptNhanDinh !== null){
+                inputOptNhanDinh.forEach(input => {
+                    formData.append('opt_nhan_dinh[]', input.value);
+                });
+            }
+
+            const correctAnsNhanDinh = document.querySelectorAll("input[name*='correct-indexes[]']"); //lấy checkbox xác định nhận định đúng
+            if(correctAnsNhanDinh !== null){
+                correct_indexes = [];
+                correctAnsNhanDinh.forEach((checkbox)=>{
+                    formData.append('correct_indexes[]', checkbox.checked ? 1 : 0);
+                })
+            }
+
+            //Điền đáp án
+            const dapAnDien = document.querySelector("input[name*='dap-an-dien']");
+            if(dapAnDien != null){
+                formData.append('dap_an_dien', dapAnDien.value);
+            }
+            
+            const inputTrangThai = document.getElementById("select-trang-thai");
+            const trangthai = inputTrangThai !== null?inputTrangThai.value:null;
+            formData.append('trang_thai', trangthai);
+
+            // for (let [key, value] of formData.entries()) {
+            //     console.log(key, value);
+            // }
+            //Xử lý AJAX
+            fetch(WEB_ROOT + "/giaovien/cauhoi/postTaoCauHoi", {
+                method: "POST", 
+                body: formData
+            })
+            .then(response=> response.json())
+            .then(data=>{
+                console.log(data);
+                //Hiển thị message bằng toast
+                const toastEl = document.getElementById('thongbaoToast');
+                const toast = new bootstrap.Toast(toastEl);
+                const toastBody = document.querySelector('#thongbaoToast .toast-body');
+                toastBody.innerHTML = data.message;
+                
+                if(data.status){
+                    
+                    toast.show();
+                    //load lại trang sau khi tắt toast 
+                    toastEl.addEventListener('hidden.bs.toast', function () {
+                        location.reload();
+                    });
+                }else{
+                    toast.show();
+                    const errorNoiDungCauHoi = document.getElementById('error-noi-dung-cau-hoi');
+                    if(errorNoiDungCauHoi != null){
+                         if(data.errors.noi_dung_cau_hoi != null)
+                            errorNoiDungCauHoi.innerHTML = data.errors.noi_dung_cau_hoi;
+                         else
+                            errorNoiDungCauHoi.innerHTML = "";
+                    }
+                    const errorHinhAnhCauHoi = document.getElementById('error-hinh-anh-cau-hoi');
+                    if(errorHinhAnhCauHoi != null){
+                         if(data.errors.anh_cau_hoi != null)
+                            errorHinhAnhCauHoi.innerHTML = data.errors.anh_cau_hoi;
+                        else
+                            errorHinhAnhCauHoi.innerHTML = "";
+                    }
+                    const errorChuyenDe = document.getElementById('error-chuyen-de');
+                    if(errorChuyenDe != null){
+                         if(data.errors.chuyen_de != null)
+                            errorChuyenDe.innerHTML = data.errors.chuyen_de;
+                        else
+                            errorChuyenDe.innerHTML = "";
+                    }
+                    const errorDoKho = document.getElementById('error-do-kho');
+                    if(errorDoKho != null){
+                         if(data.errors.do_kho != null)
+                            errorDoKho.innerHTML = data.errors.do_kho;
+                        else
+                            errorDoKho.innerHTML = "";
+                    }
+                    const errorDangCauHoi = document.getElementById('error-dang-cau-hoi');
+                    if(errorDangCauHoi != null){
+                         if(data.errors.dang_cau_hoi != null)
+                            errorDangCauHoi.innerHTML = data.errors.dang_cau_hoi;
+                        else
+                            errorDangCauHoi.innerHTML = "";
+                    }
+                    const errorLuaChon = document.getElementById('error-lua-chon');
+                    if(errorLuaChon != null){
+                         if(data.errors.lua_chon != null)
+                            errorLuaChon.innerHTML = data.errors.lua_chon;
+                        else
+                            errorLuaChon.innerHTML = "";
+                    }
+                    const errorDapAn = document.getElementById('error-dap-an');
+                    if(errorDapAn != null){
+                         if(data.errors.dap_an != null)
+                            errorDapAn.innerHTML = data.errors.dap_an;
+                        else
+                            errorDapAn.innerHTML = "";
+                    }
+                    const errorLoiGiai = document.getElementById('error-loi-giai');
+                    if(errorLoiGiai != null){
+                         if(data.errors.loi_giai != null)
+                            errorLoiGiai.innerHTML = data.errors.loi_giai;
+                        else
+                            errorLoiGiai.innerHTML = "";
+                    }
+                    const errorHinhAnhLoiGiai = document.getElementById('error-hinh-anh-loi-giai');
+                    if(errorHinhAnhLoiGiai != null){
+                         if(data.errors.anh_loi_giai != null)
+                            errorHinhAnhLoiGiai.innerHTML = data.errors.anh_loi_giai;
+                        else
+                            errorHinhAnhLoiGiai.innerHTML = "";
+                    }
+                    const errorTrangThai = document.getElementById('error-trang-thai-cau-hoi');
+                    if(errorTrangThai != null){
+                         if(data.errors.trang_thai != null)
+                            errorTrangThai.innerHTML = data.errors.trang_thai;
+                        else
+                            errorTrangThai.innerHTML = "";
+                    }
+                }
+            });
         });
-
     //#endregion
-    // Kiểm tra tệp (Luồng phụ 1)
-    // document.querySelectorAll('input[type="file"]').forEach(input => {
-    //     input.addEventListener('change', function() {
-    //         const file = this.files[0];
-    //         const errorArea = this.nextElementSibling;
-    //         errorArea.innerText = '';
-
-    //         if (file) {
-    //             const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-    //             if (!validTypes.includes(file.type)) {
-    //                 errorArea.innerText = 'Tệp không đúng định dạng (.jpg, .png, ...)';
-    //                 this.value = '';
-    //             } else if (file.size > 2 * 1024 * 1024) { // 2MB
-    //                 errorArea.innerText = 'Kích thước tệp vượt quá 2MB';
-    //                 this.value = '';
-    //             }
-    //         }
-    //     });
-    // });
-
-    // Submit và Kiểm tra hợp lệ (Luồng phụ 2)
-    // document.getElementById('questionForm').addEventListener('submit', function(e) {
-    //     let hasError = false;
-    //     document.querySelectorAll('.error-msg').forEach(m => m.innerText = '');
-
-    //     // Lấy dữ liệu từ Quill
-    //     const content = quillNoidung.root.innerHTML.trim();
-    //     if (content === '<p><br></p>' || content === '') {
-    //         document.getElementById('err-noidung').innerText = 'Chưa nhập nội dung câu hỏi';
-    //         hasError = true;
-    //     }
-
-    //     if (document.getElementById('chuyende').value === '') {
-    //         alert('Chưa chọn chuyên đề');
-    //         hasError = true;
-    //     }
-
-    //     // Kiểm tra đáp án trắc nghiệm
-    //     if (dangCauHoiSelect.value === 'trac-nghiem') {
-    //         const selected = document.querySelector('input[name="correct_ans"]:checked');
-    //         if (!selected) {
-    //             document.getElementById('err-options').innerText = 'Chưa chọn đáp án đúng cho trắc nghiệm';
-    //             hasError = true;
-    //         }
-    //     }
-
-    //     if (hasError) {
-    //         e.preventDefault();
-    //         alert('Vui lòng kiểm tra lại thông tin thiếu!');
-    //     }
-    // });
 });
