@@ -8,12 +8,8 @@ class TaiKhoanModel extends Model {
         $user = $this->query($sql, [':email' => $email], true)->fetch();
 
         if ($user) {
-            // Kiểm tra mật khẩu: nếu database dùng password_hash thì dùng password_verify
+            // Chỉ sử dụng password_verify để đảm bảo an toàn
             if (password_verify($matkhau, $user['Matkhau'])) {
-                return $user;
-            }
-            // Nếu chưa mã hóa thì so sánh thẳng (legacy support)
-            if ($matkhau === $user['Matkhau']) {
                 return $user;
             }
         }

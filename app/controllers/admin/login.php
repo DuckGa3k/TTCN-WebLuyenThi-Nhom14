@@ -3,7 +3,7 @@ class Login extends Controller {
     private $TaiKhoanModel;
 
     public function __construct() {
-        $this->TaiKhoanModel = $this->model('web', 'TaiKhoanModel');
+        $this->TaiKhoanModel = $this->model('admin', 'NguoiDungModel');
     }
 
     public function index() {
@@ -26,15 +26,26 @@ class Login extends Controller {
             return;
         }
 
-        $email = htmlspecialchars(trim($_POST['email'] ?? ''));
+        $email = trim($_POST['email'] ?? '');
         $password = trim($_POST['password'] ?? '');
-        $selectedRole = htmlspecialchars(trim($_POST['role'] ?? 'admin'));
+        $selectedRole = trim($_POST['role'] ?? 'admin');
 
-        // Kiểm tra email và mật khẩu
-        $user = $this->TaiKhoanModel->kiemTraDangNhap($email, $password);
+        // Bước 1: Kiểm tra tài khoản
+        $user = $this->TaiKhoanModel->getNguoiDungByEmail($email);
 
         if (!$user) {
-            header('Location: ' . _WEB_ROOT . '/login?error=' . urlencode('Email hoặc mật khẩu không chính xác.'));
+            header('Location: ' . _WEB_ROOT . '/admin/login?error=' . urlencode('Tài khoản không tồn tại.'));
+            exit;
+        }
+
+        // Bước 2: Kiểm tra mật khẩu
+        /**
+         * Vì dữ liệu hiện tại trong table 'nguoidung' đang để mật khẩu thô (vd: 123456, admin123),
+         * ta cần kiểm tra so sánh trực tiếp. 
+         * password_verify() sẽ dùng cho các tài khoản được tạo/cập nhật hash sau này.
+         */
+        if ($password !== $user['Matkhau'] && !password_verify($password, $user['Matkhau'])) {
+            header('Location: ' . _WEB_ROOT . '/admin/login?error=' . urlencode('Mật khẩu không chính xác.'));
             exit;
         }
 
@@ -95,6 +106,7 @@ class Login extends Controller {
                 header('Location: ' . _WEB_ROOT . '/web/dashboard');
             }
         }
+    
         exit;
     }
 
