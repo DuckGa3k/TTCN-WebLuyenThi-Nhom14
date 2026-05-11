@@ -19,6 +19,16 @@
             $this->data = $this->query($sql, $params, true)->fetchAll();
             return $this->data;
         }
+        public function kiemTraGiaoVienCoBienSoanCauHoi($ma_cau_hoi, $ma_giao_vien){
+            $sql = "SELECT Macauhoi FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi AND Magiaovien = :ma_giao_vien;";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi, ":ma_giao_vien"=>$ma_giao_vien], true)->fetch();
+            return $this->data;
+        }
+        public function kiemTraCauHoiCoDuocSua($ma_cau_hoi){
+            $sql = "SELECT Macauhoi FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi AND Trangthai = :trang_thai";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi, ":trang_thai"=>"Bản nháp"], true)->fetch();
+            return $this->data;
+        }
         public function laySoBanGhi($search_conditions = []){
             // echo "<pre>"; print_r($search_conditions); echo "</pre>";
             $sql = "SELECT COUNT(ch.Macauhoi) as soluong FROM {$this->table} ch 
@@ -76,7 +86,7 @@
             return ["where_clauses"=>$where_clauses, "params"=>$params];
         }
         public function layChiTietCauHoi($ma_cau_hoi){
-            $sql = "SELECT ch.Macauhoi, ch.Noidung, ch.Hinhanh, ch.Dokho, ch.Dangcauhoi, ch.Loigiai, ch.HinhanhLoigiai, ch.Trangthai,
+            $sql = "SELECT ch.Macauhoi, ch.Noidung, ch.Hinhanh, ch.Dokho, ch.Dangcauhoi, ch.Loigiai, ch.HinhanhLoigiai, ch.Trangthai, ch.Machuyende, 
             cd.Tenchuyende as Chuyende, mh.Mamonhoc, mh.Tenmonhoc as Monhoc, 
             nd.Hoten as Giaovienbiensoan FROM {$this->table} ch 
             LEFT JOIN Nguoidung nd ON ch.Magiaovien = nd.Manguoidung 
@@ -100,7 +110,7 @@
         }
         public function capNhatCauHoi($data, $ma_cau_hoi){
             //$data có dạng ['column'=>value]
-            $allowed_column = ["Noidung", "Hinhanh", "Dokho", "Dangcauhoi", "Loigiai", "HinhanhLoigiai", "Trangthai", "Magiaovien", "Machuyende"]; 
+            $allowed_column = ["Noidung", "Hinhanh", "Dokho", "Loigiai", "HinhanhLoigiai", "Trangthai", "Magiaovien", "Machuyende"]; 
             $fields = [];
             $params[':ma_cau_hoi'] = $ma_cau_hoi;
             foreach($data as $column=>$value){
@@ -114,5 +124,10 @@
             $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Macauhoi = :ma_cau_hoi";
             $this->data = $this->query($sql, $params, false);
             return $this->data;
+        }
+        public function layDangCauHoiTheoMa($ma_cau_hoi){
+            $sql = "SELECT Dangcauhoi FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi;";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
+            return $this->data['Dangcauhoi'];
         }
     }

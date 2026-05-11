@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     nhan_dinh_item.innerHTML = 
                     `<input type="text" class="form-control" name="opt-nhan-dinh[]" placeholder="Nhập nhận định">
                     <div class="input-group-text">
-                        <input type="checkbox" name="correct-indexes[]" value="${i++}">
+                        <input type="checkbox" name="correct-indexes[]">
                         <span class="ms-1">Đáp án đúng</span>
                     </div>
                     <button type="button" class="btn btn-outline-danger btn-remove-nhandinh">&times;</button>`;
@@ -365,9 +365,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const toastEl = document.getElementById('thongbaoToast');
                 const toast = new bootstrap.Toast(toastEl);
                 const toastBody = document.querySelector('#thongbaoToast .toast-body');
-                toastBody.innerHTML = data.message;
+                
                 
                 if(data.status){
+                    toastBody.innerHTML = `<i class="fas fa-check-circle me-2" style="color: #28a745;"></i>${data.message}`;
                     
                     toast.show();
                     //load lại trang sau khi tắt toast 
@@ -375,6 +376,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         location.reload();
                     });
                 }else{
+                    toastBody.innerHTML = `<i class="fa-solid fa-circle-exclamation me-2" style="color: red;"></i>${data.message}`;
                     toast.show();
                     const errorNoiDungCauHoi = document.getElementById('error-noi-dung-cau-hoi');
                     if(errorNoiDungCauHoi != null){

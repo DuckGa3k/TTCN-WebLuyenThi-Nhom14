@@ -141,7 +141,7 @@
             </div>
             <!-- Nút Reset -->
             <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
-                <div id="resultCount" class="text-success">
+                <div id="resultCount" class="mx-auto text-success">
                     <?php 
                         $so_cau_hoi = $so_cau_hoi??0;
                         if(isset($is_filterd)){
@@ -185,7 +185,7 @@
     <?php foreach($dsCauHoi as $cauhoi){ ?>
     <tr>
       <td scope="row"><?php echo $stt_table; ?></td>
-      <td scope="row" class="text-truncate" style="max-width: 150px;"><?php echo isset($cauhoi['Noidung'])?htmlspecialchars($cauhoi['Noidung']):""; ?></td>
+      <td scope="row" class="text-truncate" style="max-width: 150px;"><?php echo isset($cauhoi['Noidung'])?strip_tags($cauhoi['Noidung']):""; ?></td>
       <?php 
         if(is_null($cauhoi['Hinhanh'])){
           $html_anhcauhoi = "";
@@ -208,7 +208,7 @@
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Chỉnh sửa</button></li>
+            <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
@@ -229,7 +229,7 @@
                         <strong>STT:</strong> <?php echo $stt_card; ?>
                     </p>
                     <p class="mb-1 nd-truncate" style="text-align: justify;">
-                        <strong>Nội dung:</strong> <?php echo isset($cauhoi['Noidung'])?htmlspecialchars($cauhoi['Noidung']):""; ?>
+                        <strong>Nội dung:</strong> <?php echo isset($cauhoi['Noidung'])?strip_tags($cauhoi['Noidung']):""; ?>
                     </p>
                     <?php 
                         if(is_null($cauhoi['Hinhanh'])){
@@ -275,7 +275,7 @@
                       </button>
                       <ul class="dropdown-menu">
                         <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Chỉnh sửa</button></li>
+                        <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>

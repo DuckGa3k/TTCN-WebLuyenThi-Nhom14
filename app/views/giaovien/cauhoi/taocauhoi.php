@@ -68,7 +68,7 @@
                 <input type="text" class="form-control" value="<?php echo isset($ten_giao_vien)?(htmlspecialchars($ten_giao_vien) . "(Đang đăng nhập)"):"Không tồn tại"; ?> " readonly>
             </div>
         </div>
-
+        <small class="text-danger">*Lưu ý: Thầy/Cô sẽ không thể thay đổi dạng câu hỏi và thêm/xóa đối với dạng nhận định sau khi đã lưu</small>
         <!-- Vùng hiển thị lựa chọn động -->
         <div class="card mb-3 bg-light">
             <div class="card-body" id="dynamic-options-container">
