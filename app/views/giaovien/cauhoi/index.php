@@ -209,7 +209,7 @@
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
+            <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
           </ul>
@@ -276,7 +276,7 @@
                       <ul class="dropdown-menu">
                         <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
+                        <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
                       </ul>
@@ -338,6 +338,36 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác nhận xóa câu hỏi  -->
+<div class="modal" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xác nhận xóa</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="deleteModalContent">
+        
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-delete" data-id="" type="button" class="btn btn-danger">Xác nhận</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060; ">
+  <div id="xoaThanhCongToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Thông báo</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
     </div>
   </div>
 </div>

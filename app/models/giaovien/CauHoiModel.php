@@ -24,7 +24,7 @@
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi, ":ma_giao_vien"=>$ma_giao_vien], true)->fetch();
             return $this->data;
         }
-        public function kiemTraCauHoiCoDuocSua($ma_cau_hoi){
+        public function kiemTraCauHoiCoPhaiBanNhap($ma_cau_hoi){
             $sql = "SELECT Macauhoi FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi AND Trangthai = :trang_thai";
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi, ":trang_thai"=>"Bản nháp"], true)->fetch();
             return $this->data;
@@ -129,5 +129,10 @@
             $sql = "SELECT Dangcauhoi FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi;";
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
             return $this->data['Dangcauhoi'];
+        }
+        public function xoaCauHoi($ma_cau_hoi){
+            $sql = "DELETE FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], false);
+            return $this->data;
         }
     }

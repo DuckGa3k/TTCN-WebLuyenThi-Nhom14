@@ -230,7 +230,7 @@
             
             //Kiểm tra câu hỏi ở bản nháp thì mới đc sửa
             $la_ban_nhap = false;
-            if($this->CauHoiModel->kiemTraCauHoiCoDuocSua($ma_cau_hoi)){
+            if($this->CauHoiModel->kiemTraCauHoiCoPhaiBanNhap($ma_cau_hoi)){
                 $la_ban_nhap = true;
             }
             $this->data['sub_content']['la_ban_nhap'] = $la_ban_nhap;
@@ -323,6 +323,45 @@
             }
             echo json_encode($response);
 
+        }
+        public function xoacauhoi($ma_cau_hoi){
+            //Giáo viên chỉ xóa câu do bản thân biên soạn và ở trạng thái bản nháp
+            header('Content-Type: application/json');
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+            $response['status'] = false;
+            if(!isset($data['ma_cau_hoi'])){
+                $response['message'] = "Chưa nhận được dữ liệu về mã câu hỏi";
+                echo json_encode($response);
+                return;
+            }
+            $ma_cau_hoi = $data['ma_cau_hoi'];
+            if(!filter_var($ma_cau_hoi, FILTER_VALIDATE_INT)){
+                $response['message'] = "Mã câu hỏi không hợp lệ";
+                echo json_encode($response);
+                return;
+            }
+            if($this->CauHoiModel->kiemTraGiaoVienCoBienSoanCauHoi($ma_cau_hoi, $this->ma_giao_vien) === false){
+                $response['message'] = "Thầy/Cô chỉ có thể xóa câu hỏi do mình biên soạn";
+                echo json_encode($response);
+                return;
+            }
+            if($this->CauHoiModel->kiemTraCauHoiCoPhaiBanNhap($ma_cau_hoi) === false){
+                $response['message'] = "Thầy/Cô chỉ có thể xóa câu hỏi ở trạng thái Bản nháp";
+                echo json_encode($response);
+                return;
+            }
+            if($this->LuaChonModel->xoaLuaChonTheoMaCauHoi($ma_cau_hoi)){
+                if($this->CauHoiModel->xoaCauHoi($ma_cau_hoi)){
+                    $response['status'] = true;
+                    $response['message'] = "Xóa thành công";
+                }else{
+                    $response['message'] = "Có lỗi khi xóa câu hỏi";
+                }
+            }else{
+                $response['message'] = "Có lỗi khi xóa các lựa chọn câu hỏi";
+            }
+            echo json_encode($response);
         }
         function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
             // Cấu hình thư mục lưu trữ

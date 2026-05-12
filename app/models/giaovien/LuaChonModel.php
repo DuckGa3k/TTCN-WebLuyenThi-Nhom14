@@ -42,4 +42,9 @@
             $this->data = $this->query($sql, [":noi_dung"=>$noi_dung, ":ma_cau_hoi"=>$ma_cau_hoi], false);
             return $this->data;
         }
+        public function xoaLuaChonTheoMaCauHoi($ma_cau_hoi){
+            $sql = "DELETE FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], false);
+            return $this->data;
+        }
     }
