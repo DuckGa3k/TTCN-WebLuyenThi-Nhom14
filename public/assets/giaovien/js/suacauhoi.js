@@ -227,48 +227,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const formTaoCauHoi = document.getElementById('form-tao-cau-hoi');
             const formData = formTaoCauHoi!=null?new FormData(formTaoCauHoi):null;
 
-            const inputMaCauHoi = document.getElementById("ma-cau-hoi");
-            const macauhoi = inputMaCauHoi !== null?inputMaCauHoi.value:null;
-            formData.append("ma_cau_hoi", macauhoi);
-
             const noidungcauhoi = quillNoidung !== null?quillNoidung.root.innerHTML:"";
             formData.append("noi_dung_cau_hoi", noidungcauhoi);
 
             const loigiai = quillLoigiai !== null?quillLoigiai.root.innerHTML:"";
             formData.append("loi_giai", loigiai);
-
-            const inputChuyenDe = document.getElementById("select-chuyen-de");
-            const chuyende = inputChuyenDe !== null?inputChuyenDe.value:null;
-            formData.append("chuyen_de", chuyende);
-
-            const inputDoKho = document.getElementById("select-do-kho");
-            const dokho = inputDoKho !== null?inputDoKho.value:null;
-            formData.append("do_kho", dokho);
-            
-            const inputDangCauHoi = document.getElementById("select-dang-cau-hoi");
-            const dangcauhoi = inputDangCauHoi !== null?inputDangCauHoi.value:null;
-            formData.append("dang_cau_hoi", dangcauhoi);
-
-            //Trắc nghiệm
-            const inputOptTracNghiem = document.querySelectorAll("input.opt-trac-nghiem"); //lấy các lựa chọn
-            if(inputOptTracNghiem !== null){
-                inputOptTracNghiem.forEach(input => {
-                    //xây dựng mảng opt_trac_nghiem[index] bằng các thay - thành _ và query bằng class để lấy đúng
-                    formData.append(input.getAttribute('name').replaceAll('-', '_'), input.value);
-                });
-            }
-            const correctAnsTracNghiem = document.querySelector("input[name*='correct-index']:checked"); //lấy radio button xác định lựa chọn đúng
-            if(correctAnsTracNghiem != null){
-                formData.append('correct_index', correctAnsTracNghiem.value);
-            }
-
-            //Nhận định
-            const inputOptNhanDinh = document.querySelectorAll("input.opt-nhan-dinh"); //lấy các nhận định
-            if(inputOptNhanDinh !== null){
-                inputOptNhanDinh.forEach(input => {
-                    formData.append(input.getAttribute('name').replaceAll('-', '_'), input.value);
-                });
-            }
 
             const correctAnsNhanDinh = document.querySelectorAll("input.correct-indexes"); //lấy checkbox xác định nhận định đúng
             if(correctAnsNhanDinh !== null){
@@ -277,17 +240,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     formData.append(checkbox.getAttribute('name').replaceAll('-', '_'), checkbox.checked ? 1 : 0);
                 })
             }
-
-            //Điền đáp án: chỉ có 1 lựa chọn gán với 1 câu hỏi nên ko cần xác định theo mã lựa chọn
-            const dapAnDien = document.querySelector("input[name*='dap-an-dien']");
-            if(dapAnDien != null){
-                formData.append('dap_an_dien', dapAnDien.value);
-            }
             
-            const inputTrangThai = document.getElementById("select-trang-thai");
-            const trangthai = inputTrangThai !== null?inputTrangThai.value:null;
-            formData.append('trang_thai', trangthai);
-
             // for (let [key, value] of formData.entries()) {
             //     console.log(key, value);
             // }

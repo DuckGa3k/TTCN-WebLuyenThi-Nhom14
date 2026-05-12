@@ -28,7 +28,7 @@ class="input-group my-3 mx-auto w-75">
   <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . htmlspecialchars($malop); ?>" class="btn btn-outline-secondary">Reset</a>
 </form>
 <!-- Hiển thị dạng bảng từ breakpoint lg -->
-<table id="table-hoc-vien" class="d-none d-lg-table table table-bordered table-hover mx-auto mt-2 text-center">
+<table id="table-hoc-vien" class="d-none d-lg-table table table-hover mx-auto mt-2 text-start">
   <thead>
     <tr>
       <th scope="col">STT</th>
@@ -39,7 +39,7 @@ class="input-group my-3 mx-auto w-75">
       <th scope="col">Ngày sinh</th>
       <th scope="col">Ngày tham gia</th>
       <th scope="col">Trạng thái</th>
-      <th scope="col">Hành động</th>
+      <th scope="col" class="text-center">Hành động</th>
     </tr>
   </thead>
   <tbody>
@@ -62,7 +62,9 @@ class="input-group my-3 mx-auto w-75">
       <td scope="row"><span class="badge bg-opacity-10 text-white <?php echo $bg; ?>">
           <?php echo $hocvien['Trangthai']; ?></span>
       </td>
-      <td scope="row" style="max-width: 50px;"><button class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i><span class="d-none d-xl-inline">Thống kê</span></button></td>
+      <td scope="row" style="max-width: 50px;">
+        <div class="d-flex justify-content-center"><button class="btn"><i class="fa-solid fa-chart-column me-1"></i></button></div>
+    </td>
     </tr>
     <?php $stt_table++; } ?>
   </tbody>

@@ -300,38 +300,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const loigiai = quillLoigiai !== null?quillLoigiai.root.innerHTML:"";
             formData.append("loi_giai", loigiai);
 
-            const inputChuyenDe = document.getElementById("select-chuyen-de");
-            const chuyende = inputChuyenDe !== null?inputChuyenDe.value:null;
-            formData.append("chuyen_de", chuyende);
-
-            const inputDoKho = document.getElementById("select-do-kho");
-            const dokho = inputDoKho !== null?inputDoKho.value:null;
-            formData.append("do_kho", dokho);
-            
-            const inputDangCauHoi = document.getElementById("select-dang-cau-hoi");
-            const dangcauhoi = inputDangCauHoi !== null?inputDangCauHoi.value:null;
-            formData.append("dang_cau_hoi", dangcauhoi);
-
-            //Trắc nghiệm
-            const inputOptTracNghiem = document.querySelectorAll("input.opt-trac-nghiem"); //lấy các lựa chọn
-            if(inputOptTracNghiem !== null){
-                inputOptTracNghiem.forEach(input => {
-                    formData.append('opt_trac_nghiem[]', input.value);
-                });
-            }
-            const correctAnsTracNghiem = document.querySelector("input[name*='correct-index']:checked"); //lấy radio button xác định lựa chọn đúng
-            if(correctAnsTracNghiem != null){
-                formData.append('correct_index', correctAnsTracNghiem.value);
-            }
-
-            //Nhận định
-            const inputOptNhanDinh = document.querySelectorAll("input[name*='opt-nhan-dinh[]'"); //lấy các nhận định
-            if(inputOptNhanDinh !== null){
-                inputOptNhanDinh.forEach(input => {
-                    formData.append('opt_nhan_dinh[]', input.value);
-                });
-            }
-
             const correctAnsNhanDinh = document.querySelectorAll("input[name*='correct-indexes[]']"); //lấy checkbox xác định nhận định đúng
             if(correctAnsNhanDinh !== null){
                 correct_indexes = [];
@@ -339,16 +307,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     formData.append('correct_indexes[]', checkbox.checked ? 1 : 0);
                 })
             }
-
-            //Điền đáp án
-            const dapAnDien = document.querySelector("input[name*='dap-an-dien']");
-            if(dapAnDien != null){
-                formData.append('dap_an_dien', dapAnDien.value);
-            }
-            
-            const inputTrangThai = document.getElementById("select-trang-thai");
-            const trangthai = inputTrangThai !== null?inputTrangThai.value:null;
-            formData.append('trang_thai', trangthai);
 
             // for (let [key, value] of formData.entries()) {
             //     console.log(key, value);

@@ -1,3 +1,6 @@
+.dropdown-toggle::after {
+    display: none;
+}
 #filter-form{
     width: 95%;
 }

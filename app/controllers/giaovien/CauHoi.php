@@ -359,29 +359,29 @@
             $validData = [];
 
             if($isUpdate){
-                if(!isset($postData['ma_cau_hoi'])){
+                if(!isset($postData['ma-cau-hoi'])){
                     $errors['ma_cau_hoi'] = "Chưa nhận được dữ liệu về mã câu hỏi";
                     return ['errors'=>$errors, 'validData'=>[]];
                 }
-                if(!filter_var($postData['ma_cau_hoi'], FILTER_VALIDATE_INT)){
+                if(!filter_var($postData['ma-cau-hoi'], FILTER_VALIDATE_INT)){
                     $errors['ma_cau_hoi'] = "Mã câu hỏi không hợp lệ";
                     return ['errors'=>$errors, 'validData'=>[]];
                 }
-                if($this->CauHoiModel->kiemTraGiaoVienCoBienSoanCauHoi($postData['ma_cau_hoi'], $this->ma_giao_vien) === false){
+                if($this->CauHoiModel->kiemTraGiaoVienCoBienSoanCauHoi($postData['ma-cau-hoi'], $this->ma_giao_vien) === false){
                     $errors['ma_cau_hoi'] = "Không tìm thấy câu hỏi, có thể nó đã bị xóa hoặc dữ liệu gửi lên không chính xác";
                     return ['errors'=>$errors, 'validData'=>[]];
                 }
                 //Kiểm tra dạng câu hỏi xem có bị sửa đổi ko
                 $allowed_dang_cau_hoi = ['Trắc nghiệm', 'Nhận định', 'Điền đáp án'];
-                if(!isset($postData['dang_cau_hoi'])){
+                if(!isset($postData['dang-cau-hoi'])){
                     $errors['dang_cau_hoi'] = "Chưa nhận được dữ liệu về dạng câu hỏi";
                     return ['errors'=>$errors, 'validData'=>[]];
                 }
-                if($this->CauHoiModel->layDangCauHoiTheoMa($postData['ma_cau_hoi']) != $postData['dang_cau_hoi']){
+                if($this->CauHoiModel->layDangCauHoiTheoMa($postData['ma-cau-hoi']) != $postData['dang-cau-hoi']){
                     $errors['dang_cau_hoi'] = "Dạng câu hỏi đã bị thay đổi, không thể sửa";
                     return ['errors'=>$errors, 'validData'=>[]];
                 }
-                $validData['ma_cau_hoi'] = $postData['ma_cau_hoi'];
+                $validData['ma_cau_hoi'] = $postData['ma-cau-hoi'];
             }
 
             // Kiểm tra nội dung câu hỏi
@@ -433,44 +433,44 @@
             }
 
             //Kiểm tra chuyên đề
-            if(!isset($postData['chuyen_de'])){
+            if(!isset($postData['chuyen-de'])){
                 $errors['chuyen_de'] = "Chưa nhận được dữ liệu về chuyên đề câu hỏi";
-            }elseif(empty(trim($postData['chuyen_de']))){
+            }elseif(empty(trim($postData['chuyen-de']))){
                 $errors['chuyen_de'] = "Thầy/Cô chưa chọn chuyên đề cho câu hỏi";
-            }elseif(!filter_var($postData['chuyen_de'], FILTER_VALIDATE_INT)){
+            }elseif(!filter_var($postData['chuyen-de'], FILTER_VALIDATE_INT)){
                 $errors['chuyen_de'] = "Mã chuyên đề không hợp lệ";
             }else{
-                $chuyen_de_ton_tai = $this->ChuyenDeModel->layChuyenDeTheoMa($postData['chuyen_de']);
+                $chuyen_de_ton_tai = $this->ChuyenDeModel->layChuyenDeTheoMa($postData['chuyen-de']);
                 if($chuyen_de_ton_tai === false){
                     $errors['chuyen_de'] = "Chuyên đề không tồn tại, có thể chuyên đề đã bị xóa hoặc dữ liệu gửi lên không chính xác";
                 }else{
-                    $validData['chuyen_de'] = $postData['chuyen_de'];
+                    $validData['chuyen_de'] = $postData['chuyen-de'];
                 }
             }
 
             //Kiểm tra độ khó
             $allowed_do_kho = ['Nhận biết', 'Thông hiểu', 'VD', 'VDC'];
-            if(!isset($postData['do_kho'])){
+            if(!isset($postData['do-kho'])){
                 $errors['do_kho'] = "Chưa nhận được dữ liệu về độ khó câu hỏi";
-            }elseif(empty(trim($postData['do_kho']))){
+            }elseif(empty(trim($postData['do-kho']))){
                 $errors['do_kho'] = "Thầy/Cô chưa chọn độ khó cho câu hỏi";
             }else{
-                if(!in_array($postData['do_kho'], $allowed_do_kho)){
+                if(!in_array($postData['do-kho'], $allowed_do_kho)){
                     $errors['do_kho'] = "Độ khó câu hỏi không hợp lệ, hãy kiểm tra lại";
                 }else{
-                    $validData['do_kho'] = $postData['do_kho'];
+                    $validData['do_kho'] = $postData['do-kho'];
                 }
             }
 
             //Kiểm tra dạng câu hỏi
             $allowed_dang_cau_hoi = ['Trắc nghiệm', 'Nhận định', 'Điền đáp án'];
-            if(!isset($postData['dang_cau_hoi'])){
+            if(!isset($postData['dang-cau-hoi'])){
                 $errors['dang_cau_hoi'] = "Chưa nhận được dữ liệu về dạng câu hỏi";
             }else{
-                if(!in_array($postData['dang_cau_hoi'], $allowed_dang_cau_hoi)){
+                if(!in_array($postData['dang-cau-hoi'], $allowed_dang_cau_hoi)){
                     $errors['dang_cau_hoi'] = "Dạng câu hỏi không hợp lệ, hãy kiểm tra lại";
                 }else{
-                    $validData['dang_cau_hoi'] = $postData['dang_cau_hoi'];
+                    $validData['dang_cau_hoi'] = $postData['dang-cau-hoi'];
                 }
             }
 
@@ -479,12 +479,12 @@
                 switch($validData['dang_cau_hoi']){
                     case "Trắc nghiệm":{
                         //Kiểm tra người dùng đã nhập đầy đủ nội dung các lựa chọn chưa
-                        if(!isset($postData['opt_trac_nghiem'])){
+                        if(!isset($postData['opt-trac-nghiem'])){
                             $errors['lua_chon'] = "Chưa nhận được dữ liệu về các lựa chọn của câu hỏi";
                         }else{
                             //nếu opt_trac_nghiem ko phải dạng mảng và ko có đúng 4 lựa chọn
-                            if(is_array($postData['opt_trac_nghiem']) && count($postData['opt_trac_nghiem']) == 4){
-                                foreach($postData['opt_trac_nghiem'] as $lua_chon){
+                            if(is_array($postData['opt-trac-nghiem']) && count($postData['opt-trac-nghiem']) == 4){
+                                foreach($postData['opt-trac-nghiem'] as $lua_chon){
                                     if(empty(trim($purifier->purify($lua_chon)))){
                                         $errors['lua_chon'] = "Thầy/Cô chưa điền đầy đủ nội dung cho các lựa chọn";
                                         break;
@@ -495,17 +495,17 @@
                             }
                         }
                         //Kiểm tra người dùng đã tick đáp án đúng chưa
-                        if(!isset($postData['correct_index'])){
+                        if(!isset($postData['correct-index'])){
                             $errors['dap_an'] = " Thầy/Cô chưa chọn đáp án đúng cho câu hỏi";
                         }
                         if(!isset($errors['lua_chon']) && !isset($errors['dap_an'])){ //nếu dữ liệu về lựa chọn và đáp án đúng đã hợp lệ 
                             $validData['lua_chon'] = [];
                             $i = 0;
-                            foreach($postData['opt_trac_nghiem'] as $index=>$lua_chon){
+                            foreach($postData['opt-trac-nghiem'] as $index=>$lua_chon){
                                 $validData['lua_chon'][$index]['Noidung'] = $purifier->purify($lua_chon);
                                 $validData['lua_chon'][$index]['Thutu'] = $i++;
                                 //vì correct_index lưu thứ tự lựa chọn đúng nên ta kiểm tra như này
-                                if($index === (int) $postData['correct_index']){
+                                if($index === (int) $postData['correct-index']){
                                     $validData['lua_chon'][$index]['Ladapandung'] = 1;
                                 }else{
                                     $validData['lua_chon'][$index]['Ladapandung'] = 0;
@@ -516,11 +516,11 @@
                     }
                     case "Nhận định":{
                         //Kiểm tra người dùng đã nhập đầy đủ nội dung các lựa chọn chưa
-                        if(!isset($postData['opt_nhan_dinh'])){
+                        if(!isset($postData['opt-nhan-dinh'])){
                             $errors['lua_chon'] = "Chưa nhận được dữ liệu về các nhận định của câu hỏi";
                         }else{
-                            if(is_array($postData['opt_nhan_dinh']) && count($postData['opt_nhan_dinh']) >=1){
-                                foreach($postData['opt_nhan_dinh'] as $nhan_dinh){
+                            if(is_array($postData['opt-nhan-dinh']) && count($postData['opt-nhan-dinh']) >=1){
+                                foreach($postData['opt-nhan-dinh'] as $nhan_dinh){
                                     if(empty(trim($purifier->purify($nhan_dinh)))){
                                         $errors['lua_chon'] = "Thầy/Cô chưa điền đầy đủ nội dung cho các nhận định";
                                         break;
@@ -535,7 +535,7 @@
                             $errors['dap_an'] = "Dữ liệu xác định nhận định đúng không hợp lệ";
                         }else{
                             if(!isset($errors['lua_chon'])){
-                                if(count($postData['correct_indexes']) != count($postData['opt_nhan_dinh'])){
+                                if(count($postData['correct_indexes']) != count($postData['opt-nhan-dinh'])){
                                     $errors['dap_an'] = "Dữ liệu xác định nhận định đúng không hợp lệ";
                                 }
                             }
@@ -543,7 +543,7 @@
                         if(!isset($errors['lua_chon']) && !isset($errors['dap_an'])){
                             $validData['lua_chon'] = [];
                             $i = 0;
-                            foreach($postData['opt_nhan_dinh'] as $index=>$nhan_dinh){
+                            foreach($postData['opt-nhan-dinh'] as $index=>$nhan_dinh){
                                 $validData['lua_chon'][$index]['Noidung'] = $purifier->purify($nhan_dinh);
                                 $validData['lua_chon'][$index]['Thutu'] = $i++;
                                 //correct_indexes có dạng [0=>0, 1=>0, 2=>1], suy ra nhận định thứ 1 và 2 sai, thứ 3 đúng
@@ -558,14 +558,14 @@
                         break;
                     }
                     case "Điền đáp án":{
-                        if(!isset($postData['dap_an_dien'])){
+                        if(!isset($postData['dap-an-dien'])){
                             $errors['dap_an_dien'] = "Chưa nhận được dữ liệu về các đáp án của câu hỏi";
                         }else{
-                            if(empty($purifier->purify($postData['dap_an_dien']))){
+                            if(empty($purifier->purify($postData['dap-an-dien']))){
                                 $errors['lua_chon'] = "Thầy/Cô chưa điền đáp án cho câu hỏi";
                                 break;
                             }else{
-                                $validData['lua_chon'][0]['Noidung'] = $purifier->purify($postData['dap_an_dien']);
+                                $validData['lua_chon'][0]['Noidung'] = $purifier->purify($postData['dap-an-dien']);
                                 $validData['lua_chon'][0]['Thutu'] = 0;
                                 $validData['lua_chon'][0]['Ladapandung'] = 1;
                             }
@@ -589,15 +589,15 @@
 
             //Kiểm tra trạng thái
             $allowed_trang_thai = ['Bản nháp', 'Đã phát hành'];
-            if(!isset($postData['trang_thai'])){
+            if(!isset($postData['trang-thai'])){
                 $errors['trang_thai'] = "Chưa nhận được dữ liệu về trạng thái câu hỏi";
-            }elseif(empty(trim($postData['trang_thai']))){
+            }elseif(empty(trim($postData['trang-thai']))){
                 $errors['trang_thai'] = "Thầy/Cô chưa chọn trạng thái cho câu hỏi";
             }else{
-                if(!in_array($postData['trang_thai'], $allowed_trang_thai)){
+                if(!in_array($postData['trang-thai'], $allowed_trang_thai)){
                     $errors['trang_thai'] = "Trạng thái câu hỏi không hợp lệ, hãy kiểm tra lại";
                 }else{
-                    $validData['trang_thai'] = $postData['trang_thai'];
+                    $validData['trang_thai'] = $postData['trang-thai'];
                 }
             }
             return ['errors'=>$errors, 'validData'=>$validData];

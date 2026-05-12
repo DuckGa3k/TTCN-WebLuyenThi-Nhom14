@@ -23,7 +23,7 @@
     <form action="<?php echo _WEB_ROOT . "/giaovien/cauhoi/postTaoCauHoi" ?>" method="POST" id="form-tao-cau-hoi" enctype="multipart/form-data">
         <!-- Thông tin chung -->
          <!-- Nội dung câu hỏi -->
-        <input type="hidden" id='ma-cau-hoi' value="<?php echo $cau_hoi['Macauhoi'] ?>">
+        <input type="hidden" name='ma-cau-hoi' value="<?php echo $cau_hoi['Macauhoi'] ?>">
         <div class="row mb-3">
             <div class="col-md-12">
                 <label class="form-label">Nội dung câu hỏi <span class="text-danger">*</span></label>
@@ -89,7 +89,7 @@
             <!-- Dạng câu hỏi -->
             <div class="col-md-4">
                 <label class="form-label">Dạng câu hỏi <span class="text-danger">*</span></label>
-                <select class="form-select" name="dang-cau-hoi" id="select-dang-cau-hoi" disabled>
+                <select class="form-select" name="dang-cau-hoi" id="select-dang-cau-hoi">
                   <?php 
                     $cac_dang_cau_hoi = ["Trắc nghiệm"=>"Trắc nghiệm", "Điền đáp án"=>"Điền đáp án", "Nhận định"=>"Nhận định đúng sai"];
                     foreach($cac_dang_cau_hoi as $key=>$dang_cau_hoi){

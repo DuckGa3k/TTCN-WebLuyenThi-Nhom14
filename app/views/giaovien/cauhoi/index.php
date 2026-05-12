@@ -166,7 +166,7 @@
     </div>
 </div>
 <!-- Hiển thị dạng bảng từ breakpoint lg -->
-<table id="table-cau-hoi" class="d-none d-lg-table table table-bordered mx-auto mt-2 text-center">
+<table id="table-cau-hoi" class="d-none d-lg-table table mx-auto mt-2 text-start">
   <thead>
     <tr>
       <th scope="col">STT</th>
@@ -178,7 +178,7 @@
       <th scope="col">Dạng câu hỏi</th>
       <th scope="col">Trạng thái</th>
       <th scope="col">Giáo viên biên soạn</th>
-      <th scope="col">Hành động</th>
+      <th scope="col" class="text-center">Hành động</th>
     </tr>
   </thead>
   <tbody>
@@ -202,9 +202,9 @@
       <td scope="row"><?php echo isset($cauhoi['Trangthai'])?htmlspecialchars($cauhoi['Trangthai']):""; ?></td>
       <td scope="row"><?php echo isset($cauhoi['Giaovienbiensoan'])?htmlspecialchars($cauhoi['Giaovienbiensoan']):""; ?></td>
       <td scope="row"> 
-        <div class="dropdown">
-          <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-            Tùy chọn
+        <div class="dropdown d-flex justify-content-center">
+          <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
             <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
