@@ -159,8 +159,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 case "Nhận định":{
                     luachon = `<div class="d-flex flex-column"><strong>Nhận định: </strong>`;
-                    const options = document.querySelectorAll("input[name*= 'opt-nhan-dinh[]'"); //lấy các lựa chọn
-                    const correctAns = document.querySelectorAll("input[name*='correct-indexes[]']:checked"); //lấy checkbox xác định lựa chọn đúng
+                    const options = document.querySelectorAll("input.opt-nhan-dinh"); //lấy các lựa chọn
+                    const correctAns = document.querySelectorAll("input.correct-indexes:checked"); //lấy checkbox xác định lựa chọn đúng
                     
                     options.forEach((option, index)=>{
                         if(correctAns !== null && correctAns.length !== 0){
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnSave.addEventListener('click', function(e){
             e.preventDefault();
 
-            const formTaoCauHoi = document.getElementById('form-tao-cau-hoi');
+            const formTaoCauHoi = document.getElementById('form-sua-cau-hoi');
             const formData = formTaoCauHoi!=null?new FormData(formTaoCauHoi):null;
 
             const noidungcauhoi = quillNoidung !== null?quillNoidung.root.innerHTML:"";

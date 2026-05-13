@@ -363,6 +363,26 @@
             }
             echo json_encode($response);
         }
+        public function taobansaocauhoi($ma_cau_hoi){
+            $this->data['content'] = "cauhoi/taobansao";
+            $this->data['title'] = "Tạo bản sao câu hỏi";
+            $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
+            $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
+            $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
+            $this->data['custom_js'][0] = "taobansaocauhoi";
+
+            //Dữ liệu câu hỏi
+            $chi_tiet_cau_hoi = $this->CauHoiModel->layChiTietCauHoi($ma_cau_hoi);
+            if($chi_tiet_cau_hoi === false){ //nếu ko tìm thấy câu hỏi, chứng tỏ người dùng cx ko đc sửa câu hỏi đó
+                $this->render("layouts/giaovien_layout", $this->data); 
+                return;
+            }
+            $chi_tiet_cau_hoi["Luachon"] = $this->LuaChonModel->layLuaChonTheoMaCauHoi($chi_tiet_cau_hoi['Macauhoi']);
+            $this->data['sub_content']['cau_hoi'] = $chi_tiet_cau_hoi;
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
+            $this->data['sub_content']['dsChuyenDe'] = $this->ChuyenDeModel->layDSChuyenDeCungMonHoc();
+            $this->render("layouts/giaovien_layout", $this->data);
+        }
         function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
             // Cấu hình thư mục lưu trữ
             $targetDir = "public/uploads/giaovien/images/cauhoi/";

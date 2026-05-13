@@ -20,7 +20,7 @@
 ?>
 <div class="container mt-4">
     <h2 class="mb-4">Sửa câu hỏi</h2>
-    <form action="<?php echo _WEB_ROOT . "/giaovien/cauhoi/postTaoCauHoi" ?>" method="POST" id="form-tao-cau-hoi" enctype="multipart/form-data">
+    <form action="" method="POST" id="form-sua-cau-hoi" enctype="multipart/form-data">
         <!-- Thông tin chung -->
          <!-- Nội dung câu hỏi -->
         <input type="hidden" name='ma-cau-hoi' value="<?php echo $cau_hoi['Macauhoi'] ?>">
@@ -201,6 +201,7 @@
         <div class="mb-5">
             <button type="button" class="btn btn-info" id="btn-preview-cau-hoi">Xem trước</button>
             <button type="submit" class="btn btn-primary" id="btn-luu-cau-hoi">Lưu câu hỏi</button>
+            <button onclick="window.reload();" class="btn btn-secondary">Reset</button>
         </div>
     </form>
 </div>

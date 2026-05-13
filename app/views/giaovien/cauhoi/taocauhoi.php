@@ -113,6 +113,7 @@
         <div class="mb-5">
             <button type="button" class="btn btn-info" id="btn-preview-cau-hoi">Xem trước</button>
             <button type="submit" class="btn btn-primary" id="btn-luu-cau-hoi">Lưu câu hỏi</button>
+            <button onclick="window.location.reload();" class="btn btn-secondary">Reset</button>
         </div>
     </form>
 </div>

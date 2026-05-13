@@ -211,7 +211,7 @@
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
             <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
             <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
-            <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
+            <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/taobansaocauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
           </ul>
         </div>
       </td>
@@ -278,7 +278,7 @@
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
                         <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Tạo bản sao</button></li>
+                        <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/taobansaocauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
                       </ul>
                     </div>
                 </div>
