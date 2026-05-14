@@ -17,4 +17,9 @@
             $this->data = $this->query($sql, [], true)->fetchAll();
             return $this->data;
         }
+        public function layDSChuyenDeTheoMonHoc($ma_mon_hoc){
+            $sql = "SELECT * FROM {$this->table} WHERE Mamonhoc = :ma_mon_hoc;";
+            $this->data = $this->query($sql, [":ma_mon_hoc"=>$ma_mon_hoc], true)->fetchAll();
+            return $this->data;
+        }
     }

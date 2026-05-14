@@ -171,7 +171,6 @@
     <tr>
       <th scope="col">STT</th>
       <th scope="col">Nội dung</th>
-      <th scope="col">Hình ảnh</th>
       <th scope="col">Môn học</th>
       <th scope="col">Chuyên đề</th>
       <th scope="col">Độ khó</th>
@@ -186,15 +185,6 @@
     <tr>
       <td scope="row"><?php echo $stt_table; ?></td>
       <td scope="row" class="text-truncate" style="max-width: 150px;"><?php echo isset($cauhoi['Noidung'])?strip_tags($cauhoi['Noidung']):""; ?></td>
-      <?php 
-        if(is_null($cauhoi['Hinhanh'])){
-          $html_anhcauhoi = "";
-        }else{
-          $hinhanhcauhoi = _WEB_ROOT . "/" . htmlspecialchars($cauhoi['Hinhanh']);
-          $html_anhcauhoi = "<span class='link-primary text-decoration-none' style='cursor: pointer;' data-image-question-link='". $hinhanhcauhoi . "'>Xem ảnh</span>";
-        }
-      ?>
-      <td scope="row"><?php echo $html_anhcauhoi; ?></td>
       <td scope="row"><?php echo isset($cauhoi['Monhoc'])?htmlspecialchars($cauhoi['Monhoc']):""; ?></td>
       <td scope="row"><?php echo isset($cauhoi['Chuyende'])?htmlspecialchars($cauhoi['Chuyende']):""; ?></td>
       <td scope="row"><?php echo isset($cauhoi['Dokho'])?htmlspecialchars($cauhoi['Dokho']):""; ?></td>
@@ -230,17 +220,6 @@
                     </p>
                     <p class="mb-1 nd-truncate" style="text-align: justify;">
                         <strong>Nội dung:</strong> <?php echo isset($cauhoi['Noidung'])?strip_tags($cauhoi['Noidung']):""; ?>
-                    </p>
-                    <?php 
-                        if(is_null($cauhoi['Hinhanh'])){
-                          $html_anhcauhoi = "";
-                        }else{
-                          $hinhanhcauhoi = _WEB_ROOT . "/" . htmlspecialchars($cauhoi['Hinhanh']);
-                          $html_anhcauhoi = "<span class='link-primary text-decoration-none' style='cursor: pointer;' data-image-question-link='". $hinhanhcauhoi . "'>Xem ảnh</span>";
-                        }
-                    ?>
-                    <p class="mb-1">
-                        <strong>Hình ảnh:</strong> <?php echo $html_anhcauhoi; ?>
                     </p>
                     <p class="mb-1">
                         <strong>Môn học:</strong> <?php echo isset($cauhoi['Monhoc'])?htmlspecialchars($cauhoi['Monhoc']):""; ?>

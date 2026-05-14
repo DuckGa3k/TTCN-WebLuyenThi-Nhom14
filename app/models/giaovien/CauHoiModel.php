@@ -2,7 +2,7 @@
     class CauHoiModel extends Model{
         private $table = "cauhoi";
         private $data;
-        public function layDSCauHoi($ma_giao_vien, $so_ban_ghi_moi_trang = 10, $trang = 1, $search_conditions = []){
+        public function layDSCauHoi($so_ban_ghi_moi_trang = 10, $trang = 1, $search_conditions = []){
             // echo "<pre>"; print_r($search_conditions); echo "</pre>";
             $sql = "SELECT ch.Macauhoi, ch.Noidung, ch.Hinhanh, ch.Dokho, ch.Dangcauhoi, ch.Trangthai,
             cd.Tenchuyende as Chuyende, mh.Mamonhoc, mh.Tenmonhoc as Monhoc, 

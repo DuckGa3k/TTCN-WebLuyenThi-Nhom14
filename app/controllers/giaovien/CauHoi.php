@@ -28,6 +28,7 @@
             $this->data['custom_js'][0] = 'pagination';
             $this->data['custom_css'][1] = "cauhoi";
             $this->data['custom_js'][1] = "cauhoi";
+            $this->data['custom_js'][2] = "xemchitietcauhoi";
             // Tạo điều kiện lọc
             $search_conditions = [];
             if(isset($_GET['noidungcauhoi'])){
@@ -71,12 +72,9 @@
             $this->data['sub_content']['pagination_info']['so_trang'] = $so_trang;
             if(isset($_GET['page']) && filter_var($_GET['page'], FILTER_VALIDATE_INT)){
                 $this->data['sub_content']['pagination_info']['trang_hien_tai'] = $_GET['page'];
-                $dsCauHoi = $this->CauHoiModel->layDSCauHoi($this->ma_giao_vien, $so_ban_ghi_moi_trang, $_GET['page'], $search_conditions);
+                $dsCauHoi = $this->CauHoiModel->layDSCauHoi($so_ban_ghi_moi_trang, $_GET['page'], $search_conditions);
             }else{
-                $dsCauHoi = $this->CauHoiModel->layDSCauHoi($this->ma_giao_vien, $so_ban_ghi_moi_trang, 1, $search_conditions);
-            }
-            for ($i = 0; $i < count($dsCauHoi); $i++) {
-                $dsCauHoi[$i]['Luachon'] = $this->LuaChonModel->layLuaChonTheoMaCauHoi($dsCauHoi[$i]['Macauhoi']);
+                $dsCauHoi = $this->CauHoiModel->layDSCauHoi($so_ban_ghi_moi_trang, 1, $search_conditions);
             }
             //Truyền các dữ liệu cần thiết còn lại
             if(!empty($search_conditions)){ //kiểm tra người dùng có thực hiện bộ lọc ko để thông báo
