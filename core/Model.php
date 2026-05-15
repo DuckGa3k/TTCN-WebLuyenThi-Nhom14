@@ -6,6 +6,7 @@
         function __construct()
         {
             parent::__construct(); // Gọi constructor của Database để thiết lập kết nối
-            }
+            $this->db = $this; // Gán chính đối tượng hiện tại (kế thừa Database) vào thuộc tính $db
         }
+    }
     

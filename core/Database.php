@@ -7,15 +7,42 @@
             $this->conn = Connection::getInstance($db_config);
             // var_dump($this->conn); //nó là một đối tượng PDO
         }
-        // Phương thức để lấy một bản ghi duy nhất
-        public function selectOne($sql, $params = []) {
-            $statement = $this->query($sql, $params, true);
-            return $statement->fetch(PDO::FETCH_ASSOC);
+
+        public function query($sql, $params = [], $isFetch = false) {
+            $statement = $this->conn->prepare($sql);
+            $statement->execute($params);
+            return $statement;
         }
 
-        // Phương thức để lấy nhiều bản ghi
         public function select($sql, $params = []) {
-            $statement = $this->query($sql, $params, true);
-            return $statement->fetchAll(PDO::FETCH_ASSOC);
+            return $this->query($sql, $params)->fetchAll();
+        }
+
+        public function selectOne($sql, $params = []) {
+            $result = $this->query($sql, $params)->fetch();
+            return $result ?: null;
+        }
+
+        public function insert($table, $data) {
+            $keys = array_keys($data);
+            $fields = implode(',', $keys);
+            $placeholders = ':' . implode(',:', $keys);
+            $sql = "INSERT INTO $table ($fields) VALUES ($placeholders)";
+            return $this->query($sql, $data);
+        }
+
+        public function update($table, $data, $condition) {
+            $updateStr = "";
+            foreach ($data as $key => $value) {
+                $updateStr .= "$key=:$key,";
+            }
+            $updateStr = rtrim($updateStr, ',');
+            $sql = "UPDATE $table SET $updateStr WHERE $condition";
+            return $this->query($sql, $data);
+        }
+
+        public function delete($table, $condition) {
+            $sql = "DELETE FROM $table WHERE $condition";
+            return $this->query($sql);
         }
     }
