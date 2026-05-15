@@ -145,7 +145,7 @@
 <body>
     <div class="login-card">
         <div class="brand">
-            <div class="logo-icon">📚</div>
+            <div class="logo"></div>
             <div class="brand-name">Proex</div>
         </div>
 
