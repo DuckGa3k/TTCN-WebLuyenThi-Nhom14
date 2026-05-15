@@ -7,13 +7,21 @@
             $this->conn = Connection::getInstance($db_config);
             // var_dump($this->conn); //nó là một đối tượng PDO
         }
-
-        public function query($sql, $params = [], $isFetch = false) {
+        // Phương thức truy vấn dùng chung, dùng được cả SELECT, INSERT, UPDATE, DELETE
+        public function query($sql, $params = [], $statementStatus = false) {
             $statement = $this->conn->prepare($sql);
-            $statement->execute($params);
-            return $statement;
+            $check = $statement->execute($params);
+            
+            // Nếu muốn lấy đối tượng statement để fetch dữ liệu (dùng khi thực hiện SELECT)
+            if ($statementStatus) {
+                return $statement;
+            }
+            return $check; // Trả về true/false cho INSERT/UPDATE/DELETE
         }
-
+        // Hàm lấy ID vừa chèn
+        public function lastInsertId() {
+            return $this->conn->lastInsertId();
+        }
         public function select($sql, $params = []) {
             return $this->query($sql, $params)->fetchAll();
         }
