@@ -348,3 +348,36 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     //#endregion
 });
+
+//Logic xóa ảnh câu hỏi hiện tại
+const btnRemoveAnhCauHoi = document.getElementById('btn-remove-anh-cau-hoi');
+if(btnRemoveAnhCauHoi!=null){
+    btnRemoveAnhCauHoi.addEventListener('click', function(){
+        const modalRemoveAnhCauHoi = new bootstrap.Modal(document.getElementById('remove-anh-cau-hoi-modal'));
+        modalRemoveAnhCauHoi.show();
+    });
+}
+const btnConfirmRemoveAnhCauHoi = document.getElementById('btn-confirm-remove-anh-cau-hoi');
+if(btnConfirmRemoveAnhCauHoi!=null){
+    btnConfirmRemoveAnhCauHoi.addEventListener('click', function(){
+        const inputRemoveAnhCauHoi = document.querySelector('input[name*="remove-anh-cau-hoi"');
+        if(inputRemoveAnhCauHoi != null)
+            inputRemoveAnhCauHoi.value = 1;
+    });
+}
+//Logic xóa ảnh lời giải hiện tại
+const btnRemoveAnhLoiGiai = document.getElementById('btn-remove-anh-loi-giai');
+if(btnRemoveAnhLoiGiai!=null){
+    btnRemoveAnhLoiGiai.addEventListener('click', function(){
+        const modalRemoveAnhLoiGiai = new bootstrap.Modal(document.getElementById('remove-anh-loi-giai-modal'));
+        modalRemoveAnhLoiGiai.show();
+    });
+}
+const btnConfirmRemoveAnhLoiGiai = document.getElementById('btn-confirm-remove-anh-loi-giai');
+if(btnConfirmRemoveAnhLoiGiai!=null){
+    btnConfirmRemoveAnhLoiGiai.addEventListener('click', function(){
+        const inputRemoveAnhLoiGiai = document.querySelector('input[name*="remove-anh-loi-giai"');
+        if(inputRemoveAnhLoiGiai != null)
+            inputRemoveAnhLoiGiai.value = 1;
+    });
+}

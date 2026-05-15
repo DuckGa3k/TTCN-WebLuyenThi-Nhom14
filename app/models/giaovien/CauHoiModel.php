@@ -135,4 +135,14 @@
             $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], false);
             return $this->data;
         }
+        public function layDuongDanAnhCauHoiTheoMa($ma_cau_hoi){
+            $sql = "SELECT Hinhanh FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
+            return $this->data['Hinhanh'];
+        }
+        public function layDuongDanAnhLoiGiaiTheoMa($ma_cau_hoi){
+            $sql = "SELECT HinhanhLoigiai FROM {$this->table} WHERE Macauhoi = :ma_cau_hoi";
+            $this->data = $this->query($sql, [":ma_cau_hoi"=>$ma_cau_hoi], true)->fetch();
+            return $this->data['HinhanhLoigiai'];
+        }
     }

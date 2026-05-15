@@ -277,6 +277,12 @@
                     $dataToUpdate["Machuyende"] = $validData["chuyen_de"];
                     $dataToUpdate["Loigiai"] = $validData["loi_giai"];
                     $dataToUpdate["Trangthai"] = $validData["trang_thai"];
+                    //Kiểm tra xem có xóa ảnh câu hỏi ko, kể cả có xóa ảnh hiện tại thì vẫn thực hiện đè lên bằng ảnh mới tải lên
+                    if(isset($_POST['remove-anh-cau-hoi'])){
+                        if($_POST['remove-anh-cau-hoi'] == "1"){
+                            $dataToUpdate["Hinhanh"] =  null;
+                        }
+                    }
                     if(isset($validData['anh_cau_hoi'])){
                         $path_to_anh_cau_hoi = $this->uploadImage($validData['anh_cau_hoi'], $validData['ma_cau_hoi'], 'cauhoi');
                         if($path_to_anh_cau_hoi == null){
@@ -284,9 +290,19 @@
                             echo json_encode($response); 
                             return;
                         }
+                        //nếu câu hỏi có đã ảnh câu hỏi thì xóa ảnh câu hỏi cũ đi
+                        $old_path = $this->CauHoiModel->layDuongDanAnhCauHoiTheoMa($validData['ma_cau_hoi']);
+                        if($old_path !== null)
+                            $this->deletePhysicalFile($old_path);
                         $dataToUpdate["Hinhanh"] =  $path_to_anh_cau_hoi;
                     }
-                    //Thêm hình ảnh lời giải
+                    //Kiểm tra xem có xóa ảnh lời giải ko
+                    if(isset($_POST['remove-anh-loi-giai'])){
+                        if($_POST['remove-anh-loi-giai'] == "1"){
+                            $dataToUpdate["HinhanhLoigiai"] =  null;
+                        }
+                    }
+                    //Thêm hình ảnh lời giải, anh_loi_giai isset thì chắc chắn là chọn ảnh khác
                     if(isset($validData['anh_loi_giai'])){
                         $path_to_anh_loi_giai = $this->uploadImage($validData['anh_loi_giai'], $validData['ma_cau_hoi'], 'loigiai');
                         if($path_to_anh_loi_giai == null){
@@ -294,6 +310,10 @@
                             echo json_encode($response); 
                             return;
                         }
+                        //nếu câu hỏi có đã ảnh lời giải thì xóa ảnh lời giải cũ đi
+                        $old_path = $this->CauHoiModel->layDuongDanAnhLoiGiaiTheoMa($validData['ma_cau_hoi']);
+                        if($old_path !== null)
+                            $this->deletePhysicalFile($old_path);
                         $dataToUpdate["HinhanhLoigiai"] =  $path_to_anh_loi_giai;
                     }
                     if(is_array($validData['lua_chon'])){
@@ -658,5 +678,12 @@
                 }
             }
             return ['errors'=>$errors, 'validData'=>$validData];
+        }
+        // Hàm bổ trợ xóa file
+        private function deletePhysicalFile($path) {
+            $fullPath = _DIR_ROOT . '/' . $path;
+            if (file_exists($fullPath)) {
+                unlink($fullPath);
+            }
         }
     }

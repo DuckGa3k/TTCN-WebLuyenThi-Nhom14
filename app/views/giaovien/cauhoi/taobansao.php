@@ -22,9 +22,11 @@
             <div class="col-md-6">
                 <label class="form-label">Hình ảnh câu hỏi<?php if($cau_hoi['Hinhanh'] !== null) echo '<span class="text-success"> (Câu hỏi này có hình ảnh)'; ?></label>
                 <div class="row">
-                    <div class="col-9 col-sm-10 col-md-9 col-lg-10"><input id="input-anh-cau-hoi" type="file" class="form-control" name="anh-cau-hoi" accept="image/*"></div>
-                    <div class="col-3 col-sm-2 col-md-3 col-lg-2 ps-0 pe-xxl-4">
-                        <button id="btn-preview-anh-cau-hoi" type="button" class="btn btn-primary w-100"><i class="fas fa-eye"></i></button>
+                    <div class="col-8 col-sm-9 col-md-10"><input id="input-anh-cau-hoi" type="file" class="form-control" name="anh-cau-hoi" accept="image/*"></div>
+                    <div class="col-4 col-sm-3 col-md-2 d-flex justify-content-center gap-1 ps-0 pe-xxl-4">
+                        <button id="btn-preview-anh-cau-hoi" type="button" class="btn btn-primary"><i class="fas fa-eye"></i></button>
+                        <button id="btn-remove-anh-cau-hoi" type="button" class="btn btn-danger"><i class="fa-solid fa-x"></i></button>
+                        <input type="hidden" name="remove-anh-cau-hoi" value="0">
                     </div>
                 </div>
                 <small id="error-hinh-anh-cau-hoi" class="text-danger"></small>
@@ -166,9 +168,11 @@
             <div class="col-md-6">
                 <label class="form-label">Hình ảnh lời giải<?php if($cau_hoi['HinhanhLoigiai'] !== null) echo '<span class="text-success"> (Câu hỏi này có hình ảnh lời giải)'; ?></label>
                 <div class="row">
-                    <div class="col-9 col-sm-10 col-md-9 col-lg-10"><input id="input-anh-loi-giai" type="file" class="form-control" name="anh-loi-giai" accept="image/*"></div>
-                    <div class="col-3 col-sm-2 col-md-3 col-lg-2 ps-0 pe-xxl-4">
-                        <button id="btn-preview-anh-loi-giai" type="button" class="btn btn-primary w-100"><i class="fas fa-eye"></i></button>
+                    <div class="col-8 col-sm-9 col-md-10"><input id="input-anh-loi-giai" type="file" class="form-control" name="anh-loi-giai" accept="image/*"></div>
+                    <div class="col-4 col-sm-3 col-md-2 d-flex justify-content-center gap-1 ps-0 pe-xxl-4">
+                        <button id="btn-preview-anh-loi-giai" type="button" class="btn btn-primary"><i class="fas fa-eye"></i></button>
+                        <button id="btn-remove-anh-loi-giai" type="button" class="btn btn-danger"><i class="fa-solid fa-x"></i></button>
+                        <input type="hidden" name="remove-anh-loi-giai" value="0">
                     </div>
                 </div>
                 <small id="error-hinh-anh-loi-giai" class="text-danger"></small>
@@ -266,6 +270,46 @@
       <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
     <div class="toast-body">
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác nhận xóa hình ảnh câu hỏi  -->
+<div class="modal" id="remove-anh-cau-hoi-modal" tabindex="-1">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xác nhận xóa hình ảnh câu hỏi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Thao tác này sẽ xóa hình ảnh câu hỏi hiện có khi thầy/cô lưu, thầy/cô có xác nhận xóa?</p>
+        <p class="small text-success">(Ghi chú: Nếu thầy/cô tải ảnh khác lên, hệ thống sẽ ưu tiên ảnh mới)</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-remove-anh-cau-hoi" data-id="" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác nhận xóa hình ảnh lời giải  -->
+<div class="modal" id="remove-anh-loi-giai-modal" tabindex="-1">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xác nhận xóa hình ảnh lời giải</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Thao tác này sẽ xóa hình ảnh lời giải hiện có khi thầy/cô lưu, thầy/cô có xác nhận xóa?</p>
+        <p class="small text-success">(Ghi chú: Nếu thầy/cô tải ảnh khác lên, hệ thống sẽ ưu tiên ảnh mới)</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-remove-anh-loi-giai" data-id="" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
     </div>
   </div>
 </div>
