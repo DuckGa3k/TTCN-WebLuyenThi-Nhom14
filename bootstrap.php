@@ -46,6 +46,6 @@
         }
         
     }
-    require_once("core/Controller.php"); //load base Controller
-    require_once("core/Model.php"); //load base Model
+    require_once("core/Controller.php"); // Load base Controller
+    require_once("core/Model.php");      // Load base Model
     

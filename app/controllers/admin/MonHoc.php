@@ -17,6 +17,12 @@
             $this->data['title'] = 'Thêm môn học';
 
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                if ($this->MonHocModel->checkExistSubjectName($_POST['Tenmonhoc'])) {
+                    $this->data['error'] = 'Tên môn đã tồn tại, vui lòng nhập tên khác';
+                    $this->render('admin/monhoc/add', $this->data);
+                    return;
+                }
+
                 $check = $this->MonHocModel->addMonHoc($_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc');
@@ -41,6 +47,12 @@
             $this->render('admin/monhoc/edit', $this->data);
         }
         public function delete($id){
+            // Kiểm tra môn học có đang được sử dụng trong lớp học nào không
+            if ($this->model('admin', 'LopHocModel')->checkSubjectInUse($id)) {
+                header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Không thể xóa môn đang được sử dụng'));
+                exit;
+            }
+
             $this->MonHocModel->deleteMonHoc($id);
             header('Location: ' . _WEB_ROOT . '/admin/monhoc');
             exit;

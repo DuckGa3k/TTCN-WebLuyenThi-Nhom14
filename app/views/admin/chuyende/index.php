@@ -13,11 +13,34 @@
         <link href="<?= _WEB_ROOT ?>/public/css/admin.css" rel="stylesheet">
     </head>
     <body>  
-        <div class="container"> 
-            chuyên đề
-            <div class="row">   
-                
-            </div>
+        <div class="container mt-4">
+            <h1 class="mb-4"><?= $data['title'] ?? 'Quản lý chuyên đề' ?></h1>
+            <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addChuyenDeModal">Thêm chuyên đề</button>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên chuyên đề</th>
+                        <th>Mô tả</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($data['listChuyenDe'])): ?>
+                        <?php foreach ($data['listChuyenDe'] as $chuyende): ?>
+                            <tr>
+                                <td><?= $chuyende['id'] ?></td>
+                                <td><?= $chuyende['tenchuyende'] ?></td>
+                                <td><?= $chuyende['mota'] ?></td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning edit-btn" data-id="<?= $chuyende['id'] ?>" data-tenchuyende="<?= htmlspecialchars($chuyende['tenchuyende']) ?>" data-mota="<?= htmlspecialchars($chuyende['mota']) ?>">Sửa</button>
+                                    <a href="<?= _WEB_ROOT ?>/admin/chuyende/delete/<?= $chuyende['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn xóa chuyên đề này?')">Xóa</a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
         </div>
     </body>
 </html>

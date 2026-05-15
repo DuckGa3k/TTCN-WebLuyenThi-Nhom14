@@ -23,6 +23,12 @@
             $this->data['listMonHoc'] = $this->MonHocModel->getAllMonHoc();
 
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                if ($this->ChuyenDeModel->checkExistTopicName($_POST['Tenchuyende'], $_POST['Mamonhoc'])) {
+                    $this->data['error'] = 'Tên chuyên đề đã tồn tại trong môn học này';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
+
                 $check = $this->ChuyenDeModel->addChuyenDe($_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende');
@@ -48,6 +54,13 @@
             $this->render('admin/chuyende/edit', $this->data);
         }
         public function delete($id){
+            // Kiểm tra chuyên đề có câu hỏi không
+            $countQuestions = $this->ChuyenDeModel->countQuestionsInTopic($id);
+            if ($countQuestions > 0) {
+                header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode("Chuyên đề đang được sử dụng trong $countQuestions câu hỏi, không thể xóa."));
+                exit;
+            }
+
             $this->ChuyenDeModel->deleteChuyenDe($id);
             header('Location: ' . _WEB_ROOT . '/admin/chuyende');
             exit;

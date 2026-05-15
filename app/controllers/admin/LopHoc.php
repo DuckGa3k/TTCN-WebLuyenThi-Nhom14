@@ -15,8 +15,16 @@
         }
         public function add(){
             $this->data['title'] = 'Thêm lớp học';
+            $this->data['listMonHoc'] = $this->model('admin', 'MonHocModel')->getAllMonHoc();
 
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Kiểm tra tên lớp tồn tại
+                if ($this->LopHocModel->checkExistClassName($_POST['Tenlop'])) {
+                    $this->data['error'] = 'Tên lớp đã tồn tại, vui lòng nhập tên khác';
+                    $this->render('admin/lophoc/add', $this->data);
+                    return;
+                }
+
                 $check = $this->LopHocModel->addLopHoc($_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/lophoc');
@@ -41,6 +49,13 @@
             $this->render('admin/lophoc/edit', $this->data);
         }
         public function delete($id){
+            // Kiểm tra lớp có học viên không
+            if ($this->LopHocModel->countStudentsInClass($id) > 0) {
+                // Chuyển hướng kèm thông báo lỗi (cần xử lý hiển thị ở view)
+                header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Không thể xóa lớp đang có học viên'));
+                exit;
+            }
+
             $this->LopHocModel->deleteLopHoc($id);
             header('Location: ' . _WEB_ROOT . '/admin/lophoc');
             exit;

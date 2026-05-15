@@ -23,4 +23,16 @@
         public function lastInsertId() {
             return $this->conn->lastInsertId();
         }
+
+        // Phương thức để lấy một bản ghi duy nhất
+        public function selectOne($sql, $params = []) {
+            $statement = $this->query($sql, $params, true);
+            return $statement->fetch(PDO::FETCH_ASSOC);
+        }
+
+        // Phương thức để lấy nhiều bản ghi
+        public function select($sql, $params = []) {
+            $statement = $this->query($sql, $params, true);
+            return $statement->fetchAll(PDO::FETCH_ASSOC);
+        }
     }

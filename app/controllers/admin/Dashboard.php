@@ -18,4 +18,21 @@ class Dashboard extends Controller {
         ];
         $this->render('admin/dashboard/index', $data);
     }
+    public function logout() {
+        // Hủy tất cả session liên quan đến đăng nhập
+        session_unset();
+        session_destroy();
+        header('Location: ' . _WEB_ROOT . '/admin/login');
+        exit;
+    }
+    public function profile() {
+        $data = [
+            'title' => 'Thông tin cá nhân',
+            'display' => $_SESSION['admin_display'] ?? 'Admin',
+            'email' => $_SESSION['user_email'] ?? ''
+        ];
+        $this->render('admin/dashboard/profile', $data);
+    }    
 }
+
+

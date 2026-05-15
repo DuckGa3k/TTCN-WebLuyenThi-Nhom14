@@ -83,7 +83,7 @@ class Login extends Controller {
         } elseif ($selectedRole === 'giaovien') {
             $_SESSION['teacher_logged_in'] = true;
             $_SESSION['ma_giao_vien'] = $user['Manguoidung'];
-            header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
+            header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
         } else {
             $_SESSION['student_logged_in'] = true;
             header('Location: ' . _WEB_ROOT . '/web/dashboard');
@@ -101,7 +101,7 @@ class Login extends Controller {
             if ($role === 'admin') {
                 header('Location: ' . _WEB_ROOT . '/admin/dashboard');
             } elseif ($role === 'giaovien') {
-                header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
+                header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
             } else {
                 header('Location: ' . _WEB_ROOT . '/web/dashboard');
             }
