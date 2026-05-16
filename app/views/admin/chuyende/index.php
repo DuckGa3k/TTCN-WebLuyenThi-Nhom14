@@ -2,6 +2,7 @@
     $this->loadView('admin/chuyende/index', $this->data);
     $this->loadView('admin/chuyende/add', $this->data);
     $this->loadView('admin/chuyende/edit', $this->data);
+
 ?>  
 <!doctype html>
 <html lang="vi">    
@@ -42,5 +43,19 @@
                 </tbody>
             </table>
         </div>
+        <script src="<?= _WEB_ROOT ?>/public/js/bootstrap.bundle.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                $('.edit-btn').click(function() {
+                    const id = $(this).data('id');
+                    const tenchuyende = $(this).data('tenchuyende');
+                    const mota = $(this).data('mota');
+                    $('#editChuyenDeId').val(id);
+                    $('#editTenChuyenDe').val(tenchuyende);
+                    $('#editMoTa').val(mota);
+                    $('#editChuyenDeModal').modal('show');
+                });
+            });
+        </script>
     </body>
 </html>

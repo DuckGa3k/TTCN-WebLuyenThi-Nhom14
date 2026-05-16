@@ -79,7 +79,7 @@ class Login extends Controller {
             $_SESSION['admin_logged_in'] = true;
             $_SESSION['admin_role'] = $userRole;
             $_SESSION['admin_display'] = $user['Hoten'];
-            header('Location: ' . _WEB_ROOT . '/admin/dashboard');
+            header('Location: ' . _WEB_ROOT . '/admin/trangchu');
         } elseif ($selectedRole === 'giaovien') {
             $_SESSION['teacher_logged_in'] = true;
             $_SESSION['ma_giao_vien'] = $user['Manguoidung'];
@@ -99,7 +99,7 @@ class Login extends Controller {
             $role = $_SESSION['selected_role'];
 
             if ($role === 'admin') {
-                header('Location: ' . _WEB_ROOT . '/admin/dashboard');
+                header('Location: ' . _WEB_ROOT . '/admin/trangchu');
             } elseif ($role === 'giaovien') {
                 header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
             } else {

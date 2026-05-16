@@ -1,6 +1,6 @@
 <?php
 
-class Dashboard extends Controller {
+class Trangchu extends Controller {
     public function __construct() {
         // Kiểm tra quyền Admin ngay khi khởi tạo Controller
         if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
@@ -16,7 +16,7 @@ class Dashboard extends Controller {
             'display' => $_SESSION['admin_display'] ?? 'Admin',
             'email'   => $_SESSION['user_email'] ?? ''
         ];
-        $this->render('admin/dashboard/index', $data);
+        $this->render('admin/trangchu/index', $data);
     }
     public function logout() {
         // Hủy tất cả session liên quan đến đăng nhập
@@ -31,7 +31,7 @@ class Dashboard extends Controller {
             'display' => $_SESSION['admin_display'] ?? 'Admin',
             'email' => $_SESSION['user_email'] ?? ''
         ];
-        $this->render('admin/dashboard/profile', $data);
+        $this->render('admin/trangchu/profile', $data);
     }    
 }
 

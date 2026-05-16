@@ -4,19 +4,21 @@
          private $data;
          public function getAllNguoiDung(){
              $sql = "SELECT * FROM $this->table";
-             return $this->db->select($sql);
+             return $this->db->query($sql, [], true)->fetchAll();
          }
          public function getNguoiDungById($id){
-             $sql = "SELECT * FROM $this->table WHERE id = '$id'";
-             return $this->db->selectOne($sql);
+             $sql = "SELECT * FROM $this->table WHERE Manguoidung = :id";
+             $result = $this->db->query($sql, [':id' => $id], true)->fetch();
+             return $result ?: null;
          }
          public function getNguoiDungbyEmail($email){
-             $sql = "SELECT * FROM $this->table WHERE Email = '$email'";
-             return $this->db->selectOne($sql);
+             $sql = "SELECT * FROM $this->table WHERE Email = :email";
+             $result = $this->db->query($sql, [':email' => $email], true)->fetch();
+             return $result ?: null;
          }
          public function getNguoiDungbyRole($role){
-             $sql = "SELECT * FROM $this->table WHERE Vaitro = '$role'";
-             return $this->db->select($sql);
+             $sql = "SELECT * FROM $this->table WHERE Vaitro = :role";
+             return $this->db->query($sql, [':role' => $role], true)->fetchAll();
          }
          public function addNguoiDung($data){
              $this->data = $data;
@@ -24,10 +26,10 @@
          }
          public function updateNguoiDung($id, $data){
              $this->data = $data;
-             return $this->db->update($this->table, $this->data, "id = '$id'");
+             return $this->db->update($this->table, $this->data, "Manguoidung = '$id'");
          }
          public function deleteNguoiDung($id){
-             return $this->db->delete($this->table, "id = '$id'");
+             return $this->db->delete($this->table, "Manguoidung = '$id'");
          }
          public function kiemTraDangNhap($email, $password){
              $sql = "SELECT * FROM $this->table WHERE Email = :email AND Matkhau = :password";
@@ -63,11 +65,11 @@
              return $this->db->query($sql, $params, true)->fetchAll();
          }
          public function checkExistAccount($username){
-             $sql = "SELECT id FROM $this->table WHERE Tendangnhap = :username";
-             return $this->db->selectOne($sql, [':username' => $username]) !== null;
+             $sql = "SELECT Manguoidung FROM $this->table WHERE Tendangnhap = :username";
+             return $this->db->query($sql, [':username' => $username], true)->fetch() !== false;
          }
          public function updateStatus($id, $status){
-             $sql = "UPDATE $this->table SET Trangthai = :status WHERE id = :id";
+             $sql = "UPDATE $this->table SET Trangthai = :status WHERE Manguoidung = :id";
              $this->db->query($sql, [':status' => $status, ':id' => $id]);
          }
      }

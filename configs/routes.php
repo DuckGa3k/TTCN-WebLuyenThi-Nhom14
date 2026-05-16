@@ -104,6 +104,14 @@
     //Config cho các trang Admin
     $routes['admin/dashboard'] = "admin/dashboard/index";
     $routes['admin/login'] = "admin/login/index";
+    $routes['admin/hocvien'] = "admin/hocvien/index";
+    $routes['admin/hocvien/add'] = "admin/hocvien/add";
+    $routes['admin/hocvien/edit/(\d+)'] = "admin/hocvien/edit/$1";
+    $routes['admin/hocvien/delete/(\d+)'] = "admin/hocvien/delete/$1";
+    $routes['admin/giaovien'] = "admin/giaovien/index";
+    $routes['admin/giaovien/add'] = "admin/giaovien/add";
+    $routes['admin/giaovien/edit/(\d+)'] = "admin/giaovien/edit/$1";
+    $routes['admin/giaovien/delete/(\d+)'] = "admin/giaovien/delete/$1";
     $routes['admin/login/index'] = "admin/login/index";
 
 
@@ -150,6 +158,10 @@
 
 // Cấu hình đăng nhập dùng chung cho hệ thống ProEx
 $routes['login'] = "admin/login/index";
+$routes['login/index'] = "admin/login/index";
+$routes['login/auth'] = "admin/login/auth";
+$routes['logout'] = "admin/login/logout";
+//outes['login'] = "admin/login/index";
 $routes['login/index'] = "admin/login/index";
 $routes['login/auth'] = "admin/login/auth";
 $routes['logout'] = "admin/login/logout";
