@@ -4,11 +4,12 @@
         private $data;
         public function getAllMonHoc(){
             $sql = "SELECT * FROM $this->table";
-            return $this->db->select($sql);
+            return $this->db->query($sql, [], true)->fetchAll();
         }
         public function getMonHocById($id){
-            $sql = "SELECT * FROM $this->table WHERE id = '$id'";
-            return $this->db->selectOne($sql);
+            $sql = "SELECT * FROM $this->table WHERE id = :id";
+            $result = $this->db->query($sql, [':id' => $id], true)->fetch();
+            return $result ?: null;
         }
         public function addMonHoc($data){
             $this->data = $data;
