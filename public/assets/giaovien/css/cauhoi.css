@@ -1,4 +1,4 @@
-.dropdown-toggle::after {
+#table-cau-hoi .dropdown-toggle::after {
     display: none;
 }
 #filter-form{

@@ -2,60 +2,76 @@
     <h2 class="mb-4">Tạo đề thi mới</h2>
     <form id="form-tao-de-thi" enctype="multipart/form-data">
         <div class="row">
-            <div class="col-md-4 col-xxl-3">
+            <div id="thong-tin-chung" class="col-12 mb-3">
                 <div class="card shadow-sm mb-4">
                     <div class="card-header bg-primary text-white">
                         <h5 class="mb-0">Thông tin chung</h5>
                     </div>
                     <div class="card-body">
-                        <div class="mb-3">
-                            <label class="form-label">Tên đề thi *</label>
-                            <input type="text" name="ten-de-thi" class="form-control" placeholder="Nhập tên đề thi">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Môn học *</label><br>
-                            <select id="select-mon-hoc" name="mon-hoc" class="form-select">
-                                <option value="">-- Chọn môn học --</option>
-                                <?php 
-                                if(isset($dsMonHoc)){
-                                    foreach($dsMonHoc as $mon_hoc){
-                                        echo '<option value="'. $mon_hoc['Mamonhoc'] .'">'. $mon_hoc['Tenmonhoc'] .'</option>';
-                                    }
-                                }  
-                                 ?>
-                            </select>
-                        </div>
-                        <div class="mb-3 d-flex flex-column justify-content-center">
-                            <label class="form-label">Thời gian (phút) *</label>
-                            <input type="number" name="thoi-gian-lam" class="form-control" min="1">
-                        </div>
-                        <div class="mb-3 d-flex flex-column justify-content-center">
-                            <label class="form-label">Phạm vi (Lớp)<i class="fa-solid fa-circle-exclamation ms-2" title="Danh sách các lớp có quyền truy cập vào đề thi, chỉ học viên trong lớp đó mới được làm đề"></i></label>
-                            <div class="dropdown">
-                                <a class="btn btn-secondary dropdown-toggle w-100" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Chọn lớp
-                                </a>
-                                <ul id="ds-checkbox-lop-hoc" class="dropdown-menu p-2">
-                                    <!-- Lấy danh sách dựa vào môn học bằng AJAX -->
-                                        <li>Thầy/Cô hãy chọn môn học để hệ thống hiển thị lớp phù hợp</li>
-                                </ul>
+                        <!-- Tên đề thi và môn học -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Tên đề thi *</label>
+                                <input type="text" name="ten-de-thi" class="form-control" placeholder="Nhập tên đề thi">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Môn học *</label><br>
+                                <select id="select-mon-hoc" name="mon-hoc" class="form-select">
+                                    <option value="">-- Chọn môn học --</option>
+                                    <?php 
+                                    if(isset($dsMonHoc)){
+                                        foreach($dsMonHoc as $mon_hoc){
+                                            echo '<option value="'. $mon_hoc['Mamonhoc'] .'">'. $mon_hoc['Tenmonhoc'] .'</option>';
+                                        }
+                                    }  
+                                    ?>
+                                </select>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Thời hạn làm bài</label>
-                            <input type="datetime-local" name="thoi-han-bat-dau" class="form-control mb-2">
-                            <input type="datetime-local" name="thoi-han-ket-thuc" class="form-control">
+                        <!-- Thời gian làm và phạm vi (lớp) -->
+                        <div class="row mb-3">
+                            <div class="col-md-6 d-flex flex-column justify-content-center">
+                                <label class="form-label">Thời gian (phút) *</label>
+                                <input type="number" name="thoi-gian-lam" class="form-control" min="1">
+                            </div>
+                            <div class="col-md-6 d-flex flex-column justify-content-center">
+                                <label class="form-label">Phạm vi (Lớp)<i class="fa-solid fa-circle-exclamation ms-2" title="Danh sách các lớp có quyền truy cập vào đề thi, chỉ học viên trong lớp đó mới được làm đề"></i></label>
+                                <div class="dropdown">
+                                    <a id="btn-select-lop-hoc" class="btn btn-secondary dropdown-toggle w-100" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Chọn lớp
+                                    </a>
+                                    <ul id="ds-checkbox-lop-hoc" class="dropdown-menu p-2">
+                                        <!-- Lấy danh sách dựa vào môn học bằng AJAX -->
+                                        <li>Thầy/Cô hãy chọn môn học để hệ thống hiển thị lớp phù hợp</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
+                        <!-- Thời gian bắt đầu và kết thúc -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Thời gian bắt đầu<i class="fa-solid fa-circle-exclamation ms-2" title="Thầy/Cô có thể để trống trường này nếu đề thi không giới hạn thời gian làm"></i></label>
+                                <input type="datetime-local" name="thoi-han-bat-dau" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Thời gian kết thúc<i class="fa-solid fa-circle-exclamation ms-2" title="Thầy/Cô có thể để trống trường này nếu đề thi không giới hạn thời gian làm"></i></label>
+                                <input type="datetime-local" name="thoi-han-ket-thuc" class="form-control">
+                            </div>
+                        </div>
+                        <!-- Trạng thái (mặc định là bản nháp) và giáo viên biên soạn (mặc định là giáo viên đang đăng nhập) -->
                         <div class="mb-3">
                             <label class="form-label">Mô tả đề thi</label>
                             <textarea name="mo-ta" class="form-control" rows="3"></textarea>
                         </div>
-                        <div class="">
-                            <label class="form-label text-muted">Tác giả: <?php if(isset($ten_giao_vien)) echo $ten_giao_vien; ?> (Chỉ đọc)</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Tác giả: <?php if(isset($ten_giao_vien)) echo $ten_giao_vien; ?> (Chỉ đọc)</label>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Trạng thái: Bản nháp (Chỉ đọc)</label>
+                            </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label text-muted">Trạng thái: Bản nháp (Chỉ đọc)</label>
-                        </div>
+                        
                     </div>
                 </div>
 
@@ -70,23 +86,24 @@
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-8 col-xxl-9">
+            <hr>
+            <div id="ds-cau-hoi-de-thi" class="col-12">
                 <div class="card shadow-sm">
                     <div class="card-header d-flex justify-content-between align-items-center bg-light">
                         <h5 class="mb-0">Danh sách câu hỏi trong đề</h5>
                         <div class="btn-group">
-                            <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalNganHang">
+                            <button id="btn-open-modal-chon-cau-hoi" type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalNganHang" disabled>
                                 <i class="fas fa-search"></i> Chọn từ ngân hàng
                             </button>
-                            <button type="button" id="btnThemCauHoiMoi" class="btn btn-outline-success btn-sm">
+                            <button type="button" id="btn-them-cau-hoi-thu-cong" class="btn btn-outline-success btn-sm" disabled>
                                 <i class="fas fa-plus"></i> Thêm câu hỏi mới
                             </button>
                         </div>
                     </div>
                     <div class="card-body p-0">
-                        <div id="danh-sach-cau-hoi-de-thi" class="list-group list-group-flush">
-                            <div class="text-center py-5 text-muted" id="placeholder-empty">
+                        <!-- Đổ dữ liệu câu hỏi vào đây -->
+                        <div id="danh-sach-cau-hoi-de-thi" class="list-group list-group-flush p-3">
+                            <div class="text-center py-5 text-muted" id="chua-co-cau-hoi-placeholder">
                                 <i class="fas fa-file-invoice fa-3x mb-3"></i>
                                 <p>Chưa có câu hỏi nào được chọn.</p>
                             </div>
@@ -95,7 +112,7 @@
                     <div class="card-footer text-end bg-white">
                         <button type="reset" class="btn btn-secondary">Reset</button>
                         <button type="button" class="btn btn-info">Xem trước đề</button>
-                        <button type="submit" class="btn btn-primary">Lưu đề thi</button>
+                        <button id="btn-save-de-thi" type="button" class="btn btn-primary">Lưu đề thi</button>
                     </div>
                 </div>
             </div>
@@ -240,13 +257,13 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" id="btnXacNhanThem">Thêm vào đề thi</button>
+                <button type="button" class="btn btn-primary" id="btn-xac-nhan-them">Thêm vào đề thi</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal xem chi tiết câu hỏi -->
+<!-- Modal xem chi tiết câu hỏi, tái sử dụng từ Danh sách câu hỏi -->
 <div class="modal" id="detailModal" tabindex="-1" style="z-index: 2000;">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
@@ -266,3 +283,56 @@
     </div>
   </div>
 </div>
+
+<!-- Preview ảnh câu hỏi -->
+<div class="modal" id="preview-anh-cau-hoi-modal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hình ảnh câu hỏi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex justify-content-center">
+        <img id="preview-anh-cau-hoi-img" class="img-fluid">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Preview ảnh lời giải -->
+<div class="modal" id="preview-anh-loi-giai-modal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Hình ảnh lời giải</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex justify-content-center">
+        <img id="preview-anh-loi-giai-img" class="img-fluid">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Preview toàn bộ thông tin câu hỏi -->
+<div class="modal" id="preview-cau-hoi-modal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xem trước câu hỏi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modal-cau-hoi-content">
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -21,7 +21,7 @@
             $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
         }
         public function taodethi(){
-            $this->data['content'] = "dethi/index";
+            $this->data['content'] = "dethi/taodethi";
             $this->data['title'] = "Tạo đề thi";
             $this->data['special_link'][0] = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
@@ -145,6 +145,12 @@
             $response['search_conditions'] = $search_conditions;
             $response['pagination_info'] = $pagination_info;
             $response['post_data'] = $_POST;
+            echo json_encode($response);
+        }
+
+        public function postTaoDeThi(){
+            $response['post_data'] = $_POST;
+            $response['file'] = $_FILES;
             echo json_encode($response);
         }
     }
