@@ -40,7 +40,7 @@
 
 <div class="d-flex">
     <nav class="sidebar">
-        <a href="<?= _WEB_ROOT ?>/admin/dashboard" class="nav-item">🏠 Dashboard</a>
+        <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 trang chủ</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item active">👥 Học viên</a>
         <a href="<?= _WEB_ROOT ?>/admin/giaovien" class="nav-item">🎓 Giáo viên</a>

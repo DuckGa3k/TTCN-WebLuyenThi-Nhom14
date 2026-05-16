@@ -86,7 +86,7 @@ class Login extends Controller {
             header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
         } else {
             $_SESSION['student_logged_in'] = true;
-            header('Location: ' . _WEB_ROOT . '/web/dashboard');
+            header('Location: ' . _WEB_ROOT . '/web/trangchu');
         }
         exit;
     }
@@ -103,7 +103,7 @@ class Login extends Controller {
             } elseif ($role === 'giaovien') {
                 header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
             } else {
-                header('Location: ' . _WEB_ROOT . '/web/dashboard');
+                header('Location: ' . _WEB_ROOT . '/web/trangchu');
             }
         }
     

@@ -48,7 +48,7 @@ $activities = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Proex Admin</title>
+<title>Proex Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -287,7 +287,7 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
     <!-- SIDEBAR -->
     <nav class="sidebar">
         <div class="sidebar-section">Tổng quan</div>
-        <a href="<?= _WEB_ROOT ?>/admin/dashboard" class="nav-item active"><span class="nav-icon">🏠</span> Dashboard</a>
+        <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item active"><span class="nav-icon">🏠</span> Trang chủ</a>
 
         <div class="sidebar-section">Quản lý đề thi</div>
         <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item"><span class="nav-icon">📝</span> Chuyên đề</a>
@@ -306,7 +306,7 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
     <!-- MAIN CONTENT -->
     <main class="main">
         <div class="mb">
-            <div class="page-title">Bảng điều khiển</div>
+            <div class="page-title">Trang chủ</div>
             <div class="page-sub">Tổng quan hoạt động — <?= date('d/m/Y') ?></div>
         </div>
 

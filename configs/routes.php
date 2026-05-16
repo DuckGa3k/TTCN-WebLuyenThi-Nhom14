@@ -102,7 +102,7 @@
 
 
     //Config cho các trang Admin
-    $routes['admin/dashboard'] = "admin/dashboard/index";
+    $routes['admin/trangchu'] = "admin/trangchu/index";
     $routes['admin/login'] = "admin/login/index";
     $routes['admin/hocvien'] = "admin/hocvien/index";
     $routes['admin/hocvien/add'] = "admin/hocvien/add";
