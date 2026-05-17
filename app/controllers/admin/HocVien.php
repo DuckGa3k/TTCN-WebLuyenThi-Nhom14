@@ -42,10 +42,9 @@
                 $postData['Ngaytao'] = date('Y-m-d H:i:s');
                 
                 // Kiểm tra tên tài khoản tồn tại
-                if ($this->HocVienModel->checkExistAccount($postData['Tendangnhap'])) {
-                    $this->data['error'] = 'Tên tài khoản đã tồn tại.';
-                    $this->render('admin/hocvien/add', $this->data);
-                    return;
+                if ($this->HocVienModel->checkExistAccount($postData['Email'] ?? '')) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email này đã được đăng ký cho một học viên khác.'));
+                    exit;
                 }
 
                 $check = $this->HocVienModel->addNguoiDung($postData);
@@ -58,21 +57,65 @@
             $this->render('admin/hocvien/add', $this->data);
         }
 
-        public function edit($id){
-            $this->data['title'] = 'Sửa học viên';
-            $this->data['hocvien'] = $this->HocVienModel->getNguoiDungById($id);
-            $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
-            
+        public function update(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                $postData = $_POST;
-                $check = $this->HocVienModel->updateNguoiDung($id, $postData);
+                $id = $_POST['Manguoidung'] ?? '';
+                $check = $this->HocVienModel->updateNguoiDung($id, $_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien');
                     exit;
                 }
             }
+        }
 
+        public function edit($id){
+            $this->data['title'] = 'Sửa học viên';
+            $this->data['hocvien'] = $this->HocVienModel->getNguoiDungById($id);
+            $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
             $this->render('admin/hocvien/edit', $this->data);
+        }
+        public function import(){
+            $this->data['title'] = 'Nhập học viên từ Excel';
+            
+            if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['excel_file'])) {
+                $file = $_FILES['excel_file'];
+                $filePath = $file['tmp_name'];
+                
+                // Kiểm tra định dạng file
+                $allowedTypes = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'];
+                if (!in_array($file['type'], $allowedTypes)) {
+                    $this->data['error'] = 'Vui lòng tải lên file Excel (.xlsx hoặc .xls).';
+                    $this->render('admin/hocvien/import', $this->data);
+                    return;
+                }
+
+                // Xử lý import file Excel
+                require_once 'vendor/autoload.php';
+                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
+                $worksheet = $spreadsheet->getActiveSheet();
+                $rows = $worksheet->toArray();
+
+                // Bỏ qua hàng tiêu đề
+                array_shift($rows);
+
+                foreach ($rows as $row) {
+                    $postData = [
+                        'Hoten' => $row[0],
+                        'Email' => $row[1],
+                        'Sdt' => $row[2],
+                        'Malop' => $row[3],
+                        'Vaitro' => 'Học viên',
+                        'Ngaytao' => date('Y-m-d H:i:s')
+                    ];
+                    // Thêm học viên vào database
+                    $this->HocVienModel->addNguoiDung($postData);
+                }
+
+                header('Location: ' . _WEB_ROOT . '/admin/hocvien');
+                exit;
+            }
+            
+            $this->render('admin/hocvien/import', $this->data);
         }
 
         public function toggleStatus($id) {

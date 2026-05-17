@@ -105,6 +105,12 @@
     $routes['admin/trangchu'] = "admin/trangchu/index";
     $routes['admin/login'] = "admin/login/index";
     $routes['admin/hocvien'] = "admin/hocvien/index";
+    $routes['admin/lophoc'] = "admin/lophoc/index";
+    $routes['admin/lophoc/add'] = "admin/lophoc/add";
+    $routes['admin/lophoc/update'] = "admin/lophoc/update";
+    $routes['admin/lophoc/delete/(\d+)'] = "admin/lophoc/delete/$1";
+    $routes['admin/lophoc/status/(\d+)'] = "admin/lophoc/status/$1";
+    $routes['admin/monhoc'] = "admin/monhoc/index";
     $routes['admin/hocvien/add'] = "admin/hocvien/add";
     $routes['admin/hocvien/edit/(\d+)'] = "admin/hocvien/edit/$1";
     $routes['admin/hocvien/delete/(\d+)'] = "admin/hocvien/delete/$1";

@@ -2,7 +2,7 @@
     $display_name = htmlspecialchars($_SESSION['admin_display'] ?? 'Quản trị viên');
     $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
     $this->render('admin/giaovien/add', $data);
-    $this->render('admin/giaovien/edit', $data);
+    $this->render('admin/giaovien/update', $data);
 ?>
 <!doctype html>
 <html lang="vi">
@@ -40,8 +40,13 @@
 
 <div class="d-flex">
     <nav class="sidebar">
-        <a href="<?= _WEB_ROOT ?>/admin/ class="nav-item">🏠 trangchu</a>
+        <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
+        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý đề thi</div>
+        <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item">🏫 Lớp học</a>
+        <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item">📋 Đề thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item">📚 Môn học</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
+       
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item">👥 Học viên</a>
         <a href="<?= _WEB_ROOT ?>/admin/giaovien" class="nav-item active">🎓 Giáo viên</a>
     </nav>
@@ -51,6 +56,13 @@
             <h2 class="h4 fw-bold">Quản lý Giáo viên</h2>
             <button class="btn btn-gold shadow-sm" data-bs-toggle="modal" data-bs-target="#addGiaoVienModal">+ Thêm giáo viên</button>
         </div>
+
+        <?php if (isset($_GET['error'])): ?>
+            <div class="alert alert-danger alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
+                <strong>Lỗi:</strong> <?= htmlspecialchars($_GET['error']) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
 
         <div class="card">
             <div class="card-body p-0">
@@ -71,7 +83,7 @@
                                     <td class="fw-bold"><?= $giaovien['Hoten'] ?></td>
                                     <td><?= $giaovien['Email'] ?></td>
                                     <td class="text-end pe-4">
-                                        <button class="btn btn-sm btn-light border edit-btn" 
+                                        <button class="btn btn-sm btn-light border edit-btn"
                                             data-id="<?= $giaovien['Manguoidung'] ?>" 
                                             data-hoten="<?= htmlspecialchars($giaovien['Hoten']) ?>" 
                                             data-email="<?= htmlspecialchars($giaovien['Email']) ?>">
@@ -84,7 +96,7 @@
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <tr><td colspan="4" class="text-center p-4">Không có dữ liệu</td></tr>
+                            <tr><td colspan="4" class="text-center p-4 text-muted">Chưa có giáo viên nào trong hệ thống</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>

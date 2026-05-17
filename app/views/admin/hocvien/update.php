@@ -10,7 +10,7 @@
                     <h5 class="modal-title" id="editHocVienModalLabel">Sửa học viên</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-bodygi">
+                <div class="modal-body">
                     <input type="hidden" name="Manguoidung" id="editHocVienId">
                     <div class="mb-3">
                         <label for="editTenHocVien" class="form-label">Tên học viên</label>

@@ -64,12 +64,17 @@
              }
              return $this->db->query($sql, $params, true)->fetchAll();
          }
-         public function checkExistAccount($username){
-             $sql = "SELECT Manguoidung FROM $this->table WHERE Tendangnhap = :username";
-             return $this->db->query($sql, [':username' => $username], true)->fetch() !== false;
+         public function checkExistAccount($email){
+             $sql = "SELECT Manguoidung FROM $this->table WHERE Email = :email";
+             return $this->db->query($sql, [':email' => $email], true)->fetch() !== false;
          }
          public function updateStatus($id, $status){
              $sql = "UPDATE $this->table SET Trangthai = :status WHERE Manguoidung = :id";
              $this->db->query($sql, [':status' => $status, ':id' => $id]);
+         }
+         public function countQuestionsByTeacher($id){
+             $sql = "SELECT COUNT(*) as total FROM cauhoi WHERE Magiaovien = :id";
+             $result = $this->db->query($sql, [':id' => $id], true)->fetch();
+             return $result['total'] ?? 0;
          }
      }

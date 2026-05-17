@@ -40,8 +40,13 @@
 
 <div class="d-flex">
     <nav class="sidebar">
-        <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 trang chủ</a>
+        <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
+        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý đề thi</div>
+        <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item">🏫 Lớp học</a>
+        <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item">📋 Đề thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item">📚 Môn học</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
+      
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item active">👥 Học viên</a>
         <a href="<?= _WEB_ROOT ?>/admin/giaovien" class="nav-item">🎓 Giáo viên</a>
     </nav>
@@ -51,6 +56,13 @@
             <h2 class="h4 fw-bold">Quản lý Học viên</h2>
             <button class="btn btn-gold shadow-sm" data-bs-toggle="modal" data-bs-target="#addHocVienModal">+ Thêm học viên</button>
         </div>
+
+        <?php if (isset($_GET['error'])): ?>
+            <div class="alert alert-danger alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
+                <strong>Lỗi:</strong> <?= htmlspecialchars($_GET['error']) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
 
         <div class="card">
             <div class="card-body p-0">

@@ -290,17 +290,14 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item active"><span class="nav-icon">🏠</span> Trang chủ</a>
 
         <div class="sidebar-section">Quản lý đề thi</div>
-        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item"><span class="nav-icon">📝</span> Chuyên đề</a>
+        <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item"><span class="nav-icon">🏫</span> Lớp học</a>
         <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item"><span class="nav-icon">📋</span> Đề thi</a>
-        <a href="<?= _WEB_ROOT ?>/admin/ketqua" class="nav-item"><span class="nav-icon">🏆</span> Kết quả thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item"><span class="nav-icon">📚</span> Môn học</a>
 
         <div class="sidebar-section">Người dùng</div>
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item"><span class="nav-icon">👥</span> Học viên</a>
         <a href="<?= _WEB_ROOT ?>/admin/giaovien" class="nav-item"><span class="nav-icon">🎓</span> Giáo viên</a>
 
-        <div class="sidebar-section">Hệ thống</div>
-        <a href="#" class="nav-item"><span class="nav-icon">📊</span> Báo cáo</a>
-        <a href="#" class="nav-item"><span class="nav-icon">⚙️</span> Cấu hình</a>
     </nav>
 
     <!-- MAIN CONTENT -->

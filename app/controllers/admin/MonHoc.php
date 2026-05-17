@@ -18,9 +18,8 @@
 
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 if ($this->MonHocModel->checkExistSubjectName($_POST['Tenmonhoc'])) {
-                    $this->data['error'] = 'Tên môn đã tồn tại, vui lòng nhập tên khác';
-                    $this->render('admin/monhoc/add', $this->data);
-                    return;
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học đã tồn tại'));
+                    exit;
                 }
 
                 $check = $this->MonHocModel->addMonHoc($_POST);
@@ -32,18 +31,26 @@
 
             $this->render('admin/monhoc/add', $this->data);
         }
-        public function edit($id){
-            $this->data['title'] = 'Sửa môn học';
-            $this->data['monhoc'] = $this->MonHocModel->getMonHocById($id);
-
+        public function update(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                $id = $_POST['id'];
+                
+                if ($this->MonHocModel->checkExistSubjectName($_POST['Tenmonhoc'], $id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học đã tồn tại'));
+                    exit;
+                }
+
                 $check = $this->MonHocModel->updateMonHoc($id, $_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc');
                     exit;
                 }
             }
+        }
 
+        public function edit($id){
+            $this->data['title'] = 'Sửa môn học';
+            $this->data['monhoc'] = $this->MonHocModel->getMonHocById($id);
             $this->render('admin/monhoc/edit', $this->data);
         }
         public function delete($id){
