@@ -84,15 +84,15 @@ document.getElementById('table-cau-hoi').addEventListener('click', function(e){
                             <p class="mb-1">
                                 <strong>Mã câu hỏi: </strong> ${data.Macauhoi}
                             </p>
-                            <p class="mb-1" style="text-align: justify;">
+                            <div class="mb-1" style="text-align: justify;">
                                 <strong>Nội dung: </strong> ${data.Noidung}
-                            </p>
+                            </div>
                             ${hinhanh}
                             ${luachon}
                             ${hinhanh_loigiai}
-                            <p class="mb-1" style="text-align: justify;">
+                            <div class="mb-1" style="text-align: justify;">
                                 <strong>Lời giải: </strong> ${loigiai}
-                            </p>
+                            </div>
                             <details>
                                 <summary>Xem thêm thông tin</summary>
                                 <p class="mb-1">

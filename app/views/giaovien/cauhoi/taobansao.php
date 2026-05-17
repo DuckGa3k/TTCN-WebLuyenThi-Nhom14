@@ -3,12 +3,14 @@
     echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>"; 
     exit;
   }
+  // print_r($cau_hoi);
 ?>
 <div class="container mt-4">
     <h2 class="mb-4">Tạo bản sao câu hỏi</h2>
     <form action="" method="POST" id="form-tao-cau-hoi" enctype="multipart/form-data">
         <!-- Thông tin chung -->
          <!-- Nội dung câu hỏi -->
+        <input type="hidden" name="ma-cau-hoi" value="<?php echo $cau_hoi['Macauhoi'] ?>">
         <div class="row mb-3">
             <div class="col-md-12">
                 <label class="form-label">Nội dung câu hỏi <span class="text-danger">*</span></label>
