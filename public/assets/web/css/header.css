@@ -1,0 +1,55 @@
+.proex-header{
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.proex-logo{
+    font-size: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.proex-logo i{
+    color: #38bdf8;
+}
+
+.navbar-nav{
+    gap: 10px;
+}
+
+.nav-link{
+    color: rgba(255,255,255,0.7) !important;
+    font-weight: 600;
+    padding: 10px 18px !important;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8 !important;
+}
+
+.btn-login{
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-register{
+    background: linear-gradient(135deg,#38bdf8,#2563eb);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+}

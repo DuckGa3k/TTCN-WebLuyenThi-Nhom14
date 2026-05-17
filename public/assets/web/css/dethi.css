@@ -1,0 +1,491 @@
+body{
+    background:#020617 !important;
+}
+
+/* =========================
+BANNER
+========================= */
+
+.exam-banner{
+    padding:140px 0 80px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(0,140,255,0.18),
+            transparent 40%
+        );
+}
+
+.banner-tag{
+    display:inline-block;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    background:rgba(0,140,255,0.12);
+
+    color:#38bdf8;
+
+    font-weight:600;
+
+    margin-bottom:24px;
+}
+
+.exam-banner h1{
+    font-size:56px;
+
+    font-weight:800;
+
+    color:white;
+
+    margin-bottom:20px;
+}
+
+.exam-banner p{
+    color:#94a3b8;
+
+    font-size:18px;
+
+    max-width:700px;
+
+    margin:auto;
+
+    line-height:1.8;
+}
+
+/* =========================
+FILTER
+========================= */
+
+.exam-filter-section{
+    margin-bottom:60px;
+}
+
+.exam-filter-box{
+    background:rgba(15,23,42,0.85);
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.exam-filter-box input,
+.exam-filter-box select{
+    flex:1;
+
+    min-width:220px;
+
+    height:55px;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    background:#0f172a;
+
+    border-radius:14px;
+
+    color:white;
+
+    padding:0 18px;
+
+    outline:none;
+}
+
+.exam-filter-box input::placeholder{
+    color:#64748b;
+}
+
+/* =========================
+EXAM CARD HORIZONTAL
+========================= */
+
+.exam-card-horizontal{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #081225,
+            #0b1730
+        );
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    border-radius:24px;
+
+    padding:32px;
+
+    margin-bottom:24px;
+
+    transition:0.35s;
+}
+
+.exam-card-horizontal:hover{
+    transform:translateY(-4px);
+
+    border-color:#1ea5ff;
+
+    box-shadow:
+        0 10px 35px rgba(0,162,255,0.18);
+}
+
+.exam-left{
+    flex:1;
+}
+
+/* =========================
+BADGES
+========================= */
+
+.exam-top{
+    margin-bottom:22px;
+}
+
+.exam-badges{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.subject-badge,
+.difficulty-badge,
+.status-badge{
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:0.3px;
+}
+
+.subject-badge{
+    background:rgba(0,162,255,0.15);
+
+    color:#4fc3ff;
+
+    border:1px solid rgba(79,195,255,0.2);
+}
+
+.difficulty-badge{
+    background:rgba(255,170,0,0.12);
+
+    color:#ffcc66;
+
+    border:1px solid rgba(255,204,102,0.2);
+}
+
+.status-badge.published{
+    background:rgba(0,255,140,0.12);
+
+    color:#38ffb3;
+
+    border:1px solid rgba(56,255,179,0.2);
+}
+
+.status-badge.draft{
+    background:rgba(255,255,255,0.08);
+
+    color:#d1d5db;
+
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* =========================
+TITLE
+========================= */
+
+.exam-title{
+    font-size:38px;
+
+    font-weight:700;
+
+    color:white;
+
+    line-height:1.5;
+
+    margin-bottom:22px;
+}
+
+/* =========================
+META INFO
+========================= */
+
+.exam-meta{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:22px;
+
+    color:#cbd5e1;
+
+    font-size:15px;
+}
+
+.exam-meta span{
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+.exam-meta i{
+    color:#29a9ff;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.exam-right{
+    display:flex;
+
+    align-items:center;
+}
+
+.btn-lam-bai{
+    background:
+        linear-gradient(
+            135deg,
+            #1ea5ff,
+            #3b82f6
+        );
+
+    color:white;
+
+    padding:14px 30px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+.btn-lam-bai:hover{
+    transform:translateY(-2px);
+
+    color:white;
+
+    box-shadow:
+        0 10px 25px rgba(59,130,246,0.4);
+}
+/* =========================
+RESPONSIVE
+========================= */
+
+@media (max-width: 992px){
+
+    .exam-banner{
+        padding:120px 0 70px;
+    }
+
+    .exam-banner h1{
+        font-size:44px;
+    }
+
+    .exam-banner p{
+        font-size:16px;
+    }
+
+    .exam-card-horizontal{
+        padding:28px;
+    }
+
+    .exam-title{
+        font-size:30px;
+    }
+
+}
+
+
+/* =========================
+TABLET
+========================= */
+
+@media (max-width: 768px){
+
+    .exam-banner{
+        padding:110px 0 60px;
+    }
+
+    .exam-banner h1{
+        font-size:36px;
+
+        line-height:1.3;
+    }
+
+    .exam-banner p{
+        font-size:15px;
+
+        line-height:1.7;
+    }
+
+    .exam-filter-box{
+        padding:18px;
+    }
+
+    .exam-filter-box input,
+    .exam-filter-box select{
+        min-width:100%;
+
+        height:52px;
+    }
+
+    .exam-card-horizontal{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:24px;
+
+        gap:24px;
+    }
+
+    .exam-left{
+        width:100%;
+    }
+
+    .exam-right{
+        width:100%;
+    }
+
+    .btn-lam-bai{
+
+        width:100%;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        padding:16px 20px;
+    }
+
+    .exam-title{
+
+        font-size:28px;
+
+        line-height:1.4;
+
+        word-break:break-word;
+    }
+
+    .exam-meta{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:14px;
+    }
+
+    .exam-top{
+
+        display:flex;
+
+        flex-wrap:wrap;
+
+        gap:10px;
+    }
+
+}
+
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 576px){
+
+    .exam-banner{
+        padding:100px 0 50px;
+    }
+
+    .banner-tag{
+        font-size:13px;
+
+        padding:8px 16px;
+    }
+
+    .exam-banner h1{
+        font-size:30px;
+    }
+
+    .exam-banner p{
+        font-size:14px;
+    }
+
+    .exam-filter-section{
+        margin-bottom:40px;
+    }
+
+    .exam-filter-box{
+        border-radius:18px;
+    }
+
+    .exam-card-horizontal{
+
+        border-radius:20px;
+
+        padding:20px;
+    }
+
+    .subject-badge,
+    .difficulty-badge,
+    .status-badge{
+
+        font-size:12px;
+
+        padding:7px 14px;
+    }
+
+    .exam-title{
+
+        font-size:24px;
+
+        margin-bottom:18px;
+    }
+
+    .exam-meta{
+
+        font-size:14px;
+    }
+
+    .btn-lam-bai{
+
+        border-radius:12px;
+
+        font-size:15px;
+    }
+
+}

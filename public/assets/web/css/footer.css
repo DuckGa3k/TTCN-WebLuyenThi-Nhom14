@@ -1,0 +1,230 @@
+.proex-footer{
+    background: #0f172a;
+    padding-top: 80px;
+    margin-top: 100px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* LOGO */
+
+.footer-logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.footer-logo i{
+    color: #38bdf8;
+}
+
+.footer-logo span{
+    color: white;
+}
+
+/* DESCRIPTION */
+
+.footer-desc{
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    max-width: 400px;
+}
+
+.footer-info p{
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 12px;
+}
+
+.footer-info i{
+    color: #38bdf8;
+    margin-right: 10px;
+}
+
+/* TITLE */
+
+.footer-title{
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* LINKS */
+
+.footer-links{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li{
+    margin-bottom: 16px;
+}
+
+.footer-links a{
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    transition: 0.3s;
+}
+
+.footer-links a:hover{
+    color: #38bdf8;
+    padding-left: 5px;
+}
+
+/* SOCIAL */
+
+.footer-social{
+    display: flex;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.footer-social a{
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social a:hover{
+    background: #38bdf8;
+    transform: translateY(-4px);
+}
+
+/* APP */
+
+.footer-app img{
+    width: 150px;
+    display: block;
+    margin-bottom: 14px;
+    border-radius: 10px;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom{
+    margin-top: 70px;
+    padding: 25px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+}
+/* =========================
+FOOTER MOBILE BEAUTIFUL
+========================= */
+
+@media (max-width:768px){
+
+    .proex-footer{
+        padding-top:50px;
+        margin-top:60px;
+    }
+
+    /* CỘT FOOTER */
+
+    .proex-footer .row > div{
+        margin-bottom:40px;
+        text-align:center;
+    }
+
+    /* LOGO */
+
+    .footer-logo{
+        justify-content:center;
+        font-size:28px;
+        margin-bottom:18px;
+    }
+
+    /* DESC */
+
+    .footer-desc{
+        max-width:100%;
+        margin:auto auto 24px;
+        font-size:14px;
+        line-height:1.8;
+    }
+
+    /* INFO */
+
+    .footer-info{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .footer-info p{
+        font-size:14px;
+        margin-bottom:12px;
+    }
+
+    /* TITLE */
+
+    .footer-title{
+        font-size:22px;
+        margin-bottom:20px;
+    }
+
+    /* LINKS */
+
+    .footer-links li{
+        margin-bottom:14px;
+    }
+
+    .footer-links a{
+        font-size:15px;
+    }
+
+    .footer-links a:hover{
+        padding-left:0;
+    }
+
+    /* SOCIAL */
+
+    .footer-social{
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-bottom:24px;
+    }
+
+    .footer-social a{
+        width:42px;
+        height:42px;
+        border-radius:12px;
+        font-size:16px;
+    }
+
+    /* APP */
+
+    .footer-app{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .footer-app img{
+        width:140px;
+        margin-bottom:12px;
+    }
+
+    /* COPYRIGHT */
+
+    .footer-bottom{
+        margin-top:20px;
+        padding:20px 15px;
+        font-size:13px;
+        line-height:1.7;
+    }
+
+}
