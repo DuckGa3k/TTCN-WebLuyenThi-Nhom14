@@ -90,7 +90,7 @@
                 }
 
                 // Xử lý import file Excel
-                require_once 'vendor/autoload.php';
+                require_once _DIR_ROOT . '/vendor/autoload.php';
                 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
                 $worksheet = $spreadsheet->getActiveSheet();
                 $rows = $worksheet->toArray();

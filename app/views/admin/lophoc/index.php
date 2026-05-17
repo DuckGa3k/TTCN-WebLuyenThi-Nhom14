@@ -86,8 +86,8 @@
                                     <td class="small text-muted"><?= htmlspecialchars($lophoc['Mota']) ?></td>
                                     <td>
                                         <?php 
-                                            $status = trim($lophoc['Trangthai'] ?? '');
-                                            $isActive = ($status === 'Đang hoạt động');
+                                            $status = $lophoc['Trangthai'] ?? '';
+                                            $isActive = (mb_stripos($status, 'Đang') !== false);
                                             
                                         ?>
                                         <a href="<?= _WEB_ROOT ?>/admin/lophoc/status/<?= $lophoc['Malop'] ?>" class="text-decoration-none">

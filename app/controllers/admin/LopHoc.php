@@ -74,9 +74,10 @@
         public function status($id){
             $lophoc = $this->LopHocModel->getLopHocById($id);
             if($lophoc){
-                $currentStatus = trim($lophoc['Trangthai'] ?? '');
-                // So sánh chính xác với giá trị trong Database (Đang hoạt động)
-                $newStatus = ($currentStatus === 'Đang hoạt động') ? 'Dừng hoạt động' : 'Đang hoạt động';
+                $currentStatus = $lophoc['Trangthai'] ?? '';
+                // Kiểm tra linh hoạt: nếu chứa chữ "Đang" thì coi là đang hoạt động
+                $isActive = (mb_stripos($currentStatus, 'Đang') !== false);
+                $newStatus = $isActive ? 'Dừng hoạt động' : 'Đang hoạt động';
                 $this->LopHocModel->updateStatus($id, $newStatus);
             }
             header('Location: ' . _WEB_ROOT . '/admin/lophoc');
