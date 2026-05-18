@@ -18,107 +18,241 @@
     </div>
 </section>
 
+
+
 <!-- FILTER -->
 <section class="exam-filter-section">
     <div class="container">
 
-        <div class="exam-filter-box">
+        <!-- FORM FILTER -->
+        <form
+            method="GET"
+            action="<?php echo _WEB_ROOT; ?>/DeThiController/index">
 
-            <input type="text"
-                placeholder="Tìm kiếm đề thi...">
+            <div class="exam-filter-box">
 
-            <select>
-                <option>Tất cả môn học</option>
+                <!-- SEARCH -->
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Tìm kiếm đề thi..."
+                    value="<?php echo $_GET['keyword'] ?? ''; ?>">
 
-                <?php foreach ($dsMonHoc as $monHoc): ?>
-                    <option>
-                        <?php echo $monHoc['Tenmonhoc']; ?>
+
+                <!-- MÔN HỌC -->
+                <select name="monhoc">
+
+                    <option value="">
+                        Tất cả môn học
                     </option>
-                <?php endforeach; ?>
-            </select>
 
-            <select>
-                <option>Mới nhất</option>
-                <option>Lượt làm cao</option>
-                <option>Độ khó cao</option>
-            </select>
+                    <?php foreach ($dsMonHoc as $monHoc): ?>
 
-        </div>
+                        <option
+                            value="<?php echo $monHoc['Mamonhoc']; ?>"
+
+                            <?php
+                            if (
+                                isset($_GET['monhoc'])
+                                &&
+                                $_GET['monhoc'] == $monHoc['Mamonhoc']
+                            ) {
+                                echo 'selected';
+                            }
+                            ?>>
+
+                            <?php echo $monHoc['Tenmonhoc']; ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+
+
+                <!-- SẮP XẾP -->
+                <select name="sapxep">
+
+                    <option value="moinhat">
+                        Mới nhất
+                    </option>
+
+                    <option
+                        value="luotlam"
+
+                        <?php
+                        if (
+                            isset($_GET['sapxep'])
+                            &&
+                            $_GET['sapxep'] == 'luotlam'
+                        ) {
+                            echo 'selected';
+                        }
+                        ?>>
+
+                        Lượt làm cao
+
+                    </option>
+
+                    <option
+                        value="dokhocao"
+
+                        <?php
+                        if (
+                            isset($_GET['sapxep'])
+                            &&
+                            $_GET['sapxep'] == 'dokhocao'
+                        ) {
+                            echo 'selected';
+                        }
+                        ?>>
+
+                        Độ khó cao
+
+                    </option>
+
+                </select>
+
+
+
+                <!-- BUTTON -->
+                <button
+                    type="submit"
+                    class="btn-lam-bai">
+
+                    Tìm kiếm
+
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 </section>
 
+
+
+
 <!-- DANH SÁCH ĐỀ -->
 <section class="exam-list-section">
+
     <div class="container">
 
-        <?php foreach ($dsDeThi as $de): ?>
+        <?php if (!empty($dsDeThi)): ?>
 
-            <div class="exam-card-horizontal">
+            <?php foreach ($dsDeThi as $de): ?>
 
-                <div class="exam-left">
+                <div class="exam-card-horizontal">
 
-                    <div class="exam-top">
+                    <div class="exam-left">
 
-                        <span class="subject-badge">
-                            <?= $de['Tenmonhoc'] ?>
-                        </span>
+                        <div class="exam-top">
 
-                        <span class="difficulty-badge">
-                            <?= $de['Dokho'] ?>
-                        </span>
+                            <span class="subject-badge">
+                                <?= $de['Tenmonhoc'] ?>
+                            </span>
 
-                        <span class="status-badge <?= $de['Trangthai'] == 'Đã phát hành' ? 'published' : 'draft' ?>">
-                            <?= $de['Trangthai'] ?>
-                        </span>
+                            <span class="difficulty-badge">
+                                <?= $de['Dokho'] ?>
+                            </span>
+
+                            <span class="status-badge <?= $de['Trangthai'] == 'Đã phát hành' ? 'published' : 'draft' ?>">
+
+                                <?= $de['Trangthai'] ?>
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- TITLE -->
+
+                        <h3 class="exam-title">
+
+                            <?= $de['Tendethi'] ?>
+
+                        </h3>
+
+
+
+                        <!-- META -->
+
+                        <div class="exam-meta">
+
+                            <span>
+                                <i class="fas fa-user"></i>
+
+                                GV: <?= $de['Hoten'] ?>
+                            </span>
+
+                            <span>
+                                <i class="fas fa-clock"></i>
+
+                                <?= $de['Thoigianlam'] ?> phút
+                            </span>
+
+                            <span>
+                                <i class="fas fa-calendar"></i>
+
+                                <?= date(
+                                    'd/m/Y',
+                                    strtotime($de['Ngaytao'])
+                                ) ?>
+                            </span>
+
+                            <span>
+                                <i class="fas fa-users"></i>
+
+                                <?= $de['LuotLam'] ?> lượt làm
+                            </span>
+
+                        </div>
 
                     </div>
 
-                    <h3 class="exam-title">
-                        <?= $de['Tendethi'] ?>
-                    </h3>
 
-                    <div class="exam-meta">
 
-                        <span>
-                            <i class="fas fa-user"></i>
-                            GV: <?= $de['Hoten'] ?>
-                        </span>
+                    <!-- BUTTON -->
 
-                        <span>
-                            <i class="fas fa-clock"></i>
-                            <?= $de['Thoigianlam'] ?> phút
-                        </span>
+                    <div class="exam-right">
 
-                        <span>
-                            <i class="fas fa-calendar"></i>
-                            <?= date('d/m/Y', strtotime($de['Ngaytao'])) ?>
-                        </span>
+                        <a
+                            href="<?php echo _WEB_ROOT; ?>/LamDeThiController/index/<?php echo $de['Madethi']; ?>"
+                            class="btn-lam-bai">
 
-                        <span>
-                            <i class="fas fa-users"></i>
-                            <?= $de['LuotLam'] ?> lượt làm
-                        </span>
+                            Làm bài
+
+                        </a>
 
                     </div>
 
                 </div>
 
-                <div class="exam-right">
+            <?php endforeach; ?>
 
-                    <a
-                        href="<?php echo _WEB_ROOT; ?>/LamDeThiController/index/<?php echo $de['Madethi']; ?>"
-                        class="btn-lam-bai">
 
-                        Làm bài
 
-                    </a>
+        <?php else: ?>
 
-                </div>
+            <!-- KHÔNG CÓ DỮ LIỆU -->
 
-            </div>
+            <div class="empty-result">
 
-        <?php endforeach; ?>
+    <h2>
+        Không tìm thấy đề thi phù hợp
+    </h2>
+
+    <p>
+        Hãy thử tìm kiếm với từ khóa khác.
+    </p>
+
+</div>
+
+        <?php endif; ?>
 
     </div>
+
 </section>

@@ -11,64 +11,101 @@ class DeThiController extends Controller
         $this->DeThiModel = $this->model("web", "DeThiModel");
     }
 
-    public function index()
-    {
-        /*
-        =========================
-        DATA
-        =========================
-        */
+ public function index()
+{
+    /*
+    =========================
+    GET FILTER
+    =========================
+    */
 
-        $dsDeThi = $this->DeThiModel->layTatCaDeThi();
+    $keyword = $_GET['keyword'] ?? '';
 
-        $dsMonHoc = $this->DeThiModel->layTatCaMonHoc();
+    $monhoc = $_GET['monhoc'] ?? '';
 
-        /*
-        =========================
-        VIEW
-        =========================
-        */
+    $sapxep = $_GET['sapxep'] ?? 'moinhat';
 
-        $this->data['title'] = "Danh sách đề thi";
+    /*
+    =========================
+    DATA
+    =========================
+    */
 
-        $this->data['content'] = "dethi/index";
+    $dsDeThi =
+        $this->DeThiModel
+            ->layDeThiTheoBoLoc(
+                $keyword,
+                $monhoc,
+                $sapxep
+            );
 
-        /*
-        =========================
-        CSS
-        =========================
-        */
+    $dsMonHoc =
+        $this->DeThiModel
+            ->layTatCaMonHoc();
 
-        $this->data['custom_css'][] = "header";
+    /*
+    =========================
+    VIEW
+    =========================
+    */
 
-        $this->data['custom_css'][] = "footer";
+    $this->data['title'] =
+        "Danh sách đề thi";
 
-        $this->data['custom_css'][] = "dethi";
+    $this->data['content'] =
+        "dethi/index";
 
-        /*
-        =========================
-        JS
-        =========================
-        */
+    /*
+    =========================
+    CSS
+    =========================
+    */
 
-        $this->data['custom_js'][] = "header";
+    $this->data['custom_css'][] =
+        "header";
 
-        /*
-        =========================
-        SUB CONTENT
-        =========================
-        */
+    $this->data['custom_css'][] =
+        "footer";
 
-        $this->data['sub_content']['dsDeThi'] = $dsDeThi;
+    $this->data['custom_css'][] =
+        "dethi";
 
-        $this->data['sub_content']['dsMonHoc'] = $dsMonHoc;
+    /*
+    =========================
+    JS
+    =========================
+    */
 
-        /*
-        =========================
-        RENDER
-        =========================
-        */
+    $this->data['custom_js'][] =
+        "header";
 
-        $this->render("layouts/client_layout", $this->data);
-    }
+    /*
+    =========================
+    SUB CONTENT
+    =========================
+    */
+
+    $this->data['sub_content']
+    ['dsDeThi'] = $dsDeThi;
+
+    $this->data['sub_content']
+    ['dsMonHoc'] = $dsMonHoc;
+
+    $this->data['sub_content']
+    ['keyword'] = $keyword;
+
+    $this->data['sub_content']
+    ['monhoc'] = $monhoc;
+
+    /*
+    =========================
+    RENDER
+    =========================
+    */
+
+    $this->render(
+        "layouts/client_layout",
+        $this->data
+    );
+}
 }

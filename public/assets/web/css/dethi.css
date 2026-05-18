@@ -489,3 +489,49 @@ MOBILE
     }
 
 }
+/* EMPTY RESULT */
+
+.empty-result{
+    padding:60px 30px;
+
+    text-align:center;
+
+    background:
+        rgba(15,23,42,0.6);
+
+    border:
+        1px solid rgba(255,255,255,0.06);
+
+    border-radius:24px;
+
+    margin-top:30px;
+}
+
+.empty-result h2{
+    color:white;
+
+    font-size:36px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+}
+
+.empty-result p{
+    color:#94a3b8;
+
+    font-size:17px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .empty-result h2{
+        font-size:28px;
+    }
+
+    .empty-result p{
+        font-size:15px;
+    }
+}

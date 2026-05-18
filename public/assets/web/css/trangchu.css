@@ -1089,3 +1089,26 @@ RESPONSIVE
         font-size: 22px;
     }
 }
+.category-card-link{
+    text-decoration:none;
+    display:block;
+}
+.blog-link{
+    text-decoration:none;
+
+    display:block;
+
+    color:white;
+}
+
+.blog-readmore{
+    color:white;
+
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+.blog-card:hover .blog-readmore{
+    color:#38bdf8;
+}

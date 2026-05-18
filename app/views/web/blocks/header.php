@@ -5,7 +5,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
 
             <!-- LOGO -->
-            <a class="navbar-brand proex-logo" href="<?php echo _WEB_ROOT; ?>">
+            <a class="navbar-brand proex-logo" href="<?= _WEB_ROOT ?>/TrangChuController">
                 <i class="fas fa-graduation-cap"></i>
                 <span>ProEx</span>
             </a>
@@ -38,7 +38,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#monhoc">
                             Môn học
                         </a>
                     </li>
@@ -60,11 +60,11 @@
                 <!-- RIGHT -->
                 <div class="d-flex align-items-center gap-3">
 
-                    <a href="#" class="btn-login">
+                    <a href="<?= _WEB_ROOT ?>/login" class="btn-login">
                         Đăng nhập
                     </a>
 
-                    <a href="#" class="btn-register">
+                    <a href="<?= _WEB_ROOT ?>/DeThiController" class="btn-register">
                         Bắt đầu học
                     </a>
 

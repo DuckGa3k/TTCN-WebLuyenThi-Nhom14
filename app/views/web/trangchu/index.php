@@ -45,26 +45,27 @@
                     </div>
 
                     <!-- SEARCH -->
-                    <div class="hero-search">
+                    <form
+                        action="<?= _WEB_ROOT ?>/DeThiController"
+                        method="GET"
+                        class="hero-search">
 
-                        <form action="">
+                        <div class="search-box">
 
-                            <div class="search-box">
+                            <i class="fas fa-search"></i>
 
-                                <i class="fas fa-search"></i>
+                            <input
+                                type="text"
+                                name="keyword"
+                                placeholder="Tìm môn học, đề thi, khóa học...">
 
-                                <input type="text"
-                                    placeholder="Tìm môn học, đề thi, khóa học...">
+                            <button type="submit">
+                                Tìm kiếm
+                            </button>
 
-                                <button type="submit">
-                                    Tìm kiếm
-                                </button>
+                        </div>
 
-                            </div>
-
-                        </form>
-
-                    </div>
+                    </form>
 
                     <!-- STATS -->
                     <div class="hero-stats">
@@ -143,7 +144,10 @@
  CATEGORY
 ========================= -->
 
-<section class="category-section">
+<section 
+    class="category-section"
+    id="monhoc"
+>
 
     <div class="container">
 
@@ -163,26 +167,32 @@
 
                 <div class="col-lg-4 col-md-6">
 
-                    <div class="category-card">
+                    <a
+                        href="<?= _WEB_ROOT ?>/DeThiController?monhoc=<?= $monHoc['Mamonhoc'] ?>"
+                        class="category-card-link">
 
-                        <div class="category-icon blue">
+                        <div class="category-card"> 
 
-                            <i class="fas fa-book"></i>
+                            <div class="category-icon blue">
+
+                                <i class="fas fa-book"></i>
+
+                            </div>
+
+                            <h4>
+                                <?php echo $monHoc['Tenmonhoc']; ?>
+                            </h4>
+
+                            <p>
+                                Luyện thi môn
+                                <?php echo $monHoc['Tenmonhoc']; ?>
+                                với hệ thống đề thi chất lượng cao,
+                                cập nhật liên tục theo cấu trúc mới nhất.
+                            </p>
 
                         </div>
 
-                        <h4>
-                            <?php echo $monHoc['Tenmonhoc']; ?>
-                        </h4>
-
-                        <p>
-                            Luyện thi môn
-                            <?php echo $monHoc['Tenmonhoc']; ?>
-                            với hệ thống đề thi chất lượng cao,
-                            cập nhật liên tục theo cấu trúc mới nhất.
-                        </p>
-
-                    </div>
+                    </a>
 
                 </div>
 
@@ -209,7 +219,7 @@
 
         <div class="exam-list">
 
-            <?php foreach($dsDeThiMoi as $deThi): ?>
+            <?php foreach ($dsDeThiMoi as $deThi): ?>
 
                 <div class="exam-item">
 
@@ -493,87 +503,121 @@
 
         <div class="row g-4">
 
-            <!-- BLOG -->
+            <!-- BLOG 1 -->
             <div class="col-lg-4">
 
-                <div class="blog-card">
+                <a 
+                    href="https://xaydungchinhsach.chinhphu.vn/van-ban-hop-nhat-so-02-vbhn-bgddt-quy-che-thi-tot-nghiep-trung-hoc-pho-thong-119260419130804242.htm"
+                    target="_blank"
+                    class="blog-link"
+                >
 
-                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop"
-                        alt="Blog">
+                    <div class="blog-card">
 
-                    <div class="blog-content">
+                        <img 
+                            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop"
+                            alt="Blog"
+                        >
 
-                        <span>
-                            12/05/2026
-                        </span>
+                        <div class="blog-content">
 
-                        <h4>
-                            Quy chế thi THPT Quốc Gia mới nhất
-                        </h4>
+                            <span>
+                                12/05/2026
+                            </span>
 
-                        <a href="#">
-                            Xem thêm
-                        </a>
+                            <h4>
+                                Quy chế thi THPT Quốc Gia mới nhất
+                            </h4>
+
+                            <div class="blog-readmore">
+                                Xem thêm
+                            </div>
+
+                        </div>
 
                     </div>
 
-                </div>
+                </a>
 
             </div>
 
-            <!-- BLOG -->
+
+
+            <!-- BLOG 2 -->
             <div class="col-lg-4">
 
-                <div class="blog-card">
+                <a 
+                    href="https://quoctri.edu.vn/bi-quyet-dat-diem-cao-mon-toan-voi-ky-thi-tot-nghiep-thpt/"
+                    target="_blank"
+                    class="blog-link"
+                >
 
-                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop"
-                        alt="Blog">
+                    <div class="blog-card">
 
-                    <div class="blog-content">
+                        <img 
+                            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop"
+                            alt="Blog"
+                        >
 
-                        <span>
-                            10/05/2026
-                        </span>
+                        <div class="blog-content">
 
-                        <h4>
-                            Bí quyết đạt điểm cao môn Toán
-                        </h4>
+                            <span>
+                                10/05/2026
+                            </span>
 
-                        <a href="#">
-                            Xem thêm
-                        </a>
+                            <h4>
+                                Bí quyết đạt điểm cao môn Toán
+                            </h4>
+
+                            <div class="blog-readmore">
+                                Xem thêm
+                            </div>
+
+                        </div>
 
                     </div>
 
-                </div>
+                </a>
 
             </div>
 
-            <!-- BLOG -->
+
+
+            <!-- BLOG 3 -->
             <div class="col-lg-4">
 
-                <div class="blog-card">
+                <a 
+                    href="https://www.thegioididong.com/game-app/top-11-trang-web-tim-tai-lieu-hoc-tap-mien-phi-cho-hoc-sinh-1366743"
+                    target="_blank"
+                    class="blog-link"
+                >
 
-                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop"
-                        alt="Blog">
+                    <div class="blog-card">
 
-                    <div class="blog-content">
+                        <img 
+                            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop"
+                            alt="Blog"
+                        >
 
-                        <span>
-                            08/05/2026
-                        </span>
+                        <div class="blog-content">
 
-                        <h4>
-                            Top tài liệu PDF miễn phí nên tải
-                        </h4>
+                            <span>
+                                08/05/2026
+                            </span>
 
-                        <a href="#">
-                            Xem thêm
-                        </a>
+                            <h4>
+                                Top tài liệu PDF miễn phí nên tải
+                            </h4>
+
+                            <div class="blog-readmore">
+                                Xem thêm
+                            </div>
+
+                        </div>
 
                     </div>
 
-                </div>
+                </a>
 
             </div>
 
