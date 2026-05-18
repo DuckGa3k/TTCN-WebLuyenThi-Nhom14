@@ -31,7 +31,7 @@
 
             $this->render('admin/monhoc/add', $this->data);
         }
-        public function update(){
+        public function edit(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $id = $_POST['id'];
                 
@@ -48,11 +48,6 @@
             }
         }
 
-        public function edit($id){
-            $this->data['title'] = 'Sửa môn học';
-            $this->data['monhoc'] = $this->MonHocModel->getMonHocById($id);
-            $this->render('admin/monhoc/edit', $this->data);
-        }
         public function delete($id){
             // Kiểm tra môn học có đang được sử dụng trong lớp học nào không
             if ($this->model('admin', 'LopHocModel')->checkSubjectInUse($id)) {

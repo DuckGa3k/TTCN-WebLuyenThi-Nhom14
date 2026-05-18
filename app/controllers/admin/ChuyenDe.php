@@ -16,6 +16,7 @@
         public function index(){
             $this->data['title'] = 'Quản lý chuyên đề';
             $this->data['listChuyenDe'] = $this->ChuyenDeModel->getAllChuyenDe();
+            $this->data['listMonHoc'] = $this->MonHocModel->getAllMonHoc();
             $this->render('admin/chuyende/index', $this->data);
         }
         public function add(){
@@ -38,20 +39,27 @@
 
             $this->render('admin/chuyende/add', $this->data);
         }
-        public function edit($id){
-            $this->data['title'] = 'Sửa chuyên đề';
-            $this->data['chuyende'] = $this->ChuyenDeModel->getChuyenDeById($id);
-            $this->data['listMonHoc'] = $this->MonHocModel->getAllMonHoc();
-
+        public function edit(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                $check = $this->ChuyenDeModel->updateChuyenDe($id, $_POST);
+                $id = $_POST['id'] ?? '';
+                
+                $postData = [
+                    'Tenchuyende' => $_POST['Tenchuyende'] ?? '',
+                    'Mamonhoc'    => $_POST['Mamonhoc'] ?? ''
+                ];
+
+                $check = $this->ChuyenDeModel->updateChuyenDe($id, $postData);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende');
                     exit;
+                } else {
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Cập nhật chuyên đề thất bại'));
+                    exit;
                 }
             }
-
-            $this->render('admin/chuyende/edit', $this->data);
+            
+            header('Location: ' . _WEB_ROOT . '/admin/chuyende');
+            exit;
         }
         public function delete($id){
             // Kiểm tra chuyên đề có câu hỏi không

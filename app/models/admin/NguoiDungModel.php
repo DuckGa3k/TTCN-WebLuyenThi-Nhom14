@@ -22,13 +22,37 @@
          }
          public function addNguoiDung($data){
              $this->data = $data;
-             return $this->db->insert($this->table, $this->data);
+             if($this->db->insert($this->table, $this->data)) {
+                 return $this->db->lastInsertId(); // Trả về ID vừa tạo để gán lớp
+             }
+             return false;
+         }
+         public function assignClasses($hocvienId, $listLop) {
+             foreach($listLop as $malop) {
+                 $this->db->insert('chitietlophoc', [
+                    'Malop' => $malop, 
+                    'Mahocvien' => $hocvienId, 
+                    'Ngaythamgia' => date('Y-m-d')
+                 ]);
+             }
+         }
+         public function syncClasses($hocvienId, $listLop) {
+             // Xóa các liên kết cũ
+             $this->db->delete('chitietlophoc', "Mahocvien = '$hocvienId'");
+             // Thêm các liên kết mới
+             $this->assignClasses($hocvienId, $listLop);
          }
          public function updateNguoiDung($id, $data){
-             $this->data = $data;
-             return $this->db->update($this->table, $this->data, "Manguoidung = '$id'");
+             // Sử dụng trực tiếp tham số $data truyền vào
+             return $this->db->update($this->table, $data, "Manguoidung = '$id'");
          }
          public function deleteNguoiDung($id){
+             // 1. Xóa các liên kết lớp học của học viên này trong bảng chitietlophoc trước
+             $this->db->delete('chitietlophoc', "Mahocvien = '$id'");
+
+             // 2. Nếu người dùng là giáo viên, xóa liên kết trong bảng chitietgiangday
+             $this->db->delete('chitietgiangday', "Magiaovien = '$id'");
+
              return $this->db->delete($this->table, "Manguoidung = '$id'");
          }
          public function kiemTraDangNhap($email, $password){
@@ -36,32 +60,46 @@
              return $this->db->query($sql, [':email' => $email, ':password' => $password], true)->fetch();
          }
          public function getNguoiDungWithFilters($filters){
-             $sql = "SELECT * FROM $this->table WHERE 1=1";
+             $sql = "SELECT t.*, GROUP_CONCAT(lh.Tenlop SEPARATOR ', ') as Tenlop, GROUP_CONCAT(lh.Malop) as ClassIds 
+                     FROM $this->table t 
+                     LEFT JOIN chitietlophoc ctl ON t.Manguoidung = ctl.Mahocvien
+                     LEFT JOIN lophoc lh ON ctl.Malop = lh.Malop
+                     WHERE 1=1";
              $params = [];
              if (!empty($filters['Hoten'])) {
-                 $sql .= " AND Hoten LIKE :Hoten";
+                 $sql .= " AND t.Hoten LIKE :Hoten";
                  $params[':Hoten'] = '%' . $filters['Hoten'] . '%';
              }
              if (!empty($filters['Email'])) {
-                 $sql .= " AND Email LIKE :Email";
+                 $sql .= " AND t.Email LIKE :Email";
                  $params[':Email'] = '%' . $filters['Email'] . '%';
              }
              if (!empty($filters['Sdt'])) {
-                 $sql .= " AND Sdt LIKE :Sdt";
+                 $sql .= " AND t.SDT LIKE :Sdt";
                  $params[':Sdt'] = '%' . $filters['Sdt'] . '%';
              }
              if (!empty($filters['Malop'])) {
-                 $sql .= " AND Malop = :Malop";
+                 $sql .= " AND ctl.Malop = :Malop";
                  $params[':Malop'] = $filters['Malop'];
              }
              if (!empty($filters['Trangthai'])) {
-                 $sql .= " AND Trangthai = :Trangthai";
+                 $sql .= " AND t.Trangthai = :Trangthai";
                  $params[':Trangthai'] = $filters['Trangthai'];
              }
              if (!empty($filters['Vaitro'])) {
-                 $sql .= " AND Vaitro = :Vaitro";
+                 $sql .= " AND t.Vaitro = :Vaitro";
                  $params[':Vaitro'] = $filters['Vaitro'];
              }
+         $sql .= " GROUP BY t.Manguoidung";
+
+             if (!empty($filters['Sort'])) {
+                 if ($filters['Sort'] === 'newest') {
+                     $sql .= " ORDER BY t.Ngaytao DESC";
+                 } elseif ($filters['Sort'] === 'oldest') {
+                     $sql .= " ORDER BY t.Ngaytao ASC";
+                 }
+             }
+
              return $this->db->query($sql, $params, true)->fetchAll();
          }
          public function checkExistAccount($email){

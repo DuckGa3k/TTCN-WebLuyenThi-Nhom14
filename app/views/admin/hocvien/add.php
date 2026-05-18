@@ -1,20 +1,65 @@
-<div class="modal fade" id="addHocVienModal" tabindex="-1" aria-labelledby
-="addHocVienModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+<div class="modal fade" id="addHocVienModal" tabindex="-1" aria-labelledby="addHocVienModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="<?php echo _WEB_ROOT; ?>/admin/hocvien/add" method="POST">
+            <form action="<?= _WEB_ROOT ?>/admin/hocvien/add" method="POST">
                 <div class="modal-header">
                     <h5 class="modal-title" id="addHocVienModalLabel">Thêm học viên</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="tenHocVien" class="form-label">Tên học viên</label>
-                        <input type="text" class="form-control" id="tenHocVien" name="Hoten" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="Email" required>
+                    <div class="row g-3">
+                        <!-- Họ và tên -->
+                        <div class="col-md-6">
+                            <label for="tenHocVien" class="form-label small fw-bold">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="tenHocVien" name="Hoten" required placeholder="Nguyễn Văn A">
+                        </div>
+                        <!-- Giới tính -->
+                        <div class="col-md-6">
+                            <label for="gioiTinh" class="form-label small fw-bold">Giới tính <span class="text-danger">*</span></label>
+                            <select class="form-select" id="gioiTinh" name="Gioitinh" required>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                        <!-- Số điện thoại -->
+                        <div class="col-md-6">
+                            <label for="sdt" class="form-label small fw-bold">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="sdt" name="SDT" required placeholder="0901234567">
+                        </div>
+                        <!-- Ngày sinh -->
+                        <div class="col-md-6">
+                            <label for="ngaySinh" class="form-label small fw-bold">Ngày sinh <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="ngaySinh" name="Ngaysinh" required>
+                        </div>
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label for="email" class="form-label small fw-bold">Email (Tên tài khoản) <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="Email" required placeholder="hocvien@example.com">
+                        </div>
+                        <!-- Mật khẩu mặc định -->
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Mật khẩu (Mặc định)</label>
+                            <input type="text" class="form-control bg-light" value="123456" readonly disabled>
+                            <input type="hidden" name="Matkhau" value="123456">
+                        </div>
+                        <!-- Lớp học -->
+                        <div class="col-12">
+                            <label class="form-label small fw-bold d-block">Lớp học (Chọn một hoặc nhiều)</label>
+                            <div class="d-flex flex-wrap gap-3 p-3 border rounded bg-light" style="max-height: 150px; overflow-y: auto;">
+                                <?php if (!empty($data['listLopHoc'])): ?>
+                                    <?php foreach ($data['listLopHoc'] as $lophoc): ?>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="Malop[]" value="<?= $lophoc['Malop'] ?>" id="add_lop_<?= $lophoc['Malop'] ?>">
+                                            <label class="form-check-label" for="add_lop_<?= $lophoc['Malop'] ?>">
+                                                <?= htmlspecialchars($lophoc['Tenlop']) ?>
+                                            </label>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <span class="text-muted small italic">Chưa có dữ liệu lớp học.</span>
+                                <?php endif; ?>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

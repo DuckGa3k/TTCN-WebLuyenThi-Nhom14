@@ -2,7 +2,7 @@
     $display_name = htmlspecialchars($_SESSION['admin_display'] ?? 'Quản trị viên');
     $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
     $this->render('admin/lophoc/add', $data);
-    $this->render('admin/lophoc/update', $data);
+    $this->render('admin/lophoc/edit', $data);
 ?>
 <!doctype html>
 <html lang="vi">    
@@ -43,9 +43,9 @@
 <div class="d-flex">
     <nav class="sidebar">
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
-        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý đề thi</div>
+        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý chuyên môn</div>
         <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item active">🏫 Lớp học</a>
-        <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item">📋 Đề thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item">📋 Chuyên đề</a>
         <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item">📚 Môn học</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item">👥 Học viên</a>
@@ -73,6 +73,8 @@
                             <th class="ps-4">Mã lớp</th>
                             <th>Tên lớp học</th>
                             <th>Mô tả</th>
+                            <th>Thuộc môn học</th>
+                            <th>Giáo viên</th>
                             <th>Trạng thái</th>
                             <th class="text-end pe-4">Hành động</th>
                         </tr>
@@ -84,6 +86,12 @@
                                     <td class="ps-4 text-muted">#<?= $lophoc['Malop'] ?></td>
                                     <td class="fw-bold"><?= htmlspecialchars($lophoc['Tenlop']) ?></td>
                                     <td class="small text-muted"><?= htmlspecialchars($lophoc['Mota']) ?></td>
+                                    <td class="text-muted">
+                                        <span class="badge bg-info text-dark"><?= htmlspecialchars($lophoc['Tenmonhoc']) ?></span>
+                                    </td>
+                                    <td class="text-muted">
+                                        <span class="badge bg-secondary text-white"><?= htmlspecialchars($lophoc['Giaovien'] ?? 'Chưa phân công') ?></span>
+                                    </td>
                                     <td>
                                         <?php 
                                             $status = $lophoc['Trangthai'] ?? '';
@@ -102,7 +110,9 @@
                                             data-tenlop="<?= htmlspecialchars($lophoc['Tenlop']) ?>"
                                             data-mota="<?= htmlspecialchars($lophoc['Mota'] ?? '') ?>"
                                             data-trangthai="<?= htmlspecialchars(trim($lophoc['Trangthai'] ?? '')) ?>"
-                                            data-mamonhoc="<?= $lophoc['Mamonhoc'] ?>">
+                                            data-mamonhoc="<?= $lophoc['Mamonhoc'] ?>"
+                                            data-magiaovien="<?= $lophoc['Magiaovien'] ?? '' ?>"
+                                            data-students="<?= htmlspecialchars($lophoc['StudentIds'] ?? '') ?>">
                                             Sửa
                                         </button>
                                         <a href="<?= _WEB_ROOT ?>/admin/lophoc/delete/<?= $lophoc['Malop'] ?>" 
@@ -112,7 +122,7 @@
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <tr><td colspan="5" class="text-center p-4 text-muted">Chưa có lớp học nào trong hệ thống</td></tr>
+                            <tr><td colspan="7" class="text-center p-4 text-muted">Chưa có lớp học nào trong hệ thống</td></tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -131,6 +141,8 @@
             const mota = $(this).data('mota');
             let trangthai = $(this).data('trangthai') ? $(this).data('trangthai').toString().trim() : 'Đang hoạt động';
             const mamonhoc = $(this).data('mamonhoc');
+            const magiaovien = $(this).data('magiaovien');
+            const studentIds = $(this).data('students') ? $(this).data('students').toString().split(',') : [];
 
             // Nếu trạng thái lấy ra bị rỗng hoặc lỗi, ép nó về giá trị mặc định để hiển thị chuẩn
             if (!trangthai || trangthai.trim() === "") {
@@ -142,6 +154,14 @@
             $('#editMota').val(mota);
             $('#editTrangThai').val(trangthai);
             $('#editMonHoc').val(mamonhoc);
+            $('#editGiangVien').val(magiaovien);
+
+            // Check các học viên thuộc lớp
+            $('.student-checkbox').prop('checked', false);
+            studentIds.forEach(id => {
+                $(`#edit_hv_${id}`).prop('checked', true);
+            });
+
             $('#editLopHocModal').modal('show');
         });
     });

@@ -11,7 +11,19 @@
             $this->GiaoVienModel = $this->model('admin', 'NguoiDungModel');
         }
         public function index(){
-            $this->data['listGiaoVien'] = $this->GiaoVienModel->getNguoiDungbyRole('Giáo viên'); 
+            $this->data['title'] = 'Quản lý giáo viên';
+            
+            // Xử lý bộ lọc từ GET request
+            $filters = [
+                'Hoten' => $_GET['search'] ?? '',
+                'Email' => $_GET['email'] ?? '',
+                'Sdt'   => $_GET['sdt'] ?? '',
+                'Trangthai' => $_GET['trangthai'] ?? '',
+                'Vaitro' => 'Giáo viên',
+                'Sort' => $_GET['sort'] ?? 'newest'
+            ];
+
+            $this->data['listGiaoVien'] = $this->GiaoVienModel->getNguoiDungWithFilters($filters);
             $this->render('admin/giaovien/index', $this->data);
         }
         public function add(){
@@ -36,15 +48,26 @@
 
             $this->render('admin/giaovien/add', $this->data);
         }
-           public function update(){
+           public function edit(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $id = $_POST['Manguoidung'] ?? '';
-                $check = $this->GiaoVienModel->updateNguoiDung($id, $_POST);
+                $postData = $_POST;
+                
+                // Tạm thời loại bỏ Malop để không gây lỗi khi cập nhật bảng nguoidung
+                unset($postData['Malop']);
+                
+                $check = $this->GiaoVienModel->updateNguoiDung($id, $postData);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien');
                     exit;
                 }
             }
+        }
+        public function toggleStatus($id) {
+            $status = $_POST['status'] ?? 'Khóa';
+            $this->GiaoVienModel->updateStatus($id, $status);
+            header('Location: ' . _WEB_ROOT . '/admin/giaovien');
+            exit;
         }
         public function delete($id){
             // Kiểm tra giáo viên có câu hỏi trong ngân hàng không

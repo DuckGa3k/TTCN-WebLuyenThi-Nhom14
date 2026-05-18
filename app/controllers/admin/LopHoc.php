@@ -8,15 +8,20 @@
                 exit;
             }
             $this->LopHocModel = $this->model('admin', 'LopHocModel');
+             $this->NguoiDungModel = $this->model('admin', 'NguoiDungModel');
         }
         public function index(){
+            $this->data['title'] = 'Quản lý lớp học';
             $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
             $this->data['listMonHoc'] = $this->model('admin', 'MonHocModel')->getAllMonHoc();
+             $this->data['listGiaoVien'] = $this->NguoiDungModel->getNguoiDungbyRole('Giáo viên');
+             $this->data['listHocVien'] = $this->NguoiDungModel->getNguoiDungbyRole('Học viên');
             $this->render('admin/lophoc/index', $this->data);
         }
         public function add(){
             $this->data['title'] = 'Thêm lớp học';
             $this->data['listMonHoc'] = $this->model('admin', 'MonHocModel')->getAllMonHoc();
+            $this->data['listGiaoVien'] = $this->NguoiDungModel->getNguoiDungbyRole('Giáo viên');
 
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 // Kiểm tra tên lớp tồn tại
@@ -41,8 +46,18 @@
                     'Trangthai' => $_POST['trangthai'] ?? 'Đang hoạt động'
                 ];
 
-                $check = $this->LopHocModel->addLopHoc($postData);
-                if ($check) {
+                $id = $this->LopHocModel->addLopHoc($postData);
+                if ($id) {
+                    // Gán giáo viên cho lớp (vào bảng chitietgiangday)
+                    $giangVienId = $_POST['Giangvien'] ?? '';
+                    if (!empty($giangVienId)) {
+                        $this->LopHocModel->updateGiaoVien($id, $giangVienId);
+                    }
+                    // Đồng bộ học viên nếu có chọn từ form add
+                    $hocvienIds = $_POST['hocvien'] ?? [];
+                    if (!empty($hocvienIds)) {
+                        $this->LopHocModel->syncStudents($id, $hocvienIds);
+                    }
                     header('Location: ' . _WEB_ROOT . '/admin/lophoc');
                     exit;
                 }
@@ -51,7 +66,7 @@
             $this->render('admin/lophoc/add', $this->data);
         }
 
- public function update(){
+        public function edit(){
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $id = $_POST['Malop'] ?? '';
         
@@ -64,6 +79,16 @@
 
         // Thực hiện cập nhật
         $this->LopHocModel->updateLopHoc($id, $postData);
+
+        // Cập nhật giáo viên (vào bảng chitietgiangday)
+        $giangVienId = $_POST['Giangvien'] ?? '';
+        if (!empty($giangVienId)) {
+            $this->LopHocModel->updateGiaoVien($id, $giangVienId);
+        }
+
+        // Cập nhật danh sách học viên
+        $hocvienIds = $_POST['hocvien'] ?? [];
+        $this->LopHocModel->syncStudents($id, $hocvienIds);
         
         // Đưa lệnh chuyển hướng ra ngoài câu điều kiện if để luôn luôn quay về trang danh sách
         header('Location: ' . _WEB_ROOT . '/admin/lophoc');
@@ -82,13 +107,6 @@
             }
             header('Location: ' . _WEB_ROOT . '/admin/lophoc');
             exit;
-        }
-
-        public function edit($id){
-            $this->data['title'] = 'Sửa lớp học';
-            $this->data['lophoc'] = $this->LopHocModel->getLopHocById($id);
-            $this->data['listMonHoc'] = $this->model('admin', 'MonHocModel')->getAllMonHoc();
-            $this->render('admin/lophoc/edit', $this->data);
         }
 
         public function delete($id){

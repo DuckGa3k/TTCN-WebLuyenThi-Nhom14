@@ -1,7 +1,7 @@
 <div class="modal fade" id="editMonHocModal" tabindex="-1" aria-labelledby="editMonHocModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form action="<?= _WEB_ROOT ?>/admin/monhoc/update" method="POST">
+            <form action="<?= _WEB_ROOT ?>/admin/monhoc/edit" method="POST">
                 <div class="modal-header">
                     <h5 class="modal-title" id="editMonHocModalLabel">Sửa môn học</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

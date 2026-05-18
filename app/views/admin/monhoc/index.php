@@ -41,9 +41,9 @@
 <div class="d-flex">
     <nav class="sidebar">
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
-        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý đề thi</div>
+        <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý học tập</div>
         <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item">🏫 Lớp học</a>
-        <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item">📋 Đề thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item">📋 Chuyên đề</a>
         <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item active">📚 Môn học</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item">👥 Học viên</a>

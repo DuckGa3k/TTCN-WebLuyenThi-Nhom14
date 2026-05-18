@@ -24,7 +24,8 @@
                 'Sdt'   => $_GET['sdt'] ?? '',
                 'Malop' => $_GET['malop'] ?? '',
                 'Trangthai' => $_GET['trangthai'] ?? '',
-                'Vaitro' => 'Học viên'
+                'Vaitro' => 'Học viên',
+                'Sort' => $_GET['sort'] ?? 'newest'
             ];
 
             $this->data['listHocVien'] = $this->HocVienModel->getNguoiDungWithFilters($filters);
@@ -33,89 +34,212 @@
         }
 
         public function add(){
-            $this->data['title'] = 'Thêm học viên';
-            $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
             
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $postData = $_POST;
-                $postData['Vaitro'] = 'Học viên';
-                $postData['Ngaytao'] = date('Y-m-d H:i:s');
                 
-                // Kiểm tra tên tài khoản tồn tại
+                // Luồng phụ 1: Kiểm tra tính hợp lệ
+                if (empty($postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa nhập tên học viên')); exit;
+                }
+                if (empty($postData['Gioitinh'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn giới tính')); exit;
+                }
+                if (empty($postData['SDT'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa nhập số điện thoại')); exit;
+                }
+                if (empty($postData['Ngaysinh'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn ngày sinh')); exit;
+                }
+                if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email không hợp lệ')); exit;
+                }
+
+                // Kiểm tra Tên tài khoản (Email) tồn tại
                 if ($this->HocVienModel->checkExistAccount($postData['Email'] ?? '')) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email này đã được đăng ký cho một học viên khác.'));
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Tên tài khoản đã tồn tại.'));
                     exit;
                 }
 
-                $check = $this->HocVienModel->addNguoiDung($postData);
-                if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien');
-                    exit;
-                }
-            }
-            
-            $this->render('admin/hocvien/add', $this->data);
-        }
+                // Chuẩn bị dữ liệu lưu vào bảng nguoidung
+                $malop = $postData['Malop'] ?? [];
+                unset($postData['Malop']); 
 
-        public function update(){
-            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                $id = $_POST['Manguoidung'] ?? '';
-                $check = $this->HocVienModel->updateNguoiDung($id, $_POST);
-                if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien');
-                    exit;
-                }
-            }
-        }
-
-        public function edit($id){
-            $this->data['title'] = 'Sửa học viên';
-            $this->data['hocvien'] = $this->HocVienModel->getNguoiDungById($id);
-            $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
-            $this->render('admin/hocvien/edit', $this->data);
-        }
-        public function import(){
-            $this->data['title'] = 'Nhập học viên từ Excel';
-            
-            if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['excel_file'])) {
-                $file = $_FILES['excel_file'];
-                $filePath = $file['tmp_name'];
+                $postData['Vaitro'] = 'Học viên';
+                $postData['Ngaytao'] = date('Y-m-d'); // Ngày đăng ký học
+                $postData['Matkhau'] = $postData['Matkhau'] ?? '123456'; // Mật khẩu mặc định
                 
-                // Kiểm tra định dạng file
-                $allowedTypes = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel'];
-                if (!in_array($file['type'], $allowedTypes)) {
-                    $this->data['error'] = 'Vui lòng tải lên file Excel (.xlsx hoặc .xls).';
-                    $this->render('admin/hocvien/import', $this->data);
-                    return;
+                $hocvienId = $this->HocVienModel->addNguoiDung($postData);
+                if ($hocvienId) {
+                    // Lưu quan hệ học viên - lớp học
+                    if(!empty($malop)) {
+                        $this->HocVienModel->assignClasses($hocvienId, $malop);
+                    }
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien');
+                    exit;
+                }
+            } 
+            // If not a POST request, or if POST fails before redirect, it will typically fall through
+            // and the user will remain on the previous page (likely the index page with the modal).
+            // Error/success messages are handled via GET parameters.
+        }
+
+        public function import() { // Renamed from importExcel to match form action
+            if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['excelFile'])) {
+                $file = $_FILES['excelFile'];
+
+                // Validate file upload
+                if ($file['error'] !== UPLOAD_ERR_OK) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Lỗi tải lên file: ' . $file['error']));
+                    exit;
                 }
 
-                // Xử lý import file Excel
-                require_once _DIR_ROOT . '/vendor/autoload.php';
-                $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
-                $worksheet = $spreadsheet->getActiveSheet();
-                $rows = $worksheet->toArray();
+                $fileExtension = pathinfo($file['name'], PATHINFO_EXTENSION);
+                $allowedExtensions = ['xlsx', 'xls'];
 
-                // Bỏ qua hàng tiêu đề
-                array_shift($rows);
+                if (!in_array(strtolower($fileExtension), $allowedExtensions)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chỉ chấp nhận file Excel (.xlsx, .xls).'));
+                    exit;
+                }
 
-                foreach ($rows as $row) {
-                    $postData = [
-                        'Hoten' => $row[0],
-                        'Email' => $row[1],
-                        'Sdt' => $row[2],
-                        'Malop' => $row[3],
-                        'Vaitro' => 'Học viên',
-                        'Ngaytao' => date('Y-m-d H:i:s')
+                // Move uploaded file to a temporary location
+                $tempFilePath = $file['tmp_name'];
+
+                // Load PhpSpreadsheet library
+                // Make sure you have installed it via Composer: composer require phpoffice/phpspreadsheet
+                // And your App.php or index.php includes Composer's autoloader: require_once 'vendor/autoload.php';
+                try {
+                    // Include the autoloader if not already done globally
+                    // require_once 'vendor/autoload.php'; 
+                    
+                    $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($tempFilePath);
+                    $worksheet = $spreadsheet->getActiveSheet();
+                    $highestRow = $worksheet->getHighestRow();
+                    $highestColumn = $worksheet->getHighestColumn();
+
+                    // Read header row to map columns
+                    $header = $worksheet->rangeToArray('A1:' . $highestColumn . '1', NULL, TRUE, FALSE)[0];
+
+                    // Define expected column headers and their internal field names
+                    $columnMap = [
+                        'Họ tên' => 'Hoten',
+                        'Email' => 'Email',
+                        'Số điện thoại' => 'SDT',
+                        'Ngày sinh' => 'Ngaysinh',
+                        'Giới tính' => 'Gioitinh',
+                        'Tên lớp' => 'Tenlop' // Assuming class name is provided in Excel
                     ];
-                    // Thêm học viên vào database
-                    $this->HocVienModel->addNguoiDung($postData);
-                }
 
-                header('Location: ' . _WEB_ROOT . '/admin/hocvien');
+                    $requiredColumns = ['Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính'];
+                    $missingColumns = [];
+                    foreach ($requiredColumns as $reqCol) {
+                        if (!in_array($reqCol, $header)) {
+                            $missingColumns[] = $reqCol;
+                        }
+                    }
+                    if (!empty($missingColumns)) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('File Excel thiếu các cột bắt buộc: ' . implode(', ', $missingColumns)));
+                        exit;
+                    }
+
+                    $importedCount = 0;
+                    $errors = [];
+
+                    for ($row = 2; $row <= $highestRow; $row++) { // Start from row 2 to skip header
+                        $rowData = $worksheet->rangeToArray('A' . $row . ':' . $highestColumn . $row, NULL, TRUE, FALSE)[0];
+                        $studentData = [];
+                        $classNames = [];
+
+                        foreach ($header as $colIndex => $colName) {
+                            $mappedName = $columnMap[$colName] ?? null;
+                            if ($mappedName) {
+                                if ($mappedName === 'Tenlop') {
+                                    $classNames[] = trim($rowData[$colIndex]);
+                                } else {
+                                    $studentData[$mappedName] = trim($rowData[$colIndex]);
+                                }
+                            }
+                        }
+
+                        // Basic validation for student data
+                        if (empty($studentData['Hoten']) || empty($studentData['Email']) || empty($studentData['SDT']) || empty($studentData['Ngaysinh']) || empty($studentData['Gioitinh'])) {
+                            $errors[] = "Dòng {$row}: Thiếu thông tin bắt buộc.";
+                            continue;
+                        }
+                        if (!filter_var($studentData['Email'], FILTER_VALIDATE_EMAIL)) {
+                            $errors[] = "Dòng {$row}: Email không hợp lệ.";
+                            continue;
+                        }
+                        if ($this->HocVienModel->checkExistAccount($studentData['Email'])) {
+                            $errors[] = "Dòng {$row}: Email '{$studentData['Email']}' đã tồn tại.";
+                            continue;
+                        }
+
+                        $studentData['Vaitro'] = 'Học viên';
+                        $studentData['Ngaytao'] = date('Y-m-d');
+                        $studentData['Matkhau'] = '123456'; // Default password
+
+                        $hocvienId = $this->HocVienModel->addNguoiDung($studentData);
+                        if ($hocvienId) {
+                            $malopIds = [];
+                            foreach ($classNames as $tenlop) {
+                                if (!empty($tenlop)) {
+                                    $malop = $this->LopHocModel->getMalopByTenlop($tenlop);
+                                    if ($malop) {
+                                        $malopIds[] = $malop;
+                                    } else {
+                                        $errors[] = "Dòng {$row}: Lớp học '{$tenlop}' không tồn tại.";
+                                    }
+                                }
+                            }
+                            if (!empty($malopIds)) {
+                                $this->HocVienModel->assignClasses($hocvienId, $malopIds);
+                            }
+                            $importedCount++;
+                        } else {
+                            $errors[] = "Dòng {$row}: Lỗi khi thêm học viên '{$studentData['Hoten']}'.";
+                        }
+                    }
+
+                    if (!empty($errors)) {
+                        $errorMessage = "Đã nhập thành công {$importedCount} học viên. Tuy nhiên, có lỗi ở các dòng sau: " . implode('; ', $errors);
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode($errorMessage));
+                        exit;
+                    } else {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?success=' . urlencode("Đã nhập thành công {$importedCount} học viên từ file Excel."));
+                        exit;
+                    }
+
+                } catch (\PhpOffice\PhpSpreadsheet\Exception $e) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Lỗi đọc file Excel: ' . $e->getMessage()));
+                    exit;
+                } catch (Exception $e) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Lỗi hệ thống: ' . $e->getMessage()));
+                    exit;
+                }
+            } else {
+                header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Không có file nào được tải lên hoặc phương thức không hợp lệ.'));
                 exit;
             }
-            
-            $this->render('admin/hocvien/import', $this->data);
+        }
+
+        public function edit(){
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                $id = $_POST['Manguoidung'] ?? '';
+                $postData = $_POST;
+                
+                $malop = $postData['Malop'] ?? [];
+                // Loại bỏ Malop để tránh lỗi khi cập nhật bảng nguoidung
+                unset($postData['Malop']);
+                
+                $check = $this->HocVienModel->updateNguoiDung($id, $postData);
+                $this->HocVienModel->syncClasses($id, $malop);
+                
+                if ($check) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien');
+                    exit;
+                }
+            }
         }
 
         public function toggleStatus($id) {

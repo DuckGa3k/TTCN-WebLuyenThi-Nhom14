@@ -17,30 +17,30 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
 
 $stats = [
     ['label' => 'Học viên',          'value' => '4.821', 'change' => '▲ 12% tháng này', 'color' => 'blue',  'icon' => '👥'],
-    ['label' => 'Đề thi hoạt động',  'value' => '38',    'change' => '▲ 5 đề mới',       'color' => 'gold',  'icon' => '📋'],
-    ['label' => 'Lượt thi hôm nay',  'value' => '293',   'change' => '▲ 18% hôm qua',    'color' => 'green', 'icon' => '✅'],
+    ['label' => 'Chuyên đề học tập', 'value' => '45',    'change' => '▲ 3 chuyên đề mới', 'color' => 'gold',  'icon' => '📋'],
+    ['label' => 'Lượt học hôm nay',  'value' => '293',   'change' => '▲ 18% hôm qua',    'color' => 'green', 'icon' => '✅'],
     ['label' => 'Câu hỏi trong kho', 'value' => '12.450','change' => '▲ 340 câu mới',    'color' => 'red',   'icon' => '❓'],
 ];
 
-$exams = [
-    ['name' => 'Toán THPT Quốc gia 2026',       'meta' => '90 phút · 50 câu · 1.204 lượt thi', 'status' => 'active', 'label' => 'Mở'],
-    ['name' => 'Tiếng Anh B1 — Đề thử số 3',    'meta' => '60 phút · 40 câu · 876 lượt thi',   'status' => 'active', 'label' => 'Mở'],
-    ['name' => 'Vật Lý chuyên đề điện học',      'meta' => '45 phút · 30 câu · nháp',           'status' => 'draft',  'label' => 'Nháp'],
-    ['name' => 'Lịch Sử Việt Nam hiện đại',      'meta' => '75 phút · 40 câu · đã đóng',        'status' => 'closed', 'label' => 'Đóng'],
+$topics = [
+    ['name' => 'Hàm số và Đồ thị',            'meta' => 'Toán học · 150 câu hỏi · 1.204 lượt học', 'status' => 'active', 'label' => 'Mở'],
+    ['name' => 'Thì hiện tại hoàn thành',     'meta' => 'Tiếng Anh · 80 câu hỏi · 876 lượt học',   'status' => 'active', 'label' => 'Mở'],
+    ['name' => 'Điện xoay chiều',             'meta' => 'Vật Lý · 120 câu hỏi · nháp',             'status' => 'draft',  'label' => 'Nháp'],
+    ['name' => 'Việt Nam 1945 - 1975',        'meta' => 'Lịch Sử · 200 câu hỏi · đã đóng',         'status' => 'closed', 'label' => 'Đóng'],
 ];
 
 $top_students = [
-    ['initials' => 'NL', 'name' => 'Nguyễn Lan Anh',     'info' => 'Toán THPT · 4 lần thi',   'score' => '9.8', 'color' => '#fef9c3', 'tcolor' => '#854d0e'],
-    ['initials' => 'TH', 'name' => 'Trần Hoàng Minh',    'info' => 'Tiếng Anh B1 · 2 lần thi','score' => '9.5', 'color' => '#dbeafe', 'tcolor' => '#1e40af'],
-    ['initials' => 'PD', 'name' => 'Phạm Đức Thịnh',     'info' => 'Vật Lý · 3 lần thi',      'score' => '9.2', 'color' => '#dcfce7', 'tcolor' => '#166534'],
-    ['initials' => 'VT', 'name' => 'Vũ Thị Thu Hằng',    'info' => 'Lịch Sử · 1 lần thi',     'score' => '8.9', 'color' => '#fce7f3', 'tcolor' => '#9d174d'],
+    ['initials' => 'NL', 'name' => 'Nguyễn Lan Anh',     'info' => 'Toán THPT · 4 lượt học',   'score' => '9.8', 'color' => '#fef9c3', 'tcolor' => '#854d0e'],
+    ['initials' => 'TH', 'name' => 'Trần Hoàng Minh',    'info' => 'Tiếng Anh B1 · 2 lượt học','score' => '9.5', 'color' => '#dbeafe', 'tcolor' => '#1e40af'],
+    ['initials' => 'PD', 'name' => 'Phạm Đức Thịnh',     'info' => 'Vật Lý · 3 lượt học',      'score' => '9.2', 'color' => '#dcfce7', 'tcolor' => '#166534'],
+    ['initials' => 'VT', 'name' => 'Vũ Thị Thu Hằng',    'info' => 'Lịch Sử · 1 lượt học',     'score' => '8.9', 'color' => '#fce7f3', 'tcolor' => '#9d174d'],
 ];
 
 $activities = [
-    ['dot' => 'green', 'text' => 'Học viên <strong>Nguyễn Lan Anh</strong> hoàn thành đề Toán THPT — đạt <strong>9.8/10</strong>', 'time' => '2 phút trước'],
+    ['dot' => 'green', 'text' => 'Học viên <strong>Nguyễn Lan Anh</strong> hoàn thành chuyên đề Hàm số — đạt <strong>9.8/10</strong>', 'time' => '2 phút trước'],
     ['dot' => 'blue',  'text' => 'Giáo viên <strong>Lê Văn Khoa</strong> tạo mới 20 câu hỏi môn Hóa học',                          'time' => '15 phút trước'],
-    ['dot' => 'gold',  'text' => 'Đề thi <strong>"Tiếng Anh B1 — Đề thử số 4"</strong> đã được xuất bản',                          'time' => '1 giờ trước'],
-    ['dot' => 'red',   'text' => 'Phát hiện <strong>3 học viên</strong> thi trùng IP — cần xem xét',                                'time' => '2 giờ trước'],
+    ['dot' => 'gold',  'text' => 'Chuyên đề <strong>"Tiếng Anh B1 — Giao tiếp"</strong> đã được cập nhật',                        'time' => '1 giờ trước'],
+    ['dot' => 'red',   'text' => 'Phát hiện <strong>3 học viên</strong> làm bài trùng IP — cần xem xét',                                'time' => '2 giờ trước'],
 ];
 ?>
 <!DOCTYPE html>
@@ -289,9 +289,9 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
         <div class="sidebar-section">Tổng quan</div>
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item active"><span class="nav-icon">🏠</span> Trang chủ</a>
 
-        <div class="sidebar-section">Quản lý đề thi</div>
+        <div class="sidebar-section">Quản lý học tập</div>
         <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item"><span class="nav-icon">🏫</span> Lớp học</a>
-        <a href="<?= _WEB_ROOT ?>/admin/dethi" class="nav-item"><span class="nav-icon">📋</span> Đề thi</a>
+        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item"><span class="nav-icon">📋</span> Chuyên đề</a>
         <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item"><span class="nav-icon">📚</span> Môn học</a>
 
         <div class="sidebar-section">Người dùng</div>
@@ -322,20 +322,20 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
         <!-- TWO COLS -->
         <div class="two-col">
 
-            <!-- Đề thi gần đây -->
+            <!-- Chuyên đề gần đây -->
             <div class="panel">
                 <div class="panel-header">
-                    <span class="panel-title">Đề thi gần đây</span>
+                    <span class="panel-title">Chuyên đề mới nhất</span>
                     <a href="#" class="panel-action">Xem tất cả →</a>
                 </div>
                 <div class="panel-body">
-                    <?php foreach ($exams as $e): ?>
+                    <?php foreach ($topics as $t): ?>
                     <div class="exam-row">
                         <div>
-                            <div class="exam-name"><?= htmlspecialchars($e['name']) ?></div>
-                            <div class="exam-meta"><?= htmlspecialchars($e['meta']) ?></div>
+                            <div class="exam-name"><?= htmlspecialchars($t['name']) ?></div>
+                            <div class="exam-meta"><?= htmlspecialchars($t['meta']) ?></div>
                         </div>
-                        <span class="badge <?= $e['status'] ?>"><?= $e['label'] ?></span>
+                        <span class="badge <?= $t['status'] ?>"><?= $t['label'] ?></span>
                     </div>
                     <?php endforeach; ?>
                 </div>
