@@ -312,10 +312,15 @@ if(btnXacNhanThem != null){
         // console.log(dsCheckBoxCauHoi);
         if(dsCheckBoxCauHoi != null){
             for(let i = 0; i < dsCheckBoxCauHoi.length; i++){
-                if(dsCheckBoxCauHoi[i].checked)
+                if(dsCheckBoxCauHoi[i].checked){
                     layCauHoiVaThemVaoDSCauHoiDeThi(dsCheckBoxCauHoi[i].value)
+                }
             }
         }
+        console.log("cap nhat thu tu va tong so cau");
+        setTimeout(() => {
+            capNhatThuTu(); 
+        }, 2000); //chờ 1 lúc để fetch dữ liệu xong mới cập nhật số thứ tự
     })
 }
 function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
@@ -352,6 +357,12 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                 hinhanh_loigiai = `<div class="d-flex flex-column mb-1">
                                     <img class="img-fluid mx-auto" src='${WEB_ROOT}/${data.HinhanhLoigiai}'>
                                 </div>`;
+            }
+            if(data.Dokho == "VD"){
+                data.Dokho = "Vận dụng";
+            }
+            if(data.Dokho == "VDC"){
+                data.Dokho = "Vận dụng cao";
             }
             let luachon = "";
             switch(data.Dangcauhoi){
@@ -397,6 +408,7 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                     <span class="fw-bold text-primary">Câu <span class="so-thu-tu">${questionID+1}</span></span>
                     <div class="d-flex align-items-center gap-1">
                         <div class="input-group input-group-sm" style="width: 150px;">
+                            <small id="error-diem-${questionID}" class="text-danger"></small>
                             <span class="input-group-text">Điểm</span>
                             <input type="number" step="0.25" min="0" 
                                 name="cau-hoi-de-thi[${questionID}][diem]" 
@@ -412,8 +424,10 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                 <div class="card-body p-3">
                     <div class="mb-0">
                         <div class="mb-1" style="text-align: justify;">
-                            <strong>Nội dung: </strong> ${data.Noidung}
+                            <strong>Nội dung: </strong> ${data.Noidung} 
                         </div>
+                        <p class="mb-1"><strong>Chuyên đề:</strong><span class="chuyen-de-cau-hoi">${data.Chuyende}</span></p>
+                        <p class="mb-1"><strong>Độ khó:</strong><span class="do-kho-cau-hoi">${data.Dokho}</span></p>
                         ${hinhanh}
                         ${luachon}
                         <div class="text-center mt-2">
@@ -452,6 +466,8 @@ if(btnThemCauHoiThuCong != null){
         khoiTaoQuillEditor(questionID);
         renderLuaChon(questionID);
         questionID++;
+        capNhatThuTu();
+        thongKeTongSoCau();
         // console.log(questionID);
     });
 }
@@ -460,16 +476,16 @@ function formTaoCauHoiHTML(questionID){
     return `
     <div class="card shadow-sm mb-4 cau-hoi-item" data-id=${questionID} style="border-radius: 10px;">
         <!-- STT câu, điểm và nút xóa -->
-        <input type="hidden" name="cau-hoi-de-thi[${questionID}][ma-cau-hoi]" class="input-ma-cau-hoi" value="">
         <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
             <span class="fw-bold text-primary">Câu <span class="so-thu-tu">${questionID+1}</span></span>
             <div class="d-flex align-items-center gap-1">
                 <div class="input-group input-group-sm" style="width: 150px;">
+                    <small id="error-diem-${questionID}" class="text-danger"></small>
                     <span class="input-group-text">Điểm</span>
                     <input type="number" step="0.25" min="0" 
                         name="cau-hoi-de-thi[${questionID}][diem]" 
                         class="form-control input-diem" 
-                        value="0" required>
+                        value="0" required">
                 </div>
                 <button type="button" class="btn btn-outline-info btn-sm border-0" id="btn-preview-cau-hoi-${questionID}"><i class="fas fa-eye pe-none"></i></button>
                 <button type="button" class="btn btn-outline-danger btn-sm border-0" onclick="xoaCauHoiKhoiDe(this)"><i class="fa-solid fa-trash"></i></button>
@@ -691,18 +707,20 @@ dsCauHoiDeThiBody.addEventListener('click', function(e) {
 });
 // Hàm cập nhật lại số thứ tự câu hỏi sau khi xóa
 function capNhatThuTu() {
-    const items = document.querySelectorAll('.cau-hoi-item');
-    items.forEach((item, index) => {
-        const displaySTT = item.querySelector('.so-thu-tu');
-        displaySTT.innerText = index + 1;
-    });
+    const items = document.getElementsByClassName('cau-hoi-item');
+    for(let i = 0; i < items.length; i++){
+        const displaySTT = items[i].getElementsByClassName('so-thu-tu');
+        // console.log(displaySTT);
+        displaySTT[0].innerText = i + 1;
+    }
 }
 // Hàm xóa câu hỏi
 function xoaCauHoiKhoiDe(btn) {
     if(confirm("Thầy/Cô có muốn xóa câu hỏi này khỏi đề thi?")) {
         btn.closest('.cau-hoi-item').remove();
         capNhatThuTu();
-        // Cập nhật lại thống kê tổng điểm/số câu ở đây nếu cần
+        // Cập nhật lại thống kê tổng điểm/số câu ở đây
+        thongKeTongSoCau();
     }
 }
 //#endregion
@@ -910,7 +928,344 @@ if(btnSaveDeThi != null){
         .then(response=> response.json())
         .then(data=>{
             console.log(data);
+            //Xóa sạch lỗi trước
+            xoaLoiDeThi();
+            const itemCauHoi = document.getElementsByClassName('cau-hoi-item');
+            if(itemCauHoi.length > 0){
+                for(let i = 0; i < itemCauHoi.length; i++){
+                    const questionID = itemCauHoi[i].dataset.id; 
+                    xoaLoiCauHoi(questionID);
+                }
+            }
+            //Hiển thị message bằng toast
+            const toastEl = document.getElementById('thongbaoToast');
+            const toast = new bootstrap.Toast(toastEl);
+            const toastBody = document.querySelector('#thongbaoToast .toast-body');
+            if(data.status){
+                toastBody.innerHTML = `<i class="fas fa-check-circle me-2" style="color: #28a745;"></i>${data.message}`;
+                toast.show();
+            }else{
+                toastBody.innerHTML = `<i class="fa-solid fa-circle-exclamation me-2" style="color: red;"></i>${data.message}`;
+                toast.show();
+                baoLoiDeThi(data.errorsDeThi);
+                if(data.errorsCauHoi != null){
+                    if(itemCauHoi.length > 0){
+                        for(let i = 0; i < itemCauHoi.length; i++){
+                            const questionID = itemCauHoi[i].dataset.id;
+                            if(data.errorsCauHoi[questionID] != null){
+                                baoLoiCauHoi(questionID, data.errorsCauHoi[questionID]);
+                            }
+                        }
+                    }
+                }
+            } 
         })
     });
+}
+
+function baoLoiDeThi(errorDeThi){
+    const errorTenDeThi = document.getElementById('error-ten-de-thi');
+    if(errorTenDeThi != null)
+        if(errorDeThi.ten_de_thi != null)
+        errorTenDeThi.innerHTML = errorDeThi.ten_de_thi;
+
+    const errorMonHoc = document.getElementById('error-mon-hoc');
+    if(errorMonHoc != null)
+        if(errorDeThi.mon_hoc != null)
+            errorMonHoc.innerHTML = errorDeThi.mon_hoc;
+
+    const errorDoKhoDeThi = document.getElementById('error-do-kho-de-thi');
+    if(errorDoKhoDeThi != null)
+        if(errorDeThi.do_kho_de_thi != null)
+            errorDoKhoDeThi.innerHTML = errorDeThi.do_kho_de_thi ;
+    
+    const errorThoiGianLam = document.getElementById('error-thoi-gian-lam');
+    if(errorThoiGianLam != null)
+        if(errorDeThi.thoi_gian_lam != null)
+            errorThoiGianLam.innerHTML = errorDeThi.thoi_gian_lam;
+    
+    const errorLopLamDe = document.getElementById('error-lop-lam-de');
+    if(errorLopLamDe != null)
+        if(errorDeThi.lop_lam_de != null)
+        errorLopLamDe.innerHTML = errorDeThi.lop_lam_de;
+
+    const errorThoiHanBatDau = document.getElementById('error-thoi-han-bat-dau');
+    if(errorThoiHanBatDau != null)
+        if(errorDeThi.thoi_han_bat_dau != null)
+        errorThoiHanBatDau.innerHTML = errorDeThi.thoi_han_bat_dau;
+    
+    const errorThoiHanKetThuc = document.getElementById('error-thoi-han-ket-thuc');
+    if(errorThoiHanKetThuc != null)
+        if(errorDeThi.thoi_han_ket_thuc != null)
+            errorThoiHanKetThuc.innerHTML = errorDeThi.thoi_han_ket_thuc;
+}
+function xoaLoiDeThi(){
+    const errorTenDeThi = document.getElementById('error-ten-de-thi');
+    if(errorTenDeThi != null)
+        errorTenDeThi.innerHTML = ""
+
+    const errorMonHoc = document.getElementById('error-mon-hoc');
+    if(errorMonHoc != null)
+        errorMonHoc.innerHTML = "";
+
+    const errorDoKhoDeThi = document.getElementById('error-do-kho-de-thi');
+    if(errorDoKhoDeThi != null)
+        errorDoKhoDeThi.innerHTML = "";
+    
+    const errorThoiGianLam = document.getElementById('error-thoi-gian-lam');
+    if(errorThoiGianLam != null)
+        errorThoiGianLam.innerHTML = "";
+    
+    const errorLopLamDe = document.getElementById('error-lop-lam-de');
+    if(errorLopLamDe != null)
+        errorLopLamDe.innerHTML = '';
+
+    const errorThoiHanBatDau = document.getElementById('error-thoi-han-bat-dau');
+    if(errorThoiHanBatDau != null)
+        errorThoiHanBatDau.innerHTML = "";
+    
+    const errorThoiHanKetThuc = document.getElementById('error-thoi-han-ket-thuc');
+    if(errorThoiHanKetThuc != null)
+        errorThoiHanKetThuc.innerHTML = "";
+}
+function baoLoiCauHoi(questionID, errorCauHoi){
+        const errorDiem = document.getElementById(`error-diem-${questionID}`);
+        if(errorDiem != null)
+            if(errorCauHoi['diem'] != null)
+                errorDiem.innerHTML = errorCauHoi['diem'];
+
+        const errorNoiDungCauHoi = document.getElementById(`error-noi-dung-cau-hoi-${questionID}`);
+        if(errorNoiDungCauHoi != null)
+            if(errorCauHoi['noi_dung_cau_hoi'] != null)
+                errorNoiDungCauHoi.innerHTML = errorCauHoi['noi_dung_cau_hoi'];
+
+        const errorHinhAnhCauHoi = document.getElementById(`error-anh-cau-hoi-${questionID}`);
+        if(errorHinhAnhCauHoi != null)
+            if(errorCauHoi['anh_cau_hoi'] != null)
+                errorHinhAnhCauHoi.innerHTML = errorCauHoi['anh_cau_hoi'];
+
+        const errorChuyenDe = document.getElementById(`error-chuyen-de-${questionID}`);
+        if(errorChuyenDe != null)
+            if(errorCauHoi['chuyen_de'] != null)
+                errorChuyenDe.innerHTML = errorCauHoi['chuyen_de'];
+
+        const errorDoKho = document.getElementById(`error-do-kho-${questionID}`);
+        if(errorDoKho != null)
+            if(errorCauHoi['do_kho'] != null)
+                errorDoKho.innerHTML = errorCauHoi['do_kho'];
+
+        const errorDangCauHoi = document.getElementById(`error-dang-cau-hoi-${questionID}`);
+        if(errorDangCauHoi != null)
+            if(errorCauHoi['dang_cau_hoi'] != null)
+                errorDangCauHoi.innerHTML = errorCauHoi['dang_cau_hoi'];
+
+        const errorLuaChon = document.getElementById(`error-lua-chon-${questionID}`);
+        if(errorLuaChon != null)
+            if(errorCauHoi['lua_chon'] != null)
+                errorLuaChon.innerHTML = errorCauHoi['lua_chon'];
+
+        const errorDapAn = document.getElementById(`error-dap-an-${questionID}`);
+        if(errorDapAn != null)
+            if(errorCauHoi['dap_an'] != null)
+                errorDapAn.innerHTML = errorCauHoi['dap_an'];
+
+        const errorLoiGiai = document.getElementById(`error-loi-giai-${questionID}`);
+        if(errorLoiGiai != null)
+            if(errorCauHoi['loi_giai'] != null)
+                errorLoiGiai.innerHTML = errorCauHoi['loi_giai'];
+
+        const errorHinhAnhLoiGiai = document.getElementById(`error-hinh-anh-loi-giai-${questionID}`);
+        if(errorHinhAnhLoiGiai != null)
+            if(errorCauHoi['anh_loi_giai'] != null)
+                errorHinhAnhLoiGiai.innerHTML = errorCauHoi['anh_loi_giai'];
+}
+function xoaLoiCauHoi(questionID){
+    const errorDiem = document.getElementById(`error-diem-${questionID}`);
+    if(errorDiem != null)
+        errorDiem.innerHTML = "";
+
+    const errorNoiDungCauHoi = document.getElementById(`error-noi-dung-cau-hoi-${questionID}`);
+    if(errorNoiDungCauHoi != null)
+        errorNoiDungCauHoi.innerHTML = "";
+
+    const errorHinhAnhCauHoi = document.getElementById(`error-anh-cau-hoi-${questionID}`);
+    if(errorHinhAnhCauHoi != null)
+        errorHinhAnhCauHoi.innerHTML = "";
+
+    const errorChuyenDe = document.getElementById(`error-chuyen-de-${questionID}`);
+    if(errorChuyenDe != null)
+        errorChuyenDe.innerHTML = "";
+
+    const errorDoKho = document.getElementById(`error-do-kho-${questionID}`);
+    if(errorDoKho != null)
+        errorDoKho.innerHTML = "";
+
+    const errorDangCauHoi = document.getElementById(`error-dang-cau-hoi-${questionID}`);
+    if(errorDangCauHoi != null)
+        errorDangCauHoi.innerHTML = "";
+
+    const errorLuaChon = document.getElementById(`error-lua-chon-${questionID}`);
+    if(errorLuaChon != null)
+        errorLuaChon.innerHTML = "";
+
+    const errorDapAn = document.getElementById(`error-dap-an-${questionID}`);
+    if(errorDapAn != null)
+        errorDapAn.innerHTML = "";
+
+    const errorLoiGiai = document.getElementById(`error-loi-giai-${questionID}`);
+    if(errorLoiGiai != null)
+        errorLoiGiai.innerHTML = "";
+
+    const errorHinhAnhLoiGiai = document.getElementById(`error-hinh-anh-loi-giai-${questionID}`);
+    if(errorHinhAnhLoiGiai != null)
+        errorHinhAnhLoiGiai.innerHTML = "";
+}
+
+const btnThongKeDeThi = document.getElementById('btn-thong-ke-de-thi');
+if(btnThongKeDeThi != null){
+    btnThongKeDeThi.addEventListener('click', function(){
+        thongKeTongSoCau();
+        thongKeTongSoDiem();
+        thongKeChuyenDe();
+        thongKeDoKho();
+    })
+}
+function thongKeTongSoCau(){
+    const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
+    const statTongCau = document.getElementById('stat-tong-cau');
+    if(statTongCau != null)
+        statTongCau.innerText = cauHoiItem.length;
+}
+function thongKeTongSoDiem(){
+    const inputDiem = document.querySelectorAll('.input-diem');
+    const statTongDiem = document.getElementById('stat-tong-diem');
+    if(statTongDiem != null){
+        let tongDiem = 0;
+        let soCauCoDiem = 0;
+        inputDiem.forEach(input=>{
+            if(!Number.isNaN(parseFloat(input.value))){
+                const diem = parseFloat(input.value)
+                tongDiem += diem;
+                if(diem > 0){
+                    soCauCoDiem++; //xác định số câu giáo viên đã thiết lập điểm
+                }
+            }
+        });
+        statTongDiem.innerText = tongDiem + ` (Thầy/Cô đã thiết lập điểm cho ${soCauCoDiem}/${inputDiem.length} câu)`;
+    }
+}
+function thongKeChuyenDe(){
+    const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
+    const statChuyenDe = document.getElementById('stat-chuyen-de');
+    let objChuyenDe = {};
+    if(statChuyenDe != null){
+        //lấy chuyên đề từ câu hỏi thêm thủ công
+        cauHoiItem.forEach(item=>{
+            const questionID = item.dataset.id;
+            const selectChuyenDe = item.querySelector(`select[name*='cau-hoi-de-thi[${questionID}][chuyen-de]']`);
+            if(selectChuyenDe != null){
+                // lấy text chuyên đề được chọn
+                // console.log(selectChuyenDe.options[selectChuyenDe.selectedIndex].text);
+                const chuyenDeText = selectChuyenDe.options[selectChuyenDe.selectedIndex].text;
+                if(chuyenDeText in objChuyenDe){
+                    objChuyenDe[chuyenDeText] += 1;
+                }else{
+                    objChuyenDe[chuyenDeText] = 1;
+                }
+            }
+        });
+        //lấy chuyên đề từ câu hỏi thêm từ ngân hàng
+        const chuyenDeCauHoi = document.querySelectorAll(".chuyen-de-cau-hoi");
+        if(chuyenDeCauHoi.length > 0){
+            chuyenDeCauHoi.forEach(chuyende=>{
+                const chuyenDeText = chuyende.innerText;
+                if(chuyenDeText in objChuyenDe){
+                    objChuyenDe[chuyenDeText] += 1;
+                }else{
+                    objChuyenDe[chuyenDeText] = 1;
+                }
+            })
+        }
+        // console.log(objChuyenDe);
+        //Sắp xếp theo thứ tự giảm dần
+        const sortedArrayChuyenDe = Object.entries(objChuyenDe).sort((a, b) => b[1] - a[1]); //chuyển về mảng mới sắp xếp đc
+        const sortedObject = Object.fromEntries(sortedArrayChuyenDe); //chuyển lại về object
+        const tongsocau = cauHoiItem.length;
+        statChuyenDe.innerHTML = "";
+        for(const key in sortedObject){
+            let tenchuyende = key;
+            const soluong = sortedObject[tenchuyende];
+            const phantram = (soluong/tongsocau)*100;
+            // console.log(tenchuyende + ": " + soluong);
+            if(tenchuyende == "-- Tất cả chuyên đề --"){
+                tenchuyende = "Chưa chọn chuyên đề";
+            }
+            statChuyenDe.innerHTML +=`
+            <div class="d-flex mb-1 gap-2">
+                <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tenchuyende}</strong></p>
+                <div class="col-6 progress-container">
+                    <div class="progress-bar" style="width: ${phantram}%;"><span class="fs-6">${phantram.toFixed(2)}%</span></div>
+                </div>
+                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
+            </div>`; 
+        }
+    }
+}
+function thongKeDoKho(){
+    const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
+    const statDoKho = document.getElementById('stat-do-kho');
+    let objDoKho = {
+        "-- Chọn độ khó --":0,
+        "Nhận biết":0,
+        "Thông hiểu":0,
+        "Vận dụng":0,
+        "Vận dụng cao":0
+    };
+    if(statDoKho != null){
+        //lấy chuyên đề từ câu hỏi thêm thủ công
+        cauHoiItem.forEach(item=>{
+            const questionID = item.dataset.id;
+            const selectDoKho = item.querySelector(`select[name*='cau-hoi-de-thi[${questionID}][do-kho]']`);
+            if(selectDoKho != null){
+                // lấy text độ khó được chọn
+                // console.log(selectDoKho.options[selectDoKho.selectedIndex].text);
+                const doKhoText = selectDoKho.options[selectDoKho.selectedIndex].text;
+                if(doKhoText in objDoKho){
+                    objDoKho[doKhoText] += 1;
+                }
+            }
+        });
+        //lấy độ khó từ câu hỏi thêm từ ngân hàng
+        const doKhoCauHoi = document.querySelectorAll(".do-kho-cau-hoi");
+        if(doKhoCauHoi.length > 0){
+            doKhoCauHoi.forEach(dokho=>{
+                const doKhoText = dokho.innerText;
+                if(doKhoText in objDoKho){
+                    objDoKho[doKhoText] += 1;
+                }
+            })
+        }
+        // console.log(objDoKho);
+        const sortedArrayDoKho = Object.entries(objDoKho).sort((a, b) => b[1] - a[1]);
+        const sortedObject = Object.fromEntries(sortedArrayDoKho);
+        const tongsocau = cauHoiItem.length;
+        statDoKho.innerHTML = "";
+        for(const key in sortedObject){
+            let tendokho = key;
+            const soluong = sortedObject[tendokho];
+            const phantram = (soluong/tongsocau)*100;
+            if(tendokho == "-- Chọn độ khó --"){
+                tendokho = "Chưa chọn độ khó";
+            }
+            statDoKho.innerHTML +=`
+            <div class="d-flex mb-1 gap-2">
+                <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tendokho}</strong></p>
+                <div class="col-6 progress-container">
+                    <div class="progress-bar" style="width: ${phantram}%;">${phantram.toFixed(2)}%</div>
+                </div>
+                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
+            </div>`; 
+        }
+    }
 }
 //#endregion

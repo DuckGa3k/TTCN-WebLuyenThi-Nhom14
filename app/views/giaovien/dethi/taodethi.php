@@ -10,11 +10,12 @@
                     <div class="card-body">
                         <!-- Tên đề thi và môn học -->
                         <div class="row mb-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label">Tên đề thi *</label>
                                 <input type="text" name="ten-de-thi" class="form-control" placeholder="Nhập tên đề thi">
+                                <small id="error-ten-de-thi" class="text-danger"></small>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label">Môn học *</label><br>
                                 <select id="select-mon-hoc" name="mon-hoc" class="form-select">
                                     <option value="">-- Chọn môn học --</option>
@@ -26,6 +27,16 @@
                                     }  
                                     ?>
                                 </select>
+                                <small id="error-mon-hoc" class="text-danger"></small>
+                            </div>
+                            <div class="col-md-4 d-flex flex-column justify-content-center">
+                                <label class="form-label">Độ khó *</label>
+                                <select id="select-do-kho-de-thi" name="do-kho-de-thi" class="form-select">
+                                    <option value="Dễ">Dễ</option>
+                                    <option value="Trung bình">Trung bình</option>
+                                    <option value="Khó">Khó</option>
+                                </select>
+                                <small id="error-do-kho-de-thi" class="text-danger"></small>
                             </div>
                         </div>
                         <!-- Thời gian làm và phạm vi (lớp) -->
@@ -33,6 +44,7 @@
                             <div class="col-md-6 d-flex flex-column justify-content-center">
                                 <label class="form-label">Thời gian (phút) *</label>
                                 <input type="number" name="thoi-gian-lam" class="form-control" min="1">
+                                <small id="error-thoi-gian-lam" class="text-danger"></small>
                             </div>
                             <div class="col-md-6 d-flex flex-column justify-content-center">
                                 <label class="form-label">Phạm vi (Lớp)<i class="fa-solid fa-circle-exclamation ms-2" title="Danh sách các lớp có quyền truy cập vào đề thi, chỉ học viên trong lớp đó mới được làm đề"></i></label>
@@ -45,6 +57,7 @@
                                         <li>Thầy/Cô hãy chọn môn học để hệ thống hiển thị lớp phù hợp</li>
                                     </ul>
                                 </div>
+                                <small id="error-lop-lam-de" class="text-danger"></small>
                             </div>
                         </div>
                         <!-- Thời gian bắt đầu và kết thúc -->
@@ -52,10 +65,12 @@
                             <div class="col-md-6">
                                 <label class="form-label">Thời gian bắt đầu<i class="fa-solid fa-circle-exclamation ms-2" title="Thầy/Cô có thể để trống trường này nếu đề thi không giới hạn thời gian làm"></i></label>
                                 <input type="datetime-local" name="thoi-han-bat-dau" class="form-control">
+                                <small id="error-thoi-han-bat-dau" class="text-danger"></small>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Thời gian kết thúc<i class="fa-solid fa-circle-exclamation ms-2" title="Thầy/Cô có thể để trống trường này nếu đề thi không giới hạn thời gian làm"></i></label>
                                 <input type="datetime-local" name="thoi-han-ket-thuc" class="form-control">
+                                <small id="error-thoi-han-ket-thuc" class="text-danger"></small>
                             </div>
                         </div>
                         <!-- Trạng thái (mặc định là bản nháp) và giáo viên biên soạn (mặc định là giáo viên đang đăng nhập) -->
@@ -74,17 +89,6 @@
                         
                     </div>
                 </div>
-
-                <div class="card shadow-sm border-info">
-                    <div class="card-body">
-                        <h6>Thống kê nhanh</h6>
-                        <ul class="list-unstyled mb-0">
-                            <li>Tổng số câu: <span id="stat-tong-cau" class="fw-bold">0</span></li>
-                            <li>Tổng điểm: <span id="stat-tong-diem" class="fw-bold text-danger">0</span></li>
-                            <li>Tỷ lệ độ khó: <small id="stat-do-kho" class="text-muted">Chưa có dữ liệu</small></li>
-                        </ul>
-                    </div>
-                </div>
             </div>
             <hr>
             <div id="ds-cau-hoi-de-thi" class="col-12">
@@ -97,6 +101,9 @@
                             </button>
                             <button type="button" id="btn-them-cau-hoi-thu-cong" class="btn btn-outline-success btn-sm" disabled>
                                 <i class="fas fa-plus"></i> Thêm câu hỏi mới
+                            </button>
+                            <button type="button" id="btn-thong-ke-de-thi" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#modalThongKeDeThi">
+                                <i class="fas fa-plus"></i> Thống kê đề thi
                             </button>
                         </div>
                     </div>
@@ -263,6 +270,32 @@
     </div>
 </div>
 
+<!-- Model thống kê đề thi -->
+<div class="modal" id="modalThongKeDeThi" tabindex="-1" style="z-index: 2000;">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Thống kê đề thi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="stat-de-thi-body">
+        <p>Tổng số câu: <span id="stat-tong-cau" class="fw-bold">0</span></p>
+        <p>Tổng số điểm: <span id="stat-tong-diem" class="fw-bold">0</span></p>
+        <p>Tỷ lệ chuyên đề:</p>
+        <div id="stat-chuyen-de" class="p-2"> 
+        </div>
+        <p>Tỷ lệ độ khó:</p>
+        <div id="stat-do-kho" class="p-2"> 
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 <!-- Modal xem chi tiết câu hỏi, tái sử dụng từ Danh sách câu hỏi -->
 <div class="modal" id="detailModal" tabindex="-1" style="z-index: 2000;">
   <div class="modal-dialog modal-xl">
@@ -336,3 +369,13 @@
   </div>
 </div>
 
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="thongbaoToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Thông báo</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+    </div>
+  </div>
+</div>

@@ -1,28 +1,79 @@
-<header class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center" href="<?php echo _WEB_ROOT; ?>">
-            <img src="<?php echo _WEB_ROOT; ?>/public/assets/images/logo.png" alt="PROEX Logo" height="40" class="me-2">
-            <span class="fw-bold">PROEX</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#">Trang chủ</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Về chúng tôi</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                        <i class="fas fa-user-circle me-2"></i>Tài khoản
+<header class="proex-header">
+
+    <div class="container">
+
+        <nav class="navbar navbar-expand-lg navbar-dark py-3">
+
+            <!-- LOGO -->
+            <a class="navbar-brand proex-logo" href="<?= _WEB_ROOT ?>/TrangChuController">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ProEx</span>
+            </a>
+
+            <!-- MOBILE BUTTON -->
+            <button class="navbar-toggler border-0 shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarProEx">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <!-- MENU -->
+            <div class="collapse navbar-collapse" id="navbarProEx">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="http://localhost/TTCN-WebLuyenThi-Nhom14/TrangChuController/">
+                            Trang chủ
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://localhost/TTCN-WebLuyenThi-Nhom14/DeThiController/">
+                            Đề thi
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#monhoc">
+                            Môn học
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            Xếp hạng
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            Thành tích
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- RIGHT -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <a href="<?= _WEB_ROOT ?>/login" class="btn-login">
+                        Đăng nhập
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="#">Hồ sơ</a></li>
-                        <li><a class="dropdown-item" href="#">Đổi mật khẩu</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="#">Đăng xuất</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+
+                    <a href="<?= _WEB_ROOT ?>/DeThiController" class="btn-register">
+                        Bắt đầu học
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
     </div>
+
 </header>

@@ -17,7 +17,7 @@
     <?php
         if(isset($custom_css)){
             foreach($custom_css as $css){
-                echo '<link rel="stylesheet" href="' . _WEB_ROOT . '/public/assets/giaovien/css/'. $css .'.css">';
+                echo '<link rel="stylesheet" href="' . _WEB_ROOT . '/public/assets/web/css/'. $css .'.css">';
             }
         }
     ?>
