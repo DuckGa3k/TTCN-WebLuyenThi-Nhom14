@@ -21,6 +21,62 @@
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
             $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
         }
+        public function index(){
+            // print_r($this->CauHoiModel);
+            $this->data['content'] = "dethi/index";
+            $this->data['title'] = "Danh sách đề thi";
+            $this->data['custom_css'][0] = 'pagination';
+            $this->data['custom_js'][0] = 'pagination';
+            $this->data['custom_css'][1] = 'dethi';
+
+            // Tạo điều kiện lọc
+            $search_conditions = [];
+            if(isset($_GET['tendethi'])){
+                if(!empty($_GET['tendethi']))
+                    array_push($search_conditions, ['dt.Tendethi',"LIKE",htmlspecialchars(trim($_GET['tendethi']))]);
+            }
+            if(isset($_GET['dokho'])){
+                if(!empty($_GET['dokho'])){
+                    $cac_do_kho = $_GET['dokho'];
+                    array_push($search_conditions, ['dt.Dokho',"IN",$cac_do_kho]);
+                }
+            }
+            if(isset($_GET['monhoc']) && filter_var($_GET['monhoc'], FILTER_VALIDATE_INT)){
+                if(!empty($_GET['monhoc']))
+                    array_push($search_conditions, ['mh.Mamonhoc',"=",$_GET['monhoc']]);
+            }
+            if(isset($_GET['trangthai'])){
+                if(!empty($_GET['trangthai']))
+                    array_push($search_conditions, ['dt.Trangthai',"=",htmlspecialchars(trim($_GET['trangthai']))]);
+            }
+            if(isset($_GET['giaovienbiensoan']) && filter_var($_GET['giaovienbiensoan'], FILTER_VALIDATE_INT)){
+                if(!empty($_GET['giaovienbiensoan']))
+                    array_push($search_conditions, ['dt.Magiaovien',"=",$_GET['giaovienbiensoan']]);
+            }
+            // echo "<pre>"; print_r($search_conditions); echo "</pre>";
+            // Tạo phân trang
+            $so_ban_ghi_moi_trang = 10;
+            $so_de_thi = $this->DeThiModel->laySoBanGhi($search_conditions);
+            $so_trang = ceil($so_de_thi/$so_ban_ghi_moi_trang);
+            $this->data['sub_content']['pagination_info']['so_ban_ghi_moi_trang'] = $so_ban_ghi_moi_trang;
+            $this->data['sub_content']['pagination_info']['so_trang'] = $so_trang;
+            if(isset($_GET['page']) && filter_var($_GET['page'], FILTER_VALIDATE_INT)){
+                $this->data['sub_content']['pagination_info']['trang_hien_tai'] = $_GET['page'];
+                $dsDeThi = $this->DeThiModel->layDSDeThi($so_ban_ghi_moi_trang, $_GET['page'], $search_conditions);
+            }else{
+                $dsDeThi = $this->DeThiModel->layDSDeThi($so_ban_ghi_moi_trang, 1, $search_conditions);
+            }
+            //Truyền các dữ liệu cần thiết còn lại
+            if(!empty($search_conditions)){ //kiểm tra người dùng có thực hiện bộ lọc ko để thông báo
+                $this->data['sub_content']['is_filterd'] = true;
+            }
+            $this->data['sub_content']['so_de_thi'] = $so_de_thi; //kết quả số bản ghi tìm thấy được theo điều kiện lọc
+            $this->data['sub_content']['dsDeThi'] = $dsDeThi;
+            $this->data['sub_content']['dsMonHoc'] = $this->MonHocModel->layDSMonHoc();
+            $this->data['sub_content']['dsGiaoVien'] = $this->NguoiDungModel->layDSGiaoVien();
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
+            $this->render("layouts/giaovien_layout", $this->data);
+        }
         public function taodethi(){
             $this->data['content'] = "dethi/taodethi";
             $this->data['title'] = "Tạo đề thi";

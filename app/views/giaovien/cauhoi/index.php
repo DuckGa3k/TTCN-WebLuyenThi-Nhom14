@@ -12,7 +12,6 @@
     echo "<p class='mt-2 fs-3 fw-bold text-center'>Lỗi dữ liệu</p>"; 
     exit;
   }
-  $malop = $ma_lop??1; //nếu nhận được giá trị malop từ controller thì gán, ngược lại để bằng 1
 ?>
 <?php 
   // Xác định giá trị của cột STT và gán các giá trị cho việc phân trang
@@ -208,7 +207,7 @@
     <?php $stt_table++; } ?>
   </tbody>
 </table>
-<div id="list-hoc-vien" class="d-lg-none mx-auto">
+<div id="list-cau-hoi" class="d-lg-none mx-auto">
      <div class="col-12 col-xl-6">
       <?php foreach($dsCauHoi as $cauhoi){ ?>
         <div class="card shadow-sm mb-3" style="border-radius: 10px;">
@@ -255,7 +254,6 @@
                         <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xem chi tiết</button></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/suacauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
                         <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Xóa</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($cauhoi['Macauhoi']); ?>">Cập nhật trạng thái</button></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/taobansaocauhoi/" . $cauhoi['Macauhoi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
                       </ul>
                     </div>
