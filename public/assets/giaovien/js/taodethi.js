@@ -358,6 +358,12 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                                     <img class="img-fluid mx-auto" src='${WEB_ROOT}/${data.HinhanhLoigiai}'>
                                 </div>`;
             }
+            if(data.Dokho == "VD"){
+                data.Dokho = "Vận dụng";
+            }
+            if(data.Dokho == "VDC"){
+                data.Dokho = "Vận dụng cao";
+            }
             let luachon = "";
             switch(data.Dangcauhoi){
                 case "Trắc nghiệm":{
@@ -418,8 +424,10 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                 <div class="card-body p-3">
                     <div class="mb-0">
                         <div class="mb-1" style="text-align: justify;">
-                            <strong>Nội dung: </strong> ${data.Noidung}
+                            <strong>Nội dung: </strong> ${data.Noidung} 
                         </div>
+                        <p class="mb-1"><strong>Chuyên đề:</strong><span class="chuyen-de-cau-hoi">${data.Chuyende}</span></p>
+                        <p class="mb-1"><strong>Độ khó:</strong><span class="do-kho-cau-hoi">${data.Dokho}</span></p>
                         ${hinhanh}
                         ${luachon}
                         <div class="text-center mt-2">
@@ -702,7 +710,7 @@ function capNhatThuTu() {
     const items = document.getElementsByClassName('cau-hoi-item');
     for(let i = 0; i < items.length; i++){
         const displaySTT = items[i].getElementsByClassName('so-thu-tu');
-        console.log(displaySTT);
+        // console.log(displaySTT);
         displaySTT[0].innerText = i + 1;
     }
 }
@@ -1118,6 +1126,8 @@ if(btnThongKeDeThi != null){
     btnThongKeDeThi.addEventListener('click', function(){
         thongKeTongSoCau();
         thongKeTongSoDiem();
+        thongKeChuyenDe();
+        thongKeDoKho();
     })
 }
 function thongKeTongSoCau(){
@@ -1142,6 +1152,120 @@ function thongKeTongSoDiem(){
             }
         });
         statTongDiem.innerText = tongDiem + ` (Thầy/Cô đã thiết lập điểm cho ${soCauCoDiem}/${inputDiem.length} câu)`;
+    }
+}
+function thongKeChuyenDe(){
+    const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
+    const statChuyenDe = document.getElementById('stat-chuyen-de');
+    let objChuyenDe = {};
+    if(statChuyenDe != null){
+        //lấy chuyên đề từ câu hỏi thêm thủ công
+        cauHoiItem.forEach(item=>{
+            const questionID = item.dataset.id;
+            const selectChuyenDe = item.querySelector(`select[name*='cau-hoi-de-thi[${questionID}][chuyen-de]']`);
+            if(selectChuyenDe != null){
+                // lấy text chuyên đề được chọn
+                // console.log(selectChuyenDe.options[selectChuyenDe.selectedIndex].text);
+                const chuyenDeText = selectChuyenDe.options[selectChuyenDe.selectedIndex].text;
+                if(chuyenDeText in objChuyenDe){
+                    objChuyenDe[chuyenDeText] += 1;
+                }else{
+                    objChuyenDe[chuyenDeText] = 1;
+                }
+            }
+        });
+        //lấy chuyên đề từ câu hỏi thêm từ ngân hàng
+        const chuyenDeCauHoi = document.querySelectorAll(".chuyen-de-cau-hoi");
+        if(chuyenDeCauHoi.length > 0){
+            chuyenDeCauHoi.forEach(chuyende=>{
+                const chuyenDeText = chuyende.innerText;
+                if(chuyenDeText in objChuyenDe){
+                    objChuyenDe[chuyenDeText] += 1;
+                }else{
+                    objChuyenDe[chuyenDeText] = 1;
+                }
+            })
+        }
+        // console.log(objChuyenDe);
+        //Sắp xếp theo thứ tự giảm dần
+        const sortedArrayChuyenDe = Object.entries(objChuyenDe).sort((a, b) => b[1] - a[1]); //chuyển về mảng mới sắp xếp đc
+        const sortedObject = Object.fromEntries(sortedArrayChuyenDe); //chuyển lại về object
+        const tongsocau = cauHoiItem.length;
+        statChuyenDe.innerHTML = "";
+        for(const key in sortedObject){
+            let tenchuyende = key;
+            const soluong = sortedObject[tenchuyende];
+            const phantram = (soluong/tongsocau)*100;
+            // console.log(tenchuyende + ": " + soluong);
+            if(tenchuyende == "-- Tất cả chuyên đề --"){
+                tenchuyende = "Chưa chọn chuyên đề";
+            }
+            statChuyenDe.innerHTML +=`
+            <div class="d-flex mb-1 gap-2">
+                <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tenchuyende}</strong></p>
+                <div class="col-6 progress-container">
+                    <div class="progress-bar" style="width: ${phantram}%;"><span class="fs-6">${phantram.toFixed(2)}%</span></div>
+                </div>
+                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
+            </div>`; 
+        }
+    }
+}
+function thongKeDoKho(){
+    const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
+    const statDoKho = document.getElementById('stat-do-kho');
+    let objDoKho = {
+        "-- Chọn độ khó --":0,
+        "Nhận biết":0,
+        "Thông hiểu":0,
+        "Vận dụng":0,
+        "Vận dụng cao":0
+    };
+    if(statDoKho != null){
+        //lấy chuyên đề từ câu hỏi thêm thủ công
+        cauHoiItem.forEach(item=>{
+            const questionID = item.dataset.id;
+            const selectDoKho = item.querySelector(`select[name*='cau-hoi-de-thi[${questionID}][do-kho]']`);
+            if(selectDoKho != null){
+                // lấy text độ khó được chọn
+                // console.log(selectDoKho.options[selectDoKho.selectedIndex].text);
+                const doKhoText = selectDoKho.options[selectDoKho.selectedIndex].text;
+                if(doKhoText in objDoKho){
+                    objDoKho[doKhoText] += 1;
+                }
+            }
+        });
+        //lấy độ khó từ câu hỏi thêm từ ngân hàng
+        const doKhoCauHoi = document.querySelectorAll(".do-kho-cau-hoi");
+        if(doKhoCauHoi.length > 0){
+            doKhoCauHoi.forEach(dokho=>{
+                const doKhoText = dokho.innerText;
+                if(doKhoText in objDoKho){
+                    objDoKho[doKhoText] += 1;
+                }
+            })
+        }
+        // console.log(objDoKho);
+        const sortedArrayDoKho = Object.entries(objDoKho).sort((a, b) => b[1] - a[1]);
+        const sortedObject = Object.fromEntries(sortedArrayDoKho);
+        const tongsocau = cauHoiItem.length;
+        statDoKho.innerHTML = "";
+        for(const key in sortedObject){
+            let tendokho = key;
+            const soluong = sortedObject[tendokho];
+            const phantram = (soluong/tongsocau)*100;
+            if(tendokho == "-- Chọn độ khó --"){
+                tendokho = "Chưa chọn độ khó";
+            }
+            statDoKho.innerHTML +=`
+            <div class="d-flex mb-1 gap-2">
+                <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tendokho}</strong></p>
+                <div class="col-6 progress-container">
+                    <div class="progress-bar" style="width: ${phantram}%;">${phantram.toFixed(2)}%</div>
+                </div>
+                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
+            </div>`; 
+        }
     }
 }
 //#endregion
