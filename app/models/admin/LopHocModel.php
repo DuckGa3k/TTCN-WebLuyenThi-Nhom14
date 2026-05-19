@@ -8,10 +8,12 @@
             $this->query("SET NAMES utf8mb4");
         }
         public function getAllLopHoc(){
-             $sql = "SELECT lh.*, mh.Tenmonhoc, 
-                            GROUP_CONCAT(ctl.Mahocvien) as StudentIds
+             $sql = "SELECT lh.*, mh.Tenmonhoc, nd.Hoten as TenGiaoVien, ctgd.Magiaovien,
+                            GROUP_CONCAT(DISTINCT ctl.Mahocvien) as StudentIds
                      FROM $this->table lh
                      LEFT JOIN monhoc mh ON lh.Mamonhoc = mh.Mamonhoc
+                     LEFT JOIN chitietgiangday ctgd ON lh.Malop = ctgd.Malop
+                     LEFT JOIN nguoidung nd ON ctgd.Magiaovien = nd.Manguoidung
                      LEFT JOIN chitietlophoc ctl ON lh.Malop = ctl.Malop
                      GROUP BY lh.Malop
                      ORDER BY lh.Malop DESC";

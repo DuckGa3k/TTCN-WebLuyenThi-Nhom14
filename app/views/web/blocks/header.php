@@ -11,7 +11,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark py-3">
 
             <!-- LOGO -->
-            <a class="navbar-brand proex-logo" href="<?= _WEB_ROOT ?>/TrangChuController">
+            <a class="navbar-brand proex-logo" href="<?= _WEB_ROOT ?>/web/trangchu">
                 <i class="fas fa-graduation-cap"></i>
                 <span>ProEx</span>
             </a>
@@ -32,13 +32,13 @@
                 <ul class="navbar-nav mx-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="<?= _WEB_ROOT ?>/ttcn-webluyenthi-nhom14/web/trangchu">
+                        <a class="nav-link active" href="<?= _WEB_ROOT ?>/web/trangchu">
                             Trang chủ
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= _WEB_ROOT ?>/DeThiControll">
+                        <a class="nav-link" href="<?= _WEB_ROOT ?>/DeThiController">
                             Đề thi
                         </a>
                     </li>
@@ -67,7 +67,7 @@
                 <div class="d-flex align-items-center gap-3">
                     <?php if ($isLoggedIn): ?>
                         <!-- Hiển thị khi đã đăng nhập -->
-                       >
+                        <div class="d-flex align-items-center">
                             <div class="hocvien-badge d-flex align-items-center gap-2 bg-dark bg-opacity-25 p-1 pe-3 rounded-pill">
                                 <div class="hocvien-avatar bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px; font-size: 12px;">
                                     <?= $initials ?>
@@ -90,7 +90,6 @@
                                 Bắt đầu học
                             </a>
                         </div>
-                    </div>
                     <?php endif; ?>
                 </div>
 

@@ -90,7 +90,7 @@
                                         <span class="badge bg-info text-dark"><?= htmlspecialchars($lophoc['Tenmonhoc']) ?></span>
                                     </td>
                                     <td class="text-muted">
-                                        <span class="badge bg-secondary text-white"><?= htmlspecialchars($lophoc['Giaovien'] ?? 'Chưa phân công') ?></span>
+                                        <span class="badge bg-secondary text-white"><?= htmlspecialchars($lophoc['TenGiaoVien'] ?? 'Chưa phân công') ?></span>
                                     </td>
                                     <td>
                                         <?php 
