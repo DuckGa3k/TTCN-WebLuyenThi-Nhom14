@@ -119,7 +119,6 @@ class LamDeThiController extends Controller
     // =========================
     // LẤY THÔNG TIN ĐỀ
     // =========================
-
     $deThi =
         $this->DeThiModel
             ->layThongTinDeThi($madethi);
@@ -220,10 +219,9 @@ class LamDeThiController extends Controller
 
             'Tongdiem' => 0,
 
-            // tạm fix cứng
-            // sau login thì lấy session
 
-            'Mahocvien' => 1,
+
+           'Mahocvien' => $_SESSION['user_id'],
 
             'Madethi' => $madethi
         ];
