@@ -220,7 +220,7 @@
                     <div class="exam-right">
 
                         <a
-                            href="<?php echo _WEB_ROOT; ?>/LamDeThiController/index/<?php echo $de['Madethi']; ?>"
+                            href="<?php echo _WEB_ROOT; ?>/LamDeThiController/chuanbi/<?php echo $de['Madethi']; ?>"
                             class="btn-lam-bai">
 
                             Làm bài

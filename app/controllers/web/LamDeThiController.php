@@ -114,6 +114,72 @@ class LamDeThiController extends Controller
             $this->data
         );
     }
+    public function chuanBi($madethi = 0)
+{
+    // =========================
+    // LẤY THÔNG TIN ĐỀ
+    // =========================
+
+    $deThi =
+        $this->DeThiModel
+            ->layThongTinDeThi($madethi);
+
+    // =========================
+    // LẤY DANH SÁCH CÂU HỎI
+    // =========================
+
+    $dsCauHoi =
+        $this->DeThiModel
+            ->layDanhSachCauHoi($madethi);
+
+    $soCau = count($dsCauHoi);
+
+    // =========================
+    // VIEW
+    // =========================
+
+    $this->data['title'] = 'Chuẩn bị làm bài';
+
+    $this->data['content'] = 'lamdethi/chuanbi';
+
+    // =========================
+    // CSS
+    // =========================
+
+    $this->data['custom_css'][] = 'header';
+
+    $this->data['custom_css'][] = 'footer';
+
+    $this->data['custom_css'][] = 'lamdethi';
+
+    $this->data['custom_css'][] = 'chuanbi';
+
+    // =========================
+    // JS
+    // =========================
+
+    $this->data['custom_js'][] = 'header';
+
+    // =========================
+    // SUB CONTENT
+    // =========================
+
+    $this->data['sub_content'] = [
+
+        'deThi' => $deThi,
+
+        'soCau' => $soCau
+    ];
+
+    // =========================
+    // RENDER
+    // =========================
+
+    $this->render(
+        'layouts/client_layout',
+        $this->data
+    );
+}
     public function nopBai()
     {
         // =========================
@@ -305,17 +371,17 @@ class LamDeThiController extends Controller
 
             $tongSoY = count($cacY);
 
-$diemMoiY = 1 / $tongSoY;
+            $diemMoiY = 1 / $tongSoY;
 
-$tongDiemCau = $soYDung * $diemMoiY;
+            $tongDiemCau = $soYDung * $diemMoiY;
 
-$tongDiemRaw += $tongDiemCau;
+            $tongDiemRaw += $tongDiemCau;
 
-// đúng toàn bộ câu
-if ($soYDung == $tongSoY) {
+            // đúng toàn bộ câu
+            if ($soYDung == $tongSoY) {
 
-    $soCauDung++;
-}
+                $soCauDung++;
+            }
         }
 
 
