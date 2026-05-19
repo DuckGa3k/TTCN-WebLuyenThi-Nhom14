@@ -112,13 +112,23 @@
                 // Make sure you have installed it via Composer: composer require phpoffice/phpspreadsheet
                 // And your App.php or index.php includes Composer's autoloader: require_once 'vendor/autoload.php';
                 try {
-                    // Include the autoloader if not already done globally
-                    // require_once 'vendor/autoload.php'; 
-                    
-                    $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($tempFilePath);
+                    // Nạp autoloader của Composer để sử dụng thư viện PhpSpreadsheet
+                    if (file_exists(_DIR_ROOT . '/vendor/autoload.php')) {
+                        require_once _DIR_ROOT . '/vendor/autoload.php';
+                    }
+
+                    // Sử dụng identify để kiểm tra định dạng file thực tế trước khi load
+                    $readerType = \PhpOffice\PhpSpreadsheet\IOFactory::identify($tempFilePath);
+                    $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($readerType);
+                    $spreadsheet = $reader->load($tempFilePath);
                     $worksheet = $spreadsheet->getActiveSheet();
                     $highestRow = $worksheet->getHighestRow();
                     $highestColumn = $worksheet->getHighestColumn();
+
+                    if ($highestRow < 2) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('File Excel không có dữ liệu (trống hoặc chỉ có dòng tiêu đề).'));
+                        exit;
+                    }
 
                     // Read header row to map columns
                     $header = $worksheet->rangeToArray('A1:' . $highestColumn . '1', NULL, TRUE, FALSE)[0];
@@ -156,10 +166,12 @@
                         foreach ($header as $colIndex => $colName) {
                             $mappedName = $columnMap[$colName] ?? null;
                             if ($mappedName) {
+                                $cellValue = isset($rowData[$colIndex]) ? trim((string)$rowData[$colIndex]) : '';
+
                                 if ($mappedName === 'Tenlop') {
-                                    $classNames[] = trim($rowData[$colIndex]);
+                                    $classNames[] = $cellValue;
                                 } else {
-                                    $studentData[$mappedName] = trim($rowData[$colIndex]);
+                                    $studentData[$mappedName] = $cellValue;
                                 }
                             }
                         }

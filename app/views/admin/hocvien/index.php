@@ -13,34 +13,10 @@
     <title><?= $data['title'] ?? 'Quản lý Học viên' ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #f0f0eb; }
-        .top-bar { background: #0f1b35; color: white; padding: 0.5rem 1.5rem; border-bottom: 2px solid #c9a84c; }
-        .admin-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #c9a84c, #e8c97a); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #0f1b35; }
-        .sidebar { width: 210px; background: #1a2d56; min-height: calc(100vh - 56px); padding: 1.25rem 0; }
-        .nav-item { padding: 9px 1rem; font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
-        .nav-item:hover, .nav-item.active { background: rgba(201,168,76,0.1); color: #e8c97a; border-left: 3px solid #c9a84c; }
-        .main-content { flex: 1; padding: 2rem; }
-        .card { border: none; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .table thead { background-color: #f8f9fa; }
-        .table th { font-weight: 600; font-size: 13px; text-transform: uppercase; color: #6b7280; border-top: none; }
-        .btn-gold { background-color: #c9a84c; color: white; }
-        .btn-gold:hover { background-color: #b0913b; color: white; }
-        .badge-active { background-color: #dcfce7 !important; color: #166534 !important; padding: 5px 12px; border-radius: 6px; }
-        .badge-inactive { background-color: #fee2e2 !important; color: #991b1b !important; padding: 5px 12px; border-radius: 6px; }
-    </style>
+     <link rel="stylesheet" href="<?= _WEB_ROOT ?>/public/assets/admin/css/admin_global.css">
 </head>
 <body>
-
-<header class="top-bar d-flex justify-content-between align-items-center">
-    <div class="fw-bold text-warning">📚 PROEX ADMIN</div>
-    <div class="d-flex align-items-center gap-3">
-        <div class="admin-avatar"><?= $initials ?></div>
-        <span class="small"><?= $display_name ?></span>
-        <a href="<?= _WEB_ROOT ?>/logout" class="btn btn-outline-light btn-sm">Đăng xuất</a>
-    </div>
-</header>
-
+<?php include _DIR_ROOT . '/app/views/admin/blocks/header.php'; ?>
 <div class="d-flex">
     <nav class="sidebar">
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
@@ -142,6 +118,7 @@
         </div>
     </main>
 </div>
+<?php include _DIR_ROOT . '/app/views/admin/blocks/footer.php'; ?>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>

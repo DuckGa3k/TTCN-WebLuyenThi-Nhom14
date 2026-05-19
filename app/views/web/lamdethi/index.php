@@ -3,7 +3,7 @@ EXAM HEADER
 ========================= -->
 
 <form method="POST"
-    action="<?php echo _WEB_ROOT ?>/LamDeThiController/nopBai">
+    action="https://localhost/TTCN-WebLuyenThi-Nhom14/LamDeThiController/nopBai">
 
     <!-- MÃ ĐỀ -->
 
