@@ -9,39 +9,6 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 $display_name = htmlspecialchars($_SESSION['admin_display'] ?? 'Quản trị viên');
 $role         = $_SESSION['admin_role'] ?? 'admin';
 $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
-
-// ==================================================
-// TODO: Thay các mảng tĩnh dưới đây bằng truy vấn CSDL thực tế
-// Ví dụ: $stats = $pdo->query("SELECT COUNT(*) FROM students")->fetchColumn();
-// ==================================================
-
-$stats = [
-    ['label' => 'Học viên',          'value' => '4.821', 'change' => '▲ 12% tháng này', 'color' => 'blue',  'icon' => '👥'],
-    ['label' => 'Chuyên đề học tập', 'value' => '45',    'change' => '▲ 3 chuyên đề mới', 'color' => 'gold',  'icon' => '📋'],
-    ['label' => 'Lượt học hôm nay',  'value' => '293',   'change' => '▲ 18% hôm qua',    'color' => 'green', 'icon' => '✅'],
-    ['label' => 'Câu hỏi trong kho', 'value' => '12.450','change' => '▲ 340 câu mới',    'color' => 'red',   'icon' => '❓'],
-];
-
-$topics = [
-    ['name' => 'Hàm số và Đồ thị',            'meta' => 'Toán học · 150 câu hỏi · 1.204 lượt học', 'status' => 'active', 'label' => 'Mở'],
-    ['name' => 'Thì hiện tại hoàn thành',     'meta' => 'Tiếng Anh · 80 câu hỏi · 876 lượt học',   'status' => 'active', 'label' => 'Mở'],
-    ['name' => 'Điện xoay chiều',             'meta' => 'Vật Lý · 120 câu hỏi · nháp',             'status' => 'draft',  'label' => 'Nháp'],
-    ['name' => 'Việt Nam 1945 - 1975',        'meta' => 'Lịch Sử · 200 câu hỏi · đã đóng',         'status' => 'closed', 'label' => 'Đóng'],
-];
-
-$top_students = [
-    ['initials' => 'NL', 'name' => 'Nguyễn Lan Anh',     'info' => 'Toán THPT · 4 lượt học',   'score' => '9.8', 'color' => '#fef9c3', 'tcolor' => '#854d0e'],
-    ['initials' => 'TH', 'name' => 'Trần Hoàng Minh',    'info' => 'Tiếng Anh B1 · 2 lượt học','score' => '9.5', 'color' => '#dbeafe', 'tcolor' => '#1e40af'],
-    ['initials' => 'PD', 'name' => 'Phạm Đức Thịnh',     'info' => 'Vật Lý · 3 lượt học',      'score' => '9.2', 'color' => '#dcfce7', 'tcolor' => '#166534'],
-    ['initials' => 'VT', 'name' => 'Vũ Thị Thu Hằng',    'info' => 'Lịch Sử · 1 lượt học',     'score' => '8.9', 'color' => '#fce7f3', 'tcolor' => '#9d174d'],
-];
-
-$activities = [
-    ['dot' => 'green', 'text' => 'Học viên <strong>Nguyễn Lan Anh</strong> hoàn thành chuyên đề Hàm số — đạt <strong>9.8/10</strong>', 'time' => '2 phút trước'],
-    ['dot' => 'blue',  'text' => 'Giáo viên <strong>Lê Văn Khoa</strong> tạo mới 20 câu hỏi môn Hóa học',                          'time' => '15 phút trước'],
-    ['dot' => 'gold',  'text' => 'Chuyên đề <strong>"Tiếng Anh B1 — Giao tiếp"</strong> đã được cập nhật',                        'time' => '1 giờ trước'],
-    ['dot' => 'red',   'text' => 'Phát hiện <strong>3 học viên</strong> làm bài trùng IP — cần xem xét',                                'time' => '2 giờ trước'],
-];
 ?>
 <!DOCTYPE html>
 <html lang="vi">
