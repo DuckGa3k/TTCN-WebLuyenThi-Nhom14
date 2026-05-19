@@ -68,46 +68,6 @@ $activities = [
 
 body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
 
-/* ── TOP BAR ── */
-.top-bar {
-    background: var(--navy);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 1.5rem;
-    height: 56px;
-    border-bottom: 2px solid var(--gold);
-    position: sticky; top: 0; z-index: 100;
-}
-.top-brand { display: flex; align-items: center; gap: 10px; }
-.logo-icon {
-    width: 32px; height: 32px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
-}
-.brand-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 16px; color: var(--gold-light);
-}
-.top-right { display: flex; align-items: center; gap: 1rem; }
-.admin-badge { display: flex; align-items: center; gap: 8px; }
-.admin-avatar {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), var(--gold-light));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; color: var(--navy);
-}
-.admin-name { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 500; }
-.btn-logout {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 6px; padding: 5px 14px;
-    font-size: 12px; color: rgba(255,255,255,0.7);
-    cursor: pointer; font-family: var(--font);
-    text-decoration: none; transition: background 0.2s;
-}
-.btn-logout:hover { background: rgba(255,255,255,0.15); }
-
 /* ── LAYOUT ── */
 .dash-layout { display: flex; min-height: calc(100vh - 56px); }
 
@@ -151,7 +111,7 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
     font-family: 'Playfair Display', serif;
     font-size: 22px; color: var(--text);
 }
-.page-sub { font-size: 13px; color: var(--muted); margin-top: 3px 0 1.5rem; }
+.page-sub { font-size: 13px; color: var(--muted); margin: 3px 0 1.5rem; }
 .mb { margin-bottom: 1.5rem; }
 
 /* ── STAT CARDS ── */
@@ -268,19 +228,7 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
 <body>
 
 <!-- TOP BAR -->
-<header class="top-bar">
-    <div class="top-brand">
-        <div class="logo-icon">📚</div>
-        <span class="brand-name">Admin</span>
-    </div>
-    <div class="top-right">
-        <div class="admin-badge">
-            <div class="admin-avatar"><?= $initials ?></div>
-            <span class="admin-name"><?= $display_name ?></span>
-        </div>
-        <a href="<?= _WEB_ROOT ?>/admin/login/logout" class="btn-logout">Đăng xuất</a>
-    </div>
-</header>
+<?php include _DIR_ROOT . '/app/views/admin/blocks/header.php'; ?>
 
 <div class="dash-layout">
 
@@ -386,6 +334,9 @@ body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
 
     </main>
 </div>
+
+<!-- FOOTER -->
+<?php include _DIR_ROOT . '/app/views/admin/blocks/footer.php'; ?>
 
 </body>
 </html>
