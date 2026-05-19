@@ -1215,11 +1215,11 @@ function thongKeDoKho(){
     const cauHoiItem = document.querySelectorAll('.cau-hoi-item');
     const statDoKho = document.getElementById('stat-do-kho');
     let objDoKho = {
-        "-- Chọn độ khó --":0,
         "Nhận biết":0,
         "Thông hiểu":0,
         "Vận dụng":0,
-        "Vận dụng cao":0
+        "Vận dụng cao":0,
+        "-- Chọn độ khó --":0
     };
     if(statDoKho != null){
         //lấy chuyên đề từ câu hỏi thêm thủ công
@@ -1246,13 +1246,11 @@ function thongKeDoKho(){
             })
         }
         // console.log(objDoKho);
-        const sortedArrayDoKho = Object.entries(objDoKho).sort((a, b) => b[1] - a[1]);
-        const sortedObject = Object.fromEntries(sortedArrayDoKho);
         const tongsocau = cauHoiItem.length;
         statDoKho.innerHTML = "";
-        for(const key in sortedObject){
+        for(const key in objDoKho){
             let tendokho = key;
-            const soluong = sortedObject[tendokho];
+            const soluong = objDoKho[tendokho];
             const phantram = (soluong/tongsocau)*100;
             if(tendokho == "-- Chọn độ khó --"){
                 tendokho = "Chưa chọn độ khó";

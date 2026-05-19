@@ -6,12 +6,16 @@
         public function __construct()
         {
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
-            $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
+            $this->ma_giao_vien = $_SESSION['ma_giao_vien']??null;
         }
         public function index(){
             $this->data['content'] = "hosocanhan/index";
             $this->data['title'] = "Hồ sơ cá nhân";
-
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['sub_content']['thong_tin_giao_vien'] = $this->NguoiDungModel->layGiaoVienTheoMa($this->ma_giao_vien);
             $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);

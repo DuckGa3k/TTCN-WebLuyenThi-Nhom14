@@ -15,12 +15,17 @@
             $this->MonHocModel = $this->model("giaovien", "MonHocModel");
             $this->ChuyenDeModel = $this->model("giaovien", "ChuyenDeModel");
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
-            $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
+            $this->ma_giao_vien = $_SESSION['ma_giao_vien']??null;
         }
         public function index(){
             // print_r($this->CauHoiModel);
             $this->data['content'] = "cauhoi/index";
             $this->data['title'] = "Ngân hàng câu hỏi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             //thư viện MathJax
             $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
             //thư viện Quill.js tạo vùng nhập văn bản
@@ -115,6 +120,11 @@
         public function taocauhoi(){
             $this->data['content'] = "cauhoi/taocauhoi";
             $this->data['title'] = "Tạo câu hỏi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['special_link'][0] = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
@@ -240,6 +250,11 @@
         public function suacauhoi($ma_cau_hoi){
             $this->data['content'] = "cauhoi/suacauhoi";
             $this->data['title'] = "Sửa câu hỏi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
@@ -410,6 +425,11 @@
         public function taobansaocauhoi($ma_cau_hoi){
             $this->data['content'] = "cauhoi/taobansao";
             $this->data['title'] = "Tạo bản sao câu hỏi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['special_link'][0] = '<script id="MathJax-scrsipt" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
@@ -427,7 +447,7 @@
             $this->data['sub_content']['dsChuyenDe'] = $this->ChuyenDeModel->layDSChuyenDeCungMonHoc();
             $this->render("layouts/giaovien_layout", $this->data);
         }
-        function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
+        private function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
             // Cấu hình thư mục lưu trữ
             $targetDir = "public/uploads/giaovien/images/cauhoi/";
             if($target === "loigiai")

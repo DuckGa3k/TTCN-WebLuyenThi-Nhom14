@@ -1,3 +1,12 @@
+<?php 
+    if(!isset($da_dang_nhap)){
+        exit;
+    }
+    if($da_dang_nhap === false){
+        echo "<p class='mt-2 fs-3 fw-bold text-center'>Thầy/Cô cần đăng nhập để sử dụng chức năng</p>"; 
+        exit;
+    }
+?>
 <div class="row m-2 g-3">
     <?php 
         if(!isset($dsLopHoc)){

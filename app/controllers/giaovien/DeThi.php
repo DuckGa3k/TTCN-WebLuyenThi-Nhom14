@@ -19,12 +19,17 @@
             $this->MonHocModel = $this->model("giaovien", "MonHocModel");
             $this->ChuyenDeModel = $this->model("giaovien", "ChuyenDeModel");
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
-            $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
+            $this->ma_giao_vien = $_SESSION['ma_giao_vien']??null;
         }
         public function index(){
             // print_r($this->CauHoiModel);
             $this->data['content'] = "dethi/index";
             $this->data['title'] = "Danh sách đề thi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['custom_css'][0] = 'pagination';
             $this->data['custom_js'][0] = 'pagination';
             $this->data['custom_css'][1] = 'dethi';
@@ -80,6 +85,11 @@
         public function taodethi(){
             $this->data['content'] = "dethi/taodethi";
             $this->data['title'] = "Tạo đề thi";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['special_link'][0] = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>';
             $this->data['css_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css";
             $this->data['js_cdn'][0] = "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js";
@@ -251,7 +261,11 @@
                 $response['errorsCauHoi'] = $errorsCauHoi;
                 if(empty(array_filter($errorsCauHoi))){
                     //thêm đề thi
-                    
+                    $validDeThi["ma_giao_vien"] = $this->ma_giao_vien;
+                    if($this->DeThiModel->themDeThi($validDeThi)){
+
+                    }
+
                     //thêm đề thi câu hỏi
 
                     //thêm đề thi câu hỏi lựa chọn

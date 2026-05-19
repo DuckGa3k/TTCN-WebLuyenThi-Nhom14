@@ -1,4 +1,13 @@
 <!-- <?php print_r($pagination_info??""); ?> -->
+ <?php 
+    if(!isset($da_dang_nhap)){
+        exit;
+    }
+    if($da_dang_nhap === false){
+        echo "<p class='mt-2 fs-3 fw-bold text-center'>Thầy/Cô cần đăng nhập để sử dụng chức năng</p>"; 
+        exit;
+    }
+?>
 <?php 
 //   echo "<pre>"; print_r($_GET); echo "</pre>";
   if(!isset($dsDeThi)){ 

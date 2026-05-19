@@ -12,11 +12,16 @@
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
             $this->ChiTietGiangDayModel = $this->model("giaovien","ChiTietGiangDayModel");
             $this->ChiTietLopHocModel = $this->model("giaovien","ChiTietLopHocModel");
-            $this->ma_giao_vien = $_SESSION['ma_giao_vien'];
+            $this->ma_giao_vien = $_SESSION['ma_giao_vien']??null;
         }
         public function index(){
             $this->data['content'] = "lophoc/index";
             $this->data['title'] = "Lớp học";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $dsLopHoc = $this->ChiTietGiangDayModel->layChiTietGiangDayTheoMaGiaoVien($this->ma_giao_vien);
             for($i = 0; $i < count($dsLopHoc); $i++){
                  $dsLopHoc[$i]['Sohocvien'] = $this->ChiTietLopHocModel->laySoHocVienTheoMaLop($dsLopHoc[$i]['Malop']);
@@ -28,6 +33,11 @@
         public function chitietlop($ma_lop){
             $this->data['content'] = "lophoc/chitietlop";
             $this->data['title'] = "Lớp học";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['custom_css'][0] = 'pagination';
             $this->data['custom_js'][0] = 'pagination';
             $this->data['custom_css'][1] = 'chitietlophoc';
@@ -60,5 +70,4 @@
             $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->render("layouts/giaovien_layout", $this->data);
         }
-        
     }

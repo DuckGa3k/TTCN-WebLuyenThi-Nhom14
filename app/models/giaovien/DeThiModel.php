@@ -84,6 +84,7 @@
             return $this->data;
         }
         public function themDeThi($data){
-            $sql = "INSERT INTO Tendethi, Dokho, ";
+            $sql = "INSERT INTO {$this->table}(Tendethi, Dokho, Thoigianlam, Thoigianbatdau, Thoigianketthuc, Ngaytao, Trangthai, Magiaovien, Mamonhoc) 
+            VALUES(:ten_de_thi, :do_kho, :thoi_gian_lam, :thoi_gian_bat_dau, :thoi_gian_ket_thuc, :ngay_tao, :trang_thai, :ma_giao_vien, :ma_mon_hoc);";
         }
     }
