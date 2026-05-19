@@ -157,6 +157,7 @@
                 $dataToInsertCauHoi['ma_chuyen_de'] = $validData['chuyen_de'];
                 $dataToInsertCauHoi['ma_giao_vien'] = $this->ma_giao_vien;
                 $result = $this->CauHoiModel->themCauHoi($dataToInsertCauHoi);
+                
                 // Thêm các lựa chọn và hình ảnh(nếu có) sau khi thêm câu hỏi thành công
                 if($result['success'] && isset($result['ma_cau_hoi'])){
                     //Thêm lựa chọn
@@ -173,7 +174,8 @@
                             return;
                         }
                     }
-                    //Thêm hình ảnh câu hỏi
+                    //Thêm hình ảnh câu hỏi, trong tạo bản sao câu hỏi, nếu ko nhận được ảnh từ post 
+                    //chứng tỏ giáo viên hoặc là xóa ảnh gốc, hoặc là muốn giữ nguyên ảnh từ câu hỏi gốc
                     if(isset($validData['anh_cau_hoi'])){
                         $path_to_anh_cau_hoi = $this->uploadImage($validData['anh_cau_hoi'], $ma_cau_hoi, 'cauhoi');
                         if($path_to_anh_cau_hoi == null){
@@ -185,6 +187,18 @@
                             $response['message'] = 'Có lỗi thêm hình ảnh câu hỏi cho câu hỏi có mã {$ma_cau_hoi}';
                             echo json_encode($response); 
                             return;
+                        }
+                    }else{
+                        if(isset($_POST['remove-anh-cau-hoi'])){
+                            $co_xoa_anh_cau_hoi_goc = $_POST['remove-anh-cau-hoi'] == "1" ? true:false;
+                            //nếu xóa ảnh gốc thì ko cần làm gì vì ko có post ảnh câu hỏi nên giá trị trong csdl là null rồi
+                            if($co_xoa_anh_cau_hoi_goc == false){ 
+                                $path_to_anh_cau_hoi_moi = $this->duplicatePhysicalFile($ma_cau_hoi, $_POST['ma-cau-hoi'], "cauhoi");
+                                $response['validData']['anh_cau_hoi_moi'] = $path_to_anh_cau_hoi_moi;
+                                if($path_to_anh_cau_hoi_moi['status'] == true){
+                                    $this->CauHoiModel->capNhatCauHoi(["Hinhanh"=>$path_to_anh_cau_hoi_moi['new_path']], $ma_cau_hoi);
+                                }
+                            }
                         }
                     }
                     //Thêm hình ảnh lời giải
@@ -199,6 +213,18 @@
                             $response['message'] = 'Có lỗi khi thêm hình ảnh lời giải cho câu hỏi có mã {$ma_cau_hoi}';
                             echo json_encode($response); 
                             return;
+                        }
+                    }else{
+                        if(isset($_POST['remove-anh-loi-giai'])){
+                            $co_xoa_anh_loi_giai_goc = $_POST['remove-anh-loi-giai'] == "1" ? true:false;
+                            //nếu xóa ảnh gốc thì ko cần làm gì vì ko có post ảnh lời giải nên lệnh insert ko có HinhanhLoigiai
+                            if($co_xoa_anh_loi_giai_goc == false){ 
+                                $path_to_anh_loi_giai_moi = $this->duplicatePhysicalFile($ma_cau_hoi, $_POST['ma-cau-hoi'], "loigiai");
+                                $response['validData']['anh_loi_giai_moi'] = $path_to_anh_loi_giai_moi;
+                                if($path_to_anh_loi_giai_moi['status'] == true){
+                                    $this->CauHoiModel->capNhatCauHoi(["HinhanhLoigiai"=>$path_to_anh_loi_giai_moi['new_path']], $ma_cau_hoi);
+                                }
+                            }
                         }
                     }
                     $response['status'] = true;
@@ -685,5 +711,40 @@
             if (file_exists($fullPath)) {
                 unlink($fullPath);
             }
+        }
+        // Sao chép ảnh gốc khi tạo bản sao câu hỏi, kết quả nếu tạo thành công là đường dẫn tới ảnh mới
+        private function duplicatePhysicalFile($new_ma_cau_hoi, $old_ma_cau_hoi, $target = "cauhoi"){
+            if($old_ma_cau_hoi == null){
+                return ["message"=>"Mã câu hỏi không hợp lệ", "status"=>false];
+            }
+            $old_path = $this->CauHoiModel->layDuongDanAnhCauHoiTheoMa($old_ma_cau_hoi); //chứa đường dẫn tới ảnh gốc
+            if($target == "loigiai")
+                $old_path = $this->CauHoiModel->layDuongDanAnhLoiGiaiTheoMa($old_ma_cau_hoi); 
+            
+            if(is_null($old_path) || $old_path === false){
+                return ["message"=>"Không tìm thấy câu hỏi gốc hoặc câu hỏi gốc không có ảnh", "status"=>false];
+            }
+
+            // Cấu hình thư mục lưu trữ
+            $targetDir = "public/uploads/giaovien/images/cauhoi/";
+            if($target === "loigiai")
+                $targetDir = "public/uploads/giaovien/images/loigiai/";
+            // Tạo thư mục nếu chưa tồn tại
+            if (!is_dir($targetDir)) {
+                mkdir($targetDir, 0755, true);
+            }
+
+            $old_image_full_path = _DIR_ROOT . "/" . $old_path;
+            if(file_exists($old_image_full_path)){
+                // return "Tìm thấy ảnh gốc tại " . $old_file;
+                $old_image_extension = pathinfo($old_image_full_path, PATHINFO_EXTENSION); //lấy phần mở rộng
+                $new_image_name = 'q_' . $new_ma_cau_hoi . "_" . uniqid() . '.' . $old_image_extension; // Tạo tên duy nhất
+                if($target === "loigiai")
+                    $new_image_name = "ans_" . $new_ma_cau_hoi . "_" . uniqid() . "." . $old_image_extension;
+                if (copy($old_image_full_path, $targetDir . $new_image_name)) { //lệnh sao chép 
+                    return ["new_path"=>$targetDir . $new_image_name, "status"=>true];
+                }
+            }
+            return ["message"=>"Không tìm thấy ảnh gốc", "status"=>false];
         }
     }
