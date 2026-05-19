@@ -44,7 +44,7 @@ EXAM HEADER
                         <span>
                             <i class="fas fa-clock"></i>
 
-                            <?php echo $deThi['Thoigianlam']; ?> phút
+                            <?php echo $deThi['Thoigianlam'] ?? 0; ?> phút
                         </span>
 
                         <span>
@@ -72,7 +72,7 @@ EXAM HEADER
                     <input
                         type="hidden"
                         id="thoiGianLam"
-                        value="<?php echo $deThi['Thoigianlam'] * 60; ?>">
+                        value="<?php echo ($deThi['Thoigianlam'] ?? 0) * 60; ?>">
                 </div>
 
             </div>

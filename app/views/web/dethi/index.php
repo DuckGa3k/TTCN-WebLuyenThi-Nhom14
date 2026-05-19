@@ -155,7 +155,7 @@
                             </span>
 
                             <span class="difficulty-badge">
-                                <?= $de['Dokho'] ?>
+                                <?= $de['Dokho']?>
                             </span>
 
                             <span class="status-badge <?= $de['Trangthai'] == 'Đã phát hành' ? 'published' : 'draft' ?>">
@@ -191,7 +191,7 @@
                             <span>
                                 <i class="fas fa-clock"></i>
 
-                                <?= $de['Thoigianlam'] ?> phút
+                                <?= $de['Thoigianlam'] ?? 0 ?> phút
                             </span>
 
                             <span>
