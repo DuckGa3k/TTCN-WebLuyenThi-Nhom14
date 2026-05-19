@@ -2,6 +2,8 @@
     require_once(_DIR_ROOT . '/vendor/autoload.php');
     class DeThi extends Controller{
         private $DeThiModel;
+        private $DeThiCauHoiModel;
+        private $DeThiCauHoiLuaChonModel;
         private $CauHoiModel; 
         private $LopHocModel;
         private $LuaChonModel;
@@ -14,6 +16,8 @@
         public function __construct()
         {
             $this->DeThiModel = $this->model("giaovien", "DeThiModel");
+            $this->DeThiCauHoiModel = $this->model("giaovien", "DeThiCauHoiModel");
+            $this->DeThiCauHoiLuaChonModel = $this->model("giaovien", "DeThiCauHoiLuaChonModel");
             $this->CauHoiModel = $this->model("giaovien", "CauHoiModel");
             $this->LopHocModel = $this->model("giaovien", "LopHocModel");
             $this->LuaChonModel = $this->model("giaovien", "LuaChonModel");
@@ -222,6 +226,7 @@
             $validatorDeThi = $this->validTTDeThi($_POST, false);
             $response['status'] = false;
             $validDeThi = $validatorDeThi['validData'];
+            $validDeThi["ma_giao_vien"] = $this->ma_giao_vien;
             $errorsDeThi = $validatorDeThi['errors'];
             $response['validDeThi'] = $validDeThi;
             $response['errorsDeThi'] = $errorsDeThi;
@@ -235,7 +240,9 @@
                 }
                 $validCauHoi = [];
                 $errorsCauHoi = [];
+                //Kiểm tra từng câu hỏi trong đề thi
                 foreach($cau_hoi_de_thi as $temp_question_id=>$cau_hoi){
+                    //Kiểm tra điểm số với câu được thêm từ ngân hàng câu hỏi
                     if(isset($cau_hoi['ma-cau-hoi'])){
                         $validCauHoi[$temp_question_id]['ma_cau_hoi'] = $cau_hoi['ma-cau-hoi'];
                         if(!isset($cau_hoi['diem'])){
@@ -247,35 +254,125 @@
                         }else{
                             $validCauHoi[$temp_question_id]['so_diem'] = $cau_hoi['diem'];
                         }
-                    }else{
+                    }else{ 
                         $validatorCauHoi = $this->validCauHoi($cau_hoi, $temp_question_id);
                         $errorsCauHoi[$temp_question_id] = $validatorCauHoi['errors'];
                         $validCauHoi[$temp_question_id] = $validatorCauHoi['validData'];
-                        if(isset($validCauHoi[$temp_question_id]['anh_cau_hoi'])){
-                            $validCauHoi[$temp_question_id]['anh_cau_hoi'] = $this->uploadImage($validCauHoi[$temp_question_id]['anh_cau_hoi'], 1, 'cauhoi');
-                        }
-                        if(isset($validCauHoi[$temp_question_id]['anh_loi_giai'])){
-                            $validCauHoi[$temp_question_id]['anh_loi_giai'] = $this->uploadImage($validCauHoi[$temp_question_id]['anh_loi_giai'], 1, 'loigiai');
-                        }
                     }
                 }
                 $response['validCauHoi'] = $validCauHoi;
                 $response['errorsCauHoi'] = $errorsCauHoi;
                 if(empty(array_filter($errorsCauHoi))){
                     //thêm đề thi
-                    $validDeThi["ma_giao_vien"] = $this->ma_giao_vien;
-                    if($this->DeThiModel->themDeThi($validDeThi)){
-
+                    $result = $this->DeThiModel->themDeThi($validDeThi);
+                    if($result['status'] === false){
+                        $response['message'] = "Có lỗi khi thêm đề thi";
+                        echo json_encode($response);
+                        exit;
                     }
+                    $ma_de_thi = $result['ma_de_thi'];
 
                     //thêm đề thi câu hỏi
-
-                    //thêm đề thi câu hỏi lựa chọn
-
-                    //thêm ảnh câu hỏi, lời giải
-
+                    $thu_tu_cau = 0;
+                    foreach($validCauHoi as $temp_question_id=>$cau_hoi){
+                        //câu chọn từ ngân hàng câu hỏi
+                        if(isset($cau_hoi['ma_cau_hoi'])){
+                        //lấy câu hỏi gốc, thêm đề thi câu hỏi, lấy lựa chọn gốc, thêm đề thi câu hỏi lựa chọn, nhân bản và cập nhật ảnh câu hỏi, lời giải
+                            $cau_hoi_goc = $this->CauHoiModel->layChiTietCauHoi($cau_hoi['ma_cau_hoi']);
+                            if($cau_hoi_goc !== false){
+                                $dataToInsertCauHoi['noi_dung_cau_hoi'] = $cau_hoi_goc['Noidung'];
+                                $dataToInsertCauHoi['do_kho'] = $cau_hoi_goc['Dokho'];
+                                $dataToInsertCauHoi['dang_cau_hoi'] = $cau_hoi_goc['Dangcauhoi'];
+                                $dataToInsertCauHoi['thu_tu_cau'] = $thu_tu_cau;
+                                $dataToInsertCauHoi['so_diem'] = $cau_hoi['so_diem'];
+                                $dataToInsertCauHoi['loi_giai'] = $cau_hoi_goc['Loigiai'];
+                                $dataToInsertCauHoi['ma_cau_hoi'] = $cau_hoi_goc['Macauhoi'];
+                                $dataToInsertCauHoi['ma_chuyen_de'] = $cau_hoi_goc['Machuyende'];
+                                $dataToInsertCauHoi['ma_de_thi'] = $ma_de_thi;
+                                $path_to_anh_cau_hoi_goc = $cau_hoi_goc['Hinhanh'];
+                                $path_to_anh_loi_giai_goc = $cau_hoi_goc['HinhanhLoigiai'];
+                                $resultThemDeThiCauHoi = $this->DeThiCauHoiModel->themDeThiCauHoi($dataToInsertCauHoi);
+                                if($resultThemDeThiCauHoi['success']){
+                                    $madethi_cauhoi = $resultThemDeThiCauHoi['madethi_cauhoi'];
+                                    if($path_to_anh_cau_hoi_goc != null){
+                                        $path_to_anh_loi_giai_cau_hoi = $this->duplicatePhysicalFile($madethi_cauhoi, $path_to_anh_cau_hoi_goc, 'cauhoi');
+                                        if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhAnh"=>$path_to_anh_loi_giai_cau_hoi], $madethi_cauhoi)){
+                                            $response['errorsLuuDuLieu'][$temp_question_id]["anh_cau_hoi"] = 'Có lỗi khi lưu ảnh câu hỏi đề thi câu hỏi có id là {$temp_question_id}';
+                                        }
+                                    }
+                                    if($path_to_anh_loi_giai_goc != null){
+                                         $path_to_new_anh_loi_giai = $this->duplicatePhysicalFile($madethi_cauhoi, $path_to_anh_loi_giai_goc, 'loigiai');
+                                         if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhanhLoigiai"=>$path_to_new_anh_loi_giai], $madethi_cauhoi)){
+                                            $response['errorsLuuDuLieu'][$temp_question_id]["anh_loi_giai"] = 'Có lỗi khi lưu ảnh lời giải đề thi câu hỏi có id là {$temp_question_id}';
+                                        }
+                                    }
+                                    $lua_chon_cau_hoi_goc = $this->LuaChonModel->layLuaChonTheoMaCauHoi($cau_hoi_goc['Macauhoi']);
+                                    $thu_tu = 0;
+                                    foreach($lua_chon_cau_hoi_goc as $lua_chon){
+                                        $dataToInsertLuaChon['madethi_cau_hoi'] = $madethi_cauhoi;
+                                        $dataToInsertLuaChon['noi_dung'] = $lua_chon['Noidung'];
+                                        $dataToInsertLuaChon['la_dap_an_dung'] = $lua_chon['Ladapandung'];
+                                        $dataToInsertLuaChon['thu_tu'] = $thu_tu++;
+                                        if(!$this->DeThiCauHoiLuaChonModel->themDeThiCauHoiLuaChon($dataToInsertLuaChon)){
+                                            $response['errorsLuuDuLieu'][$temp_question_id]["lua_chon"] = 'Có lỗi khi lưu lựa chọn cho đề thi câu hỏi có id là {$temp_question_id}';
+                                        }
+                                    }
+                                }
+                            }
+                        }else{ //câu thêm thủ công, thực hiện tương tự thêm câu hỏi
+                            $dataToInsertCauHoi['noi_dung_cau_hoi'] = $cau_hoi['noi_dung_cau_hoi'];
+                            $dataToInsertCauHoi['do_kho'] = $cau_hoi['do_kho'];
+                            $dataToInsertCauHoi['dang_cau_hoi'] = $cau_hoi['dang_cau_hoi'];
+                            $dataToInsertCauHoi['thu_tu_cau'] = $thu_tu_cau;
+                            $dataToInsertCauHoi['so_diem'] = $cau_hoi['so_diem'];
+                            $dataToInsertCauHoi['loi_giai'] = $cau_hoi['loi_giai'];
+                            $dataToInsertCauHoi['ma_cau_hoi'] = null;
+                            $dataToInsertCauHoi['ma_chuyen_de'] = $cau_hoi['chuyen_de'];
+                            $dataToInsertCauHoi['ma_de_thi'] = $ma_de_thi;
+                            $resultThemDeThiCauHoi = $this->DeThiCauHoiModel->themDeThiCauHoi($dataToInsertCauHoi);
+                            if($resultThemDeThiCauHoi['success']){
+                                $madethi_cauhoi = $resultThemDeThiCauHoi['madethi_cauhoi'];
+                                $dataToInsertLuaChon['madethi_cauhoi'] = $madethi_cauhoi;
+                                 //thêm đề thi câu hỏi lựa chọn
+                                foreach($cau_hoi['lua_chon'] as $lua_chon){
+                                    $dataToInsertLuaChon['madethi_cau_hoi'] = $madethi_cauhoi;
+                                    $dataToInsertLuaChon['noi_dung'] = $lua_chon['Noidung'];
+                                    $dataToInsertLuaChon['la_dap_an_dung'] = $lua_chon['Ladapandung'];
+                                    $dataToInsertLuaChon['thu_tu'] = $lua_chon['Thutu'];
+                                    if(!$this->DeThiCauHoiLuaChonModel->themDeThiCauHoiLuaChon($dataToInsertLuaChon)){
+                                        $response['errorsLuuDuLieu'][$temp_question_id]["lua_chon"] = 'Có lỗi khi lưu lựa chọn cho đề thi câu hỏi có id là {$temp_question_id}';
+                                    }
+                                }
+                                //thêm ảnh câu hỏi, lời giải
+                                if(isset($cau_hoi['anh_cau_hoi'])){
+                                    $path_to_anh_de_thi_cau_hoi = $this->uploadImage($cau_hoi['anh_cau_hoi'], $madethi_cauhoi, 'cauhoi');
+                                    if($path_to_anh_de_thi_cau_hoi == null){
+                                        $response['errorsLuuDuLieu'][$temp_question_id]["anh_cau_hoi"] = 'Có lỗi khi lưu ảnh câu hỏi đề thi câu hỏi có id là {$temp_question_id}';
+                                    }else{
+                                        if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhAnh"=>$path_to_anh_de_thi_cau_hoi], $madethi_cauhoi)){
+                                            $response['errorsLuuDuLieu'][$temp_question_id]["anh_cau_hoi"] = 'Có lỗi khi lưu ảnh câu hỏi đề thi câu hỏi có id là {$temp_question_id}';
+                                        }
+                                    }
+                                }
+                                if(isset($cau_hoi['anh_loi_giai'])){
+                                    $path_to_anh_loi_giai_cau_hoi = $this->uploadImage($cau_hoi['anh_loi_giai'], $madethi_cauhoi, 'loigiai');
+                                    $response['test'] = $path_to_anh_loi_giai_cau_hoi;
+                                    if($path_to_anh_loi_giai_cau_hoi == null){
+                                        $response['errorsLuuDuLieu'][$temp_question_id]["anh_loi_giai"] = 'Có lỗi khi lưu ảnh lời giải đề thi câu hỏi có id là {$temp_question_id}';
+                                    }else{
+                                        if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhanhLoigiai"=>$path_to_anh_loi_giai_cau_hoi], $madethi_cauhoi)){
+                                            $response['errorsLuuDuLieu'][$temp_question_id]["anh_loi_giai"] = 'Có lỗi khi lưu ảnh lời giải đề thi câu hỏi có id là {$temp_question_id}';
+                                        }
+                                    }
+                                }
+                            }else{
+                                $response['errorsLuuDuLieu'][$temp_question_id]["dethi_cauhoi"] = 'Có lỗi khi lưu đề thi câu hỏi có id là {$temp_question_id}';
+                            }
+                        }
+                        $thu_tu_cau++;
+                    }
                     $response['status'] = true;
-                    $response['message'] = "Dữ liệu hợp lệ";
+                    $response['message'] = "Tạo đề thi thành công";
                 }else{
                     $response['message'] = "Dữ liệu câu hỏi không hợp lệ, thầy/cô hãy kiểm tra lại";
                 }
@@ -285,7 +382,7 @@
             echo json_encode($response);
         }
         // Valid các thông tin chung của đề thi
-        public function validTTDeThi($postData, $isUpdate){
+        private function validTTDeThi($postData, $isUpdate){
             $errors = [];
             $validData = [];
             // Tên đề thi 
@@ -346,6 +443,8 @@
                 }
             }
             // Thời hạn bắt đầu và Thời hạn kết thúc (Định dạng Datetime)
+            $validData['thoi_han_bat_dau'] = null;
+            $validData['thoi_han_ket_thuc'] = null;
             $thoi_han_bat_dau = isset($postData['thoi-han-bat-dau']) ? trim($postData['thoi-han-bat-dau']) : '';
             $thoi_han_ket_thuc = isset($postData['thoi-han-ket-thuc']) ? trim($postData['thoi-han-ket-thuc']) : '';
             $tg_bat_dau_hop_le = false;
@@ -383,14 +482,11 @@
                     }
                 }
             }
-            //  Mô tả đề thi (Không bắt buộc)
-            $moTa = isset($postData['mo-ta']) ? trim($postData['mo-ta']) : '';
-            $validData['mo_ta'] = htmlspecialchars($moTa);
 
             return ['errors' => $errors,'validData' => $validData];
         }
         // Valid các câu hỏi nhập thủ công, tái sử dụng bên CauHoi
-        public function validCauHoi($postData, $questionID){
+        private function validCauHoi($postData, $questionID){
             $errors = [];
             $validData = [];
 
@@ -633,7 +729,8 @@
             }
             return ['errors'=>$errors, 'validData'=>$validData];
         }
-        function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
+        // Tọa ảnh mới trong ổ cứng và trả về đường dẫn mới
+        private function uploadImage($fileData, $ma_cau_hoi, $target = "cauhoi") {
             // Cấu hình thư mục lưu trữ
             $targetDir = "public/uploads/giaovien/images/dethi_cauhoi/";
             if($target === "loigiai")
@@ -652,13 +749,36 @@
             if($target === "loigiai")
                 $newFileName = "ans_e_" . $ma_cau_hoi . "_" . uniqid() . "." . $fileExtension;
             // Đường dẫn đầy đủ để di chuyển tệp đến
-            return $targetFilePath = $targetDir . $newFileName;
+            $targetFilePath = $targetDir . $newFileName;
 
-            // // 5. Di chuyển tệp từ thư mục tạm (tmp_name) sang thư mục uploads
-            // if (move_uploaded_file($fileData['tmp_name'], $targetFilePath)) {
-            //     return $targetFilePath; // Thành công, trả về tên file để lưu vào Database
-            // }
+            // Di chuyển tệp từ thư mục tạm (tmp_name) sang thư mục uploads
+            if (move_uploaded_file($fileData['tmp_name'], $targetFilePath)) {
+                return $targetFilePath; // Thành công, trả về tên file để lưu vào Database
+            }
+            return null; // Thất bại
+        }
+        //Tạo bản sao ảnh câu hỏi,ảnh lời giải cho đề thi câi hỏi
+        private function duplicatePhysicalFile($new_ma_cau_hoi, $old_path, $target = "cauhoi"){
+            // Cấu hình thư mục lưu trữ
+            $targetDir = "public/uploads/giaovien/images/dethi_cauhoi/";
+            if($target === "loigiai")
+                $targetDir = "public/uploads/giaovien/images/dethi_loigiai/";
+            // Tạo thư mục nếu chưa tồn tại
+            if (!is_dir($targetDir)) {
+                mkdir($targetDir, 0755, true);
+            }
 
-            // return null; // Thất bại
+            $old_image_full_path = _DIR_ROOT . "/" . $old_path;
+            if(file_exists($old_image_full_path)){
+                // return "Tìm thấy ảnh gốc tại " . $old_file;
+                $old_image_extension = pathinfo($old_image_full_path, PATHINFO_EXTENSION); //lấy phần mở rộng
+                $new_image_name = 'q_e_' . $new_ma_cau_hoi . "_" . uniqid() . '.' . $old_image_extension; // Tạo tên duy nhất
+                if($target === "loigiai")
+                    $new_image_name = "ans_e_" . $new_ma_cau_hoi . "_" . uniqid() . "." . $old_image_extension;
+                if (copy($old_image_full_path, $targetDir . $new_image_name)) { //lệnh sao chép 
+                    return $targetDir . $new_image_name;
+                }
+            }
+            return false;
         }
     }

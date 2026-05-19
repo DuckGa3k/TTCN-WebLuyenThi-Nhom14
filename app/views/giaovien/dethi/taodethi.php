@@ -83,10 +83,6 @@
                             </div>
                         </div>
                         <!-- Trạng thái (mặc định là bản nháp) và giáo viên biên soạn (mặc định là giáo viên đang đăng nhập) -->
-                        <div class="mb-3">
-                            <label class="form-label">Mô tả đề thi</label>
-                            <textarea name="mo-ta" class="form-control" rows="3"></textarea>
-                        </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="form-label text-muted">Tác giả: <?php if(isset($ten_giao_vien)) echo $ten_giao_vien; ?> (Chỉ đọc)</label>
