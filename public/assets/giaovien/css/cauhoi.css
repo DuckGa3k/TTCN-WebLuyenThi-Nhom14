@@ -7,16 +7,16 @@
 #table-cau-hoi{
     width: 95%;
 }
-#list-hoc-vien{
+#list-cau-hoi{
     width: 95%;
 }
 @media screen and (min-width: 576px) {
-    #list-hoc-vien{
+    #list-cau-hoi{
         width: 85%;
     }
 }
 @media screen and (min-width: 768px) {
-    #list-hoc-vien{
+    #list-cau-hoi{
         width: 75%;
     }
 }

@@ -116,9 +116,8 @@ $this->data['sub_content']['thoiGianConLai'] =
         );
         
     }
-    public function nopBai()
+   public function nopBai()
 {
-
     // =========================
     // LẤY DỮ LIỆU FORM
     // =========================
@@ -132,8 +131,9 @@ $this->data['sub_content']['thoiGianConLai'] =
     $madethi = $_POST['madethi'] ?? 0;
 
     $thoiGianBatDau =
-    $_SESSION['thoigian_batdau_' . $madethi]
-    ?? time();
+        $_SESSION['thoigian_batdau_' . $madethi]
+        ?? time();
+
 
     // =========================
     // TẠO LỊCH SỬ LÀM ĐỀ
@@ -142,9 +142,9 @@ $this->data['sub_content']['thoiGianConLai'] =
     $dataLichSu = [
 
         'Thoigianbatdau' => date(
-    'Y-m-d H:i:s',
-    $thoiGianBatDau
-),
+            'Y-m-d H:i:s',
+            $thoiGianBatDau
+        ),
 
         'Thoigiannop' => date('Y-m-d H:i:s'),
 
@@ -183,10 +183,11 @@ $this->data['sub_content']['thoiGianConLai'] =
 
         $tongSoCau++;
 
-        // lấy đáp án
         $luaChon =
             $this->lamDeThiModel
                 ->layLuaChonTheoId($madapan);
+
+        $coTraLoiDung = 0;
 
         // đúng
         if ($luaChon['Ladapandung'] == 1) {
@@ -194,25 +195,32 @@ $this->data['sub_content']['thoiGianConLai'] =
             $tongDiemRaw++;
 
             $soCauDung++;
+
+            $coTraLoiDung = 1;
         }
 
-        // lưu chi tiết
-        $this->lamDeThiModel->themChiTietLamDe([
+        // lưu câu trả lời
+        $this->lamDeThiModel->themCauTraLoiHocVien([
+
+         'Mahocvien' => 1,
 
             'Malichsulamde' => $malichsulamde,
+
+            'Madethi_cauhoi' => $madethicauhoi,
 
             'Madethi_cauhoi_luachon' => $madapan,
 
             'Traloinhandinh' => null,
 
-            'Traloidiendapan' => null
+            'Traloidiendapan' => null,
+
+            'Cotraloidung' => $coTraLoiDung
         ]);
     }
 
 
     // =====================================================
-    // NHẬN ĐỊNH ĐÚNG / SAI
-    // Mỗi ý = 1 câu nhỏ
+    // NHẬN ĐỊNH
     // =====================================================
 
     foreach ($nhanDinh as $madapan => $traloi) {
@@ -245,24 +253,35 @@ $this->data['sub_content']['thoiGianConLai'] =
             $dung = true;
         }
 
+        $coTraLoiDung = 0;
+
         // cộng điểm
         if ($dung) {
 
             $tongDiemRaw++;
 
             $soCauDung++;
+
+            $coTraLoiDung = 1;
         }
 
-        // lưu chi tiết
-        $this->lamDeThiModel->themChiTietLamDe([
+        // lưu câu trả lời
+        $this->lamDeThiModel->themCauTraLoiHocVien([
+
+         'Mahocvien' => 1,
 
             'Malichsulamde' => $malichsulamde,
+
+            'Madethi_cauhoi' =>
+                $luaChon['Madethi_cauhoi'],
 
             'Madethi_cauhoi_luachon' => $madapan,
 
             'Traloinhandinh' => $traloi,
 
-            'Traloidiendapan' => null
+            'Traloidiendapan' => null,
+
+            'Cotraloidung' => $coTraLoiDung
         ]);
     }
 
@@ -280,11 +299,15 @@ $this->data['sub_content']['thoiGianConLai'] =
                 ->layDapAnDien($madethicauhoi);
 
         // chuẩn hóa đáp án
-        $traloiUser = strtolower(trim((string)$traloi));
+        $traloiUser =
+            strtolower(trim((string)$traloi));
 
-        $traloiDung = strtolower(
-            trim((string)$dapAnDung['Noidung'])
-        );
+        $traloiDung =
+            strtolower(
+                trim((string)$dapAnDung['Noidung'])
+            );
+
+        $coTraLoiDung = 0;
 
         // đúng
         if ($traloiUser == $traloiDung) {
@@ -292,19 +315,27 @@ $this->data['sub_content']['thoiGianConLai'] =
             $tongDiemRaw++;
 
             $soCauDung++;
+
+            $coTraLoiDung = 1;
         }
 
-        // lưu chi tiết
-        $this->lamDeThiModel->themChiTietLamDe([
+        // lưu câu trả lời
+        $this->lamDeThiModel->themCauTraLoiHocVien([
+            
+        'Mahocvien' => 1,
 
             'Malichsulamde' => $malichsulamde,
+
+            'Madethi_cauhoi' => $madethicauhoi,
 
             'Madethi_cauhoi_luachon' =>
                 $dapAnDung['Madethi_cauhoi_luachon'],
 
             'Traloinhandinh' => null,
 
-            'Traloidiendapan' => $traloi
+            'Traloidiendapan' => $traloi,
+
+            'Cotraloidung' => $coTraLoiDung
         ]);
     }
 
@@ -378,7 +409,10 @@ $this->data['sub_content']['thoiGianConLai'] =
 
         'tongSoCau' => $tongSoCau
     ];
-unset($_SESSION['thoigian_batdau_' . $madethi]);
+
+
+    unset($_SESSION['thoigian_batdau_' . $madethi]);
+
 
     // =====================================================
     // RENDER

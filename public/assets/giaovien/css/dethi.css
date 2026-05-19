@@ -1,0 +1,28 @@
+#table-de-thi .dropdown-toggle::after {
+    display: none;
+}
+#filter-form{
+    width: 95%;
+}
+#table-de-thi{
+    width: 95%;
+}
+#list-de-thi{
+    width: 95%;
+}
+@media screen and (min-width: 576px) {
+    #list-de-thi{
+        width: 85%;
+    }
+}
+@media screen and (min-width: 768px) {
+    #list-de-thi{
+        width: 75%;
+    }
+}
+.nd-truncate{
+    display: -webkit-box;        /* Sử dụng Flexbox box model */
+    -webkit-box-orient: vertical; /* Hướng flexbox dọc */
+    -webkit-line-clamp: 5;       /* Giới hạn số dòng (ví dụ 3 dòng) */
+    overflow: hidden;            /* Ẩn phần text dư */
+}

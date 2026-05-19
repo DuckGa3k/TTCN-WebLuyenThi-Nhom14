@@ -33,6 +33,9 @@ document.addEventListener("DOMContentLoaded", function () {
 const timerElement =
     document.getElementById('timer');
 
+const timerBox =
+    document.getElementById('timer');
+    
 const thoiGianLam =
     parseInt(
         document.getElementById('thoiGianLam').value
@@ -58,14 +61,45 @@ function updateTimer()
         + ':'
         + String(seconds).padStart(2, '0');
 
-    // hết giờ
+    /*
+    =========================
+    WARNING
+    =========================
+    */
+
+    if (timeLeft <= 300)
+    {
+        timerBox.classList.add('warning');
+    }
+
+    /*
+    =========================
+    DANGER
+    =========================
+    */
+
+    if (timeLeft <= 60)
+    {
+        timerBox.classList.remove('warning');
+
+        timerBox.classList.add('danger');
+    }
+
+    /*
+    =========================
+    HẾT GIỜ
+    =========================
+    */
+
     if (timeLeft <= 0)
     {
         clearInterval(timerInterval);
 
         alert('Đã hết thời gian làm bài!');
 
-        document.querySelector('form').submit();
+        document
+            .querySelector('.exam-form')
+            .submit();
     }
 
     timeLeft--;
@@ -75,7 +109,6 @@ updateTimer();
 
 const timerInterval =
     setInterval(updateTimer, 1000);
-
 
 
 // danh sách câu hỏi

@@ -104,23 +104,36 @@ class LamDeThiModel extends Model
 
     return $this->conn->lastInsertId();
 }
-public function themChiTietLamDe($data)
+public function themCauTraLoiHocVien($data)
 {
     $sql = "
-        INSERT INTO chitiet_lamde(
+        INSERT INTO cautraloihocvien(
+            Mahocvien,
             Malichsulamde,
+            Madethi_cauhoi,
             Madethi_cauhoi_luachon,
             Traloinhandinh,
-            Traloidiendapan
+            Traloidiendapan,
+            Cotraloidung
         )
-        VALUES (?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     ";
 
     return $this->query($sql, [
+
+        $data['Mahocvien'],
+
         $data['Malichsulamde'],
+
+        $data['Madethi_cauhoi'],
+
         $data['Madethi_cauhoi_luachon'],
+
         $data['Traloinhandinh'],
-        $data['Traloidiendapan']
+
+        $data['Traloidiendapan'],
+
+        $data['Cotraloidung']
     ]);
 }
 public function capNhatDiem($malichsulamde, $tongdiem)
