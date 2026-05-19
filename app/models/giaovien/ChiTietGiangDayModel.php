@@ -16,4 +16,10 @@
             $this->data = $this->query($sql, [":ma_lop"=>$ma_lop, ":ma_giao_vien"=>$ma_giao_vien], true)->fetch();
             return $this->data;
         }
+        public function layLopHocGiaoVienGiangDayTheoMonHoc($ma_giao_vien, $ma_mon_hoc){
+            $sql = "SELECT lh. Malop, lh.Tenlop FROM chitietgiangday ctgd LEFT JOIN lophoc lh ON ctgd.Malop = lh.Malop 
+            WHERE ctgd.Magiaovien = :ma_giao_vien AND lh.Mamonhoc = :ma_mon_hoc AND lh.Trangthai = :trang_thai;";
+            $this->data = $this->query($sql, [":ma_giao_vien"=>$ma_giao_vien, ":ma_mon_hoc"=>$ma_mon_hoc, ":trang_thai"=>"Đang hoạt động"], true)->fetchAll();
+            return $this->data;
+        }
     }

@@ -5,6 +5,7 @@
         private $CauHoiModel; 
         private $LopHocModel;
         private $LuaChonModel;
+        private $ChiTietGiangDayModel;
         private $MonHocModel;  
         private $ChuyenDeModel;
         private $NguoiDungModel;
@@ -16,6 +17,7 @@
             $this->CauHoiModel = $this->model("giaovien", "CauHoiModel");
             $this->LopHocModel = $this->model("giaovien", "LopHocModel");
             $this->LuaChonModel = $this->model("giaovien", "LuaChonModel");
+            $this->ChiTietGiangDayModel = $this->model("giaovien","ChiTietGiangDayModel");
             $this->MonHocModel = $this->model("giaovien", "MonHocModel");
             $this->ChuyenDeModel = $this->model("giaovien", "ChuyenDeModel");
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
@@ -112,7 +114,7 @@
             // echo json_encode($validator);
             if(empty($validator['errorMonHoc'])){
                 $ma_mon_hoc = $validator['validMonHoc'];
-                $result = $this->LopHocModel->layDSLopTheoMonHoc($ma_mon_hoc);
+                $result = $this->ChiTietGiangDayModel->layLopHocGiaoVienGiangDayTheoMonHoc($this->ma_giao_vien, $ma_mon_hoc);
                 if(!empty($result)){
                     $response['status'] = true;
                     $response['message'] = "Đã tìm thấy ". count($result) . " lớp phù hợp";
