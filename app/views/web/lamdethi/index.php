@@ -72,7 +72,7 @@ EXAM HEADER
                     <input
                         type="hidden"
                         id="thoiGianLam"
-                        value="<?php echo $thoiGianLam; ?>">
+                        value="<?php echo $deThi['Thoigianlam'] * 60; ?>">
                 </div>
 
             </div>
