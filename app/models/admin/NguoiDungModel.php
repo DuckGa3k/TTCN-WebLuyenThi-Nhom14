@@ -86,6 +86,14 @@
                  $sql .= " AND t.Trangthai = :Trangthai";
                  $params[':Trangthai'] = $filters['Trangthai'];
              }
+             if (!empty($filters['Gioitinh'])) {
+                 $sql .= " AND t.Gioitinh = :Gioitinh";
+                 $params[':Gioitinh'] = $filters['Gioitinh'];
+             }
+             if (!empty($filters['Ngaysinh'])) {
+                 $sql .= " AND t.Ngaysinh = :Ngaysinh";
+                 $params[':Ngaysinh'] = $filters['Ngaysinh'];
+             }
              if (!empty($filters['Vaitro'])) {
                  $sql .= " AND t.Vaitro = :Vaitro";
                  $params[':Vaitro'] = $filters['Vaitro'];

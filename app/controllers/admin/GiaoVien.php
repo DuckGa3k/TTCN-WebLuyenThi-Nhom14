@@ -19,6 +19,8 @@
                 'Email' => $_GET['email'] ?? '',
                 'Sdt'   => $_GET['sdt'] ?? '',
                 'Trangthai' => $_GET['trangthai'] ?? '',
+                'Gioitinh' => $_GET['gioitinh'] ?? '',
+                'Ngaysinh' => $_GET['ngaysinh'] ?? '',
                 'Vaitro' => 'Giáo viên',
                 'Sort' => $_GET['sort'] ?? 'newest'
             ];

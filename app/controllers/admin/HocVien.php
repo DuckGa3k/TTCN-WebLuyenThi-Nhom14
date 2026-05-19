@@ -24,6 +24,8 @@
                 'Sdt'   => $_GET['sdt'] ?? '',
                 'Malop' => $_GET['malop'] ?? '',
                 'Trangthai' => $_GET['trangthai'] ?? '',
+                'Gioitinh' => $_GET['gioitinh'] ?? '',
+                'Ngaysinh' => $_GET['ngaysinh'] ?? '',
                 'Vaitro' => 'Học viên',
                 'Sort' => $_GET['sort'] ?? 'newest'
             ];
