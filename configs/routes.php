@@ -2,6 +2,7 @@
     $routes['default_controller'] = 'dashboard';
     $routes['default_action'] = 'index';
     //Config cho các trang học viên
+    $routes['web/trangchu'] = "web/trangchucontroller/index";
 
 
 
@@ -167,6 +168,7 @@ $routes['login'] = "admin/login/index";
 $routes['login/index'] = "admin/login/index";
 $routes['login/auth'] = "admin/login/auth";
 $routes['logout'] = "admin/login/logout";
+
 //outes['login'] = "admin/login/index";
 $routes['login/index'] = "admin/login/index";
 $routes['login/auth'] = "admin/login/auth";

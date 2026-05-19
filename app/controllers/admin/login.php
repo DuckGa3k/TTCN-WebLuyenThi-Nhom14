@@ -34,7 +34,7 @@ class Login extends Controller {
         $user = $this->TaiKhoanModel->getNguoiDungByEmail($email);
 
         if (!$user) {
-            header('Location: ' . _WEB_ROOT . '/admin/login?error=' . urlencode('Tài khoản không tồn tại.'));
+            header('Location: ' . _WEB_ROOT . '/login?error=' . urlencode('Tài khoản không tồn tại.'));
             exit;
         }
 
@@ -59,7 +59,7 @@ class Login extends Controller {
             $isAuthorized = true;
         } elseif ($selectedRole === 'giaovien' && ($userRole === 'Giáo viên')) {
             $isAuthorized = true;
-        } elseif ($selectedRole === 'hocvien' && (in_array($userRole, ['Học viên', 'Sinh viên']))) {
+        } elseif ($selectedRole === 'hocvien' && (in_array($userRole, ['Học viên']))) {
             $isAuthorized = true;
         }
 
@@ -103,7 +103,7 @@ class Login extends Controller {
             } elseif ($role === 'giaovien') {
                 header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
             } else {
-                header('Location: ' . _WEB_ROOT . '/web/trangchu');
+                header('Location: ' . _WEB_ROOT . '/web/trangchu/index');
             }
         }
     

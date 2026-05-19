@@ -38,6 +38,8 @@
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email này đã được đăng ký cho một giáo viên khác.'));
                     exit;
                 }
+                $postData['Matkhau'] = $postData['Matkhau'] ?? '123456'; // Mật khẩu mặc định nếu không được cung cấp từ form
+                $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu
 
                 $check = $this->GiaoVienModel->addNguoiDung($postData);
                 if ($check) {
@@ -56,6 +58,10 @@
                 // Tạm thời loại bỏ Malop để không gây lỗi khi cập nhật bảng nguoidung
                 unset($postData['Malop']);
                 
+                if (!empty($postData['Matkhau'])) {
+                    $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu nếu được cung cấp
+                }
+
                 $check = $this->GiaoVienModel->updateNguoiDung($id, $postData);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien');

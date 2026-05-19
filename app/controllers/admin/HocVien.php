@@ -64,10 +64,11 @@
                 // Chuẩn bị dữ liệu lưu vào bảng nguoidung
                 $malop = $postData['Malop'] ?? [];
                 unset($postData['Malop']); 
-
+                
                 $postData['Vaitro'] = 'Học viên';
                 $postData['Ngaytao'] = date('Y-m-d'); // Ngày đăng ký học
                 $postData['Matkhau'] = $postData['Matkhau'] ?? '123456'; // Mật khẩu mặc định
+                $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu
                 
                 $hocvienId = $this->HocVienModel->addNguoiDung($postData);
                 if ($hocvienId) {
@@ -232,6 +233,10 @@
                 // Loại bỏ Malop để tránh lỗi khi cập nhật bảng nguoidung
                 unset($postData['Malop']);
                 
+                if (!empty($postData['Matkhau'])) {
+                    $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu nếu được cung cấp
+                }
+
                 $check = $this->HocVienModel->updateNguoiDung($id, $postData);
                 $this->HocVienModel->syncClasses($id, $malop);
                 
