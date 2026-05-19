@@ -108,7 +108,6 @@ public function themCauTraLoiHocVien($data)
 {
     $sql = "
         INSERT INTO cautraloihocvien(
-            Mahocvien,
             Malichsulamde,
             Madethi_cauhoi,
             Madethi_cauhoi_luachon,
@@ -116,12 +115,12 @@ public function themCauTraLoiHocVien($data)
             Traloidiendapan,
             Cotraloidung
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?)
     ";
 
     return $this->query($sql, [
 
-        $data['Mahocvien'],
+    
 
         $data['Malichsulamde'],
 

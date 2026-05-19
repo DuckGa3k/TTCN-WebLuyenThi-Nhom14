@@ -24,26 +24,25 @@ class LamDeThiController extends Controller
         // thông tin đề thi
         $deThi = $this->DeThiModel
             ->layThongTinDeThi($madethi);
-            
-if (!isset($_SESSION['thoigian_batdau_' . $madethi])) {
 
-    $_SESSION['thoigian_batdau_' . $madethi] = time();
-}
+        if (!isset($_SESSION['thoigian_batdau_' . $madethi])) {
+
+            $_SESSION['thoigian_batdau_' . $madethi] = time();
+        }
 
         // danh sách câu hỏi
         $dsCauHoi = $this->DeThiModel
             ->layDanhSachCauHoi($madethi);
 
         // lấy đáp án từng câu
-        foreach($dsCauHoi as &$cauHoi)
-        {
+        foreach ($dsCauHoi as &$cauHoi) {
             $cauHoi['luachon'] =
                 $this->DeThiModel
-                    ->layLuaChonTheoCauHoi(
-                        $cauHoi['Madethicauhoi']
-                    );
+                ->layLuaChonTheoCauHoi(
+                    $cauHoi['Madethicauhoi']
+                );
         }
-        
+
 
         /*
         =========================
@@ -86,23 +85,23 @@ if (!isset($_SESSION['thoigian_batdau_' . $madethi])) {
         $this->data['sub_content']['deThi'] = $deThi;
 
         $this->data['sub_content']['dsCauHoi'] = $dsCauHoi;
-       $thoiGianLam = $deThi['Thoigianlam'] * 60;
+        $thoiGianLam = $deThi['Thoigianlam'] * 60;
 
-$thoiGianDaLam =
-    time()
-    -
-    $_SESSION['thoigian_batdau_' . $madethi];
+        $thoiGianDaLam =
+            time()
+            -
+            $_SESSION['thoigian_batdau_' . $madethi];
 
-$thoiGianConLai =
-    $thoiGianLam - $thoiGianDaLam;
+        $thoiGianConLai =
+            $thoiGianLam - $thoiGianDaLam;
 
-if ($thoiGianConLai < 0) {
+        if ($thoiGianConLai < 0) {
 
-    $thoiGianConLai = 0;
-}
+            $thoiGianConLai = 0;
+        }
 
-$this->data['sub_content']['thoiGianConLai'] =
-    $thoiGianConLai;
+        $this->data['sub_content']['thoiGianConLai'] =
+            $thoiGianConLai;
 
         /*
         =========================
@@ -114,313 +113,349 @@ $this->data['sub_content']['thoiGianConLai'] =
             "layouts/client_layout",
             $this->data
         );
-        
     }
-   public function nopBai()
-{
-    // =========================
-    // LẤY DỮ LIỆU FORM
-    // =========================
+    public function nopBai()
+    {
+        // =========================
+        // LẤY DỮ LIỆU FORM
+        // =========================
 
-    $tracNghiem = $_POST['tracnghiem'] ?? [];
+        $tracNghiem = $_POST['tracnghiem'] ?? [];
 
-    $nhanDinh = $_POST['nhandinh'] ?? [];
+        $nhanDinh = $_POST['nhandinh'] ?? [];
 
-    $dienDapAn = $_POST['diendapan'] ?? [];
+        $dienDapAn = $_POST['diendapan'] ?? [];
 
-    $madethi = $_POST['madethi'] ?? 0;
+        $madethi = $_POST['madethi'] ?? 0;
 
-    $thoiGianBatDau =
-        $_SESSION['thoigian_batdau_' . $madethi]
-        ?? time();
+        $dsCauHoi =
+            $this->lamDeThiModel
+            ->layDanhSachCauHoi($madethi);
 
+        $tongSoCau = count($dsCauHoi);
 
-    // =========================
-    // TẠO LỊCH SỬ LÀM ĐỀ
-    // =========================
-
-    $dataLichSu = [
-
-        'Thoigianbatdau' => date(
-            'Y-m-d H:i:s',
-            $thoiGianBatDau
-        ),
-
-        'Thoigiannop' => date('Y-m-d H:i:s'),
-
-        'Tongdiem' => 0,
-
-        // tạm fix cứng
-        // sau login thì lấy session
-
-        'Mahocvien' => 1,
-
-        'Madethi' => $madethi
-    ];
+        $thoiGianBatDau =
+            $_SESSION['thoigian_batdau_' . $madethi]
+            ?? time();
 
 
-    $malichsulamde =
-        $this->lamDeThiModel
+        // =========================
+        // TẠO LỊCH SỬ LÀM ĐỀ
+        // =========================
+
+        $dataLichSu = [
+
+            'Thoigianbatdau' => date(
+                'Y-m-d H:i:s',
+                $thoiGianBatDau
+            ),
+
+            'Thoigiannop' => date('Y-m-d H:i:s'),
+
+            'Tongdiem' => 0,
+
+            // tạm fix cứng
+            // sau login thì lấy session
+
+            'Mahocvien' => 1,
+
+            'Madethi' => $madethi
+        ];
+
+
+        $malichsulamde =
+            $this->lamDeThiModel
             ->themLichSuLamDe($dataLichSu);
 
 
-    // =========================
-    // BIẾN CHẤM ĐIỂM
-    // =========================
+        // =========================
+        // BIẾN CHẤM ĐIỂM
+        // =========================
 
-    $tongDiemRaw = 0;
+        $tongDiemRaw = 0;
 
-    $soCauDung = 0;
-
-    $tongSoCau = 0;
+        $soCauDung = 0;
 
 
-    // =====================================================
-    // TRẮC NGHIỆM
-    // =====================================================
 
-    foreach ($tracNghiem as $madethicauhoi => $madapan) {
 
-        $tongSoCau++;
+        // =====================================================
+        // TRẮC NGHIỆM
+        // =====================================================
 
-        $luaChon =
-            $this->lamDeThiModel
+        foreach ($tracNghiem as $madethicauhoi => $madapan) {
+
+
+
+            $luaChon =
+                $this->lamDeThiModel
                 ->layLuaChonTheoId($madapan);
 
-        $coTraLoiDung = 0;
+            $coTraLoiDung = 0;
 
-        // đúng
-        if ($luaChon['Ladapandung'] == 1) {
+            // đúng
+            if ($luaChon['Ladapandung'] == 1) {
 
-            $tongDiemRaw++;
+                $tongDiemRaw++;
 
-            $soCauDung++;
+                $soCauDung++;
 
-            $coTraLoiDung = 1;
+                $coTraLoiDung = 1;
+            }
+
+            // lưu câu trả lời
+            $this->lamDeThiModel->themCauTraLoiHocVien([
+
+
+
+                'Malichsulamde' => $malichsulamde,
+
+                'Madethi_cauhoi' => $madethicauhoi,
+
+                'Madethi_cauhoi_luachon' => $madapan,
+
+                'Traloinhandinh' => null,
+
+                'Traloidiendapan' => null,
+
+                'Cotraloidung' => $coTraLoiDung
+            ]);
         }
 
-        // lưu câu trả lời
-        $this->lamDeThiModel->themCauTraLoiHocVien([
 
-         'Mahocvien' => 1,
+        // =====================================================
+        // NHẬN ĐỊNH
+        // =====================================================
 
-            'Malichsulamde' => $malichsulamde,
+        // gom theo câu hỏi
+        $nhomNhanDinh = [];
 
-            'Madethi_cauhoi' => $madethicauhoi,
+        foreach ($nhanDinh as $madapan => $traloi) {
 
-            'Madethi_cauhoi_luachon' => $madapan,
-
-            'Traloinhandinh' => null,
-
-            'Traloidiendapan' => null,
-
-            'Cotraloidung' => $coTraLoiDung
-        ]);
-    }
-
-
-    // =====================================================
-    // NHẬN ĐỊNH
-    // =====================================================
-
-    foreach ($nhanDinh as $madapan => $traloi) {
-
-        $tongSoCau++;
-
-        $luaChon =
-            $this->lamDeThiModel
+            $luaChon =
+                $this->lamDeThiModel
                 ->layLuaChonTheoId($madapan);
 
-        $dung = false;
+            $madethicauhoi =
+                $luaChon['Madethi_cauhoi'];
 
-        // đáp án đúng là đúng
-        if (
-            $luaChon['Ladapandung'] == 1
-            &&
-            $traloi == 1
-        ) {
+            $nhomNhanDinh[$madethicauhoi][] = [
 
-            $dung = true;
+                'madapan' => $madapan,
+
+                'traloi' => $traloi,
+
+                'luaChon' => $luaChon
+            ];
         }
 
-        // đáp án đúng là sai
-        if (
-            $luaChon['Ladapandung'] == 0
-            &&
-            $traloi == 0
-        ) {
 
-            $dung = true;
+        // chấm từng câu nhận định
+        foreach ($nhomNhanDinh as $madethicauhoi => $cacY) {
+
+            $soYDung = 0;
+
+            foreach ($cacY as $item) {
+
+                $luaChon = $item['luaChon'];
+
+                $traloi = $item['traloi'];
+
+                $dung = false;
+
+                // đáp án đúng là đúng
+                if (
+                    $luaChon['Ladapandung'] == 1
+                    &&
+                    $traloi == 1
+                ) {
+                    $dung = true;
+                }
+
+                // đáp án đúng là sai
+                if (
+                    $luaChon['Ladapandung'] == 0
+                    &&
+                    $traloi == 0
+                ) {
+                    $dung = true;
+                }
+
+                if ($dung) {
+                    $soYDung++;
+                }
+
+                // lưu câu trả lời
+                $this->lamDeThiModel->themCauTraLoiHocVien([
+
+                    'Malichsulamde' => $malichsulamde,
+
+                    'Madethi_cauhoi' => $madethicauhoi,
+
+                    'Madethi_cauhoi_luachon' =>
+                    $item['madapan'],
+
+                    'Traloinhandinh' => $traloi,
+
+                    'Traloidiendapan' => null,
+
+                    'Cotraloidung' => $dung ? 1 : 0
+                ]);
+            }
+
+            $tongSoY = count($cacY);
+
+$diemMoiY = 1 / $tongSoY;
+
+$tongDiemCau = $soYDung * $diemMoiY;
+
+$tongDiemRaw += $tongDiemCau;
+
+// đúng toàn bộ câu
+if ($soYDung == $tongSoY) {
+
+    $soCauDung++;
+}
         }
 
-        $coTraLoiDung = 0;
 
-        // cộng điểm
-        if ($dung) {
+        // =====================================================
+        // ĐIỀN ĐÁP ÁN
+        // =====================================================
 
-            $tongDiemRaw++;
-
-            $soCauDung++;
-
-            $coTraLoiDung = 1;
-        }
-
-        // lưu câu trả lời
-        $this->lamDeThiModel->themCauTraLoiHocVien([
-
-         'Mahocvien' => 1,
-
-            'Malichsulamde' => $malichsulamde,
-
-            'Madethi_cauhoi' =>
-                $luaChon['Madethi_cauhoi'],
-
-            'Madethi_cauhoi_luachon' => $madapan,
-
-            'Traloinhandinh' => $traloi,
-
-            'Traloidiendapan' => null,
-
-            'Cotraloidung' => $coTraLoiDung
-        ]);
-    }
+        foreach ($dienDapAn as $madethicauhoi => $traloi) {
+            // bỏ qua nếu chưa nhập
+            if (trim($traloi) == '') {
+                continue;
+            }
 
 
-    // =====================================================
-    // ĐIỀN ĐÁP ÁN
-    // =====================================================
-
-    foreach ($dienDapAn as $madethicauhoi => $traloi) {
-
-        $tongSoCau++;
-
-        $dapAnDung =
-            $this->lamDeThiModel
+            $dapAnDung =
+                $this->lamDeThiModel
                 ->layDapAnDien($madethicauhoi);
 
-        // chuẩn hóa đáp án
-        $traloiUser =
-            strtolower(trim((string)$traloi));
+            // chuẩn hóa đáp án
+            $traloiUser =
+                strtolower(trim((string)$traloi));
 
-        $traloiDung =
-            strtolower(
-                trim((string)$dapAnDung['Noidung'])
-            );
+            $traloiDung =
+                strtolower(
+                    trim((string)$dapAnDung['Noidung'])
+                );
 
-        $coTraLoiDung = 0;
+            $coTraLoiDung = 0;
 
-        // đúng
-        if ($traloiUser == $traloiDung) {
+            // đúng
+            if ($traloiUser == $traloiDung) {
 
-            $tongDiemRaw++;
+                $tongDiemRaw++;
 
-            $soCauDung++;
+                $soCauDung++;
 
-            $coTraLoiDung = 1;
-        }
+                $coTraLoiDung = 1;
+            }
 
-        // lưu câu trả lời
-        $this->lamDeThiModel->themCauTraLoiHocVien([
-            
-        'Mahocvien' => 1,
+            // lưu câu trả lời
+            $this->lamDeThiModel->themCauTraLoiHocVien([
 
-            'Malichsulamde' => $malichsulamde,
 
-            'Madethi_cauhoi' => $madethicauhoi,
 
-            'Madethi_cauhoi_luachon' =>
+                'Malichsulamde' => $malichsulamde,
+
+                'Madethi_cauhoi' => $madethicauhoi,
+
+                'Madethi_cauhoi_luachon' =>
                 $dapAnDung['Madethi_cauhoi_luachon'],
 
-            'Traloinhandinh' => null,
+                'Traloinhandinh' => null,
 
-            'Traloidiendapan' => $traloi,
+                'Traloidiendapan' => $traloi,
 
-            'Cotraloidung' => $coTraLoiDung
-        ]);
-    }
+                'Cotraloidung' => $coTraLoiDung
+            ]);
+        }
 
 
-    // =====================================================
-    // TÍNH ĐIỂM THANG 10
-    // =====================================================
+        // =====================================================
+        // TÍNH ĐIỂM THANG 10
+        // =====================================================
 
-    if ($tongSoCau > 0) {
+        if ($tongSoCau > 0) {
 
-        $tongdiem = round(
-            ($tongDiemRaw / $tongSoCau) * 10,
-            2
+            $tongdiem = round(
+                ($tongDiemRaw / $tongSoCau) * 10,
+                2
+            );
+        } else {
+
+            $tongdiem = 0;
+        }
+
+
+        // =====================================================
+        // UPDATE ĐIỂM
+        // =====================================================
+
+        $this->lamDeThiModel
+            ->capNhatDiem(
+                $malichsulamde,
+                $tongdiem
+            );
+
+
+        // =====================================================
+        // VIEW
+        // =====================================================
+
+        $this->data['title'] = 'Kết quả bài thi';
+
+        $this->data['content'] = 'ketqua/detail';
+
+
+        // =====================================================
+        // CSS
+        // =====================================================
+
+        $this->data['custom_css'][] = 'header';
+
+        $this->data['custom_css'][] = 'footer';
+
+        $this->data['custom_css'][] = 'ketqua';
+
+
+        // =====================================================
+        // JS
+        // =====================================================
+
+        $this->data['custom_js'][] = 'header';
+
+
+        // =====================================================
+        // SUB CONTENT
+        // =====================================================
+
+        $this->data['sub_content'] = [
+
+            'tongDiem' => $tongdiem,
+
+            'tongDiemRaw' => $tongDiemRaw,
+
+            'soCauDung' => $soCauDung,
+
+            'tongSoCau' => $tongSoCau
+        ];
+
+
+        unset($_SESSION['thoigian_batdau_' . $madethi]);
+
+
+        // =====================================================
+        // RENDER
+        // =====================================================
+
+        $this->render(
+            'layouts/client_layout',
+            $this->data
         );
-
-    } else {
-
-        $tongdiem = 0;
     }
-
-
-    // =====================================================
-    // UPDATE ĐIỂM
-    // =====================================================
-
-    $this->lamDeThiModel
-        ->capNhatDiem(
-            $malichsulamde,
-            $tongdiem
-        );
-
-
-    // =====================================================
-    // VIEW
-    // =====================================================
-
-    $this->data['title'] = 'Kết quả bài thi';
-
-    $this->data['content'] = 'ketqua/detail';
-
-
-    // =====================================================
-    // CSS
-    // =====================================================
-
-    $this->data['custom_css'][] = 'header';
-
-    $this->data['custom_css'][] = 'footer';
-
-    $this->data['custom_css'][] = 'ketqua';
-
-
-    // =====================================================
-    // JS
-    // =====================================================
-
-    $this->data['custom_js'][] = 'header';
-
-
-    // =====================================================
-    // SUB CONTENT
-    // =====================================================
-
-    $this->data['sub_content'] = [
-
-        'tongDiem' => $tongdiem,
-
-        'tongDiemRaw' => $tongDiemRaw,
-
-        'soCauDung' => $soCauDung,
-
-        'tongSoCau' => $tongSoCau
-    ];
-
-
-    unset($_SESSION['thoigian_batdau_' . $madethi]);
-
-
-    // =====================================================
-    // RENDER
-    // =====================================================
-
-    $this->render(
-        'layouts/client_layout',
-        $this->data
-    );
-}
 }
