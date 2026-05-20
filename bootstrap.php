@@ -5,11 +5,17 @@
     // echo _DIR_ROOT;
 
     // Xử lý http root, ta cần tạo 1 chuỗi dạng http hoặc https:localhost/tên thư mục chứa dự án
-    if(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on'){
-        $web_root = "https://" . $_SERVER["HTTP_HOST"];
-    }else{
-        $web_root = "http://" . $_SERVER["HTTP_HOST"];
+    // Kiểm tra xem có đang chạy qua Proxy/ngrok với HTTPS hay không
+    //Sửa lại cấu hình này để ko bị lỗi khi triển khai bằng ngrok
+    $isHttps = false;
+    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+        $isHttps = true;
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+        // Ngrok sẽ gửi header này nếu người dùng truy cập bằng HTTPS
+        $isHttps = true;
     }
+
+    $web_root = ($isHttps ? "https://" : "http://") . $_SERVER["HTTP_HOST"];
     // echo $web_root; có dạng http:localhost hoặc https:localhost
     // basename() lấy phần tên cuối cùng trong đường dẫn
     $folder = basename(_DIR_ROOT); //cần đảm bảo file hiện tại nằm trực tiếp trong thư mục ta cần lấy tên

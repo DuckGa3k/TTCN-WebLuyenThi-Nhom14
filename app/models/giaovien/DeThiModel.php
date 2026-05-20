@@ -84,7 +84,20 @@
             return $this->data;
         }
         public function themDeThi($data){
+            date_default_timezone_set('Asia/Ho_Chi_Minh');
             $sql = "INSERT INTO {$this->table}(Tendethi, Dokho, Thoigianlam, Thoigianbatdau, Thoigianketthuc, Ngaytao, Trangthai, Magiaovien, Mamonhoc) 
-            VALUES(:ten_de_thi, :do_kho, :thoi_gian_lam, :thoi_gian_bat_dau, :thoi_gian_ket_thuc, :ngay_tao, :trang_thai, :ma_giao_vien, :ma_mon_hoc);";
+            VALUES(:ten_de_thi, :do_kho_de_thi, :thoi_gian_lam, :thoi_han_bat_dau, :thoi_han_ket_thuc, :ngay_tao, :trang_thai, :ma_giao_vien, :ma_mon_hoc);";
+            $this->data = $this->query($sql, 
+            [":ten_de_thi"=>$data['ten_de_thi'], 
+            ":do_kho_de_thi"=>$data['do_kho_de_thi'],
+            ":thoi_gian_lam"=>$data['thoi_gian_lam'],
+            ":thoi_han_bat_dau"=>$data['thoi_han_bat_dau'],
+            ":thoi_han_ket_thuc"=>$data['thoi_han_ket_thuc'],
+            ":ngay_tao"=>date('Y-m-d H:i:s'),
+            ":trang_thai"=>"Bản nháp",
+            ":ma_giao_vien"=>$data['ma_giao_vien'],
+            ":ma_mon_hoc"=>$data['ma_mon_hoc']
+            ], false);
+            return ["status"=>$this->data, "ma_de_thi"=>$this->lastInsertId()];
         }
     }

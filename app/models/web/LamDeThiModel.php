@@ -42,21 +42,12 @@ class LamDeThiModel extends Model
     {
         $sql = "
             SELECT 
-                dtch.*,
-                ch.Noidung,
-                ch.HinhAnh,
-                ch.Dangcauhoi,
-                ch.Dokho,
-                ch.Loigiai
+                *
+            FROM dethi_cauhoi
 
-            FROM dethi_cauhoi dtch
+            WHERE Madethi = ?
 
-            INNER JOIN cauhoi ch
-            ON dtch.Macauhoi = ch.Macauhoi
-
-            WHERE dtch.Madethi = ?
-
-            ORDER BY dtch.Thutucau ASC
+            ORDER BY Thutucau ASC
         ";
 
         return $this->query($sql, [$madethi], true)->fetchAll();
