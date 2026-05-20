@@ -11,6 +11,16 @@ class HoSoCaNhanController extends Controller
 
     public function __construct()
     {
+        // Kiểm tra quyền truy cập: Nếu chưa đăng nhập thì chuyển hướng về trang đăng nhập
+        if (!isset($_SESSION['user_id'])) {
+            header(
+                'Location: ' .
+                _WEB_ROOT .
+                '/dangnhap'
+            );
+            exit;
+        }
+
         $this->HoSoCaNhanModel =
             $this->model("web", "HoSoCaNhanModel");
 
@@ -38,9 +48,11 @@ class HoSoCaNhanController extends Controller
                     $this->ma_hoc_vien
                 );
 
-                $this->data['custom_css'][] = "header";
-$this->data['custom_css'][] = "footer";
-$this->data['custom_css'][] = "hosocanhan";
+        $this->data['custom_css'][] = "header";
+        $this->data['custom_css'][] = "footer";
+        $this->data['custom_css'][] = "hosocanhan";
+        $this->data['custom_js'][] = "header";
+
         $this->render(
             "layouts/client_layout",
             $this->data

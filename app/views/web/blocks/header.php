@@ -65,18 +65,31 @@
 
                 <!-- RIGHT -->
                 <div class="d-flex align-items-center gap-3">
-                    <?php if ($isLoggedIn): ?>
+                   <?php if ($isLoggedIn): ?>
                         <!-- Hiển thị khi đã đăng nhập -->
-                        <div class="d-flex align-items-center">
-                            <div class="hocvien-badge d-flex align-items-center gap-2 bg-dark bg-opacity-25 p-1 pe-3 rounded-pill">
-                                <div class="hocvien-avatar bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 35px; height: 35px; font-size: 12px;">
-                                    <?= $initials ?>
-                                </div>
-                                <span class="hocvien-name text-white small fw-500"><?= $display_name ?></span>
-                            </div>
-                            <a href="<?= _WEB_ROOT ?>/logout" class="text-white-50 ms-2" title="Đăng xuất">
-                                <i class="fas fa-sign-out-alt"></i>
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                                href="#"
+                                role="button"
+                                id="dropdownMenuLink"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <span class="initials"><?= $initials ?></span>
+                                <span><?= $display_name ?></span>
                             </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                <li>
+                                    <a class="dropdown-item" href="<?= _WEB_ROOT ?>/HoSoCaNhanController">
+                                       <i class="fas fa-user" ></i> Hồ sơ cá nhân
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="<?= _WEB_ROOT ?>/logout">
+                                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     <?php else: ?>
                         <!-- Hiển thị khi chưa đăng nhập -->
@@ -86,7 +99,7 @@
                              </a>
                         </div>
                          <div class="d-flex align-items-center gap-2">
-                            <a href="<?= _WEB_ROOT ?>/DeThiController" class="btn-register">
+                            <a href="<?= _WEB_ROOT ?>/DeThiController" class="btn-registerca">
                                 Bắt đầu học
                             </a>
                         </div>
