@@ -41,8 +41,8 @@
                 $postData = $_POST;
                 
                 // Luồng phụ 1: Kiểm tra tính hợp lệ
-                if (empty($postData['Hoten'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa nhập tên học viên')); exit;
+                if (empty($postData['Hoten']) || preg_match('/[0-9]/', $postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên không được chứa chữ số')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn giới tính')); exit;
@@ -181,6 +181,10 @@
                             $errors[] = "Dòng {$row}: Thiếu thông tin bắt buộc.";
                             continue;
                         }
+                        if (preg_match('/[0-9]/', $studentData['Hoten'])) {
+                            $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' không được chứa chữ số.";
+                            continue;
+                        }
                         if (!filter_var($studentData['Email'], FILTER_VALIDATE_EMAIL)) {
                             $errors[] = "Dòng {$row}: Email không hợp lệ.";
                             continue;
@@ -244,8 +248,8 @@
                 $postData = $_POST;
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên')); exit;
+                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || preg_match('/[0-9]/', $postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
                 }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;

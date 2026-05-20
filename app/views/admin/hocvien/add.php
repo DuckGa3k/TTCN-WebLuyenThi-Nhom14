@@ -11,8 +11,8 @@
                         <!-- Họ và tên -->
                         <div class="col-md-6">
                             <label for="tenHocVien" class="form-label small fw-bold">Họ và tên <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="tenHocVien" name="Hoten" required placeholder="Nguyễn Văn A" minlength="3">
-                            <div class="invalid-feedback">Vui lòng nhập họ tên (tối thiểu 3 ký tự).</div>
+                            <input type="text" class="form-control" id="tenHocVien" name="Hoten" required placeholder="Nguyễn Văn A" minlength="3" pattern="^[^0-9]+$">
+                            <div class="invalid-feedback">Vui lòng nhập họ tên (tối thiểu 3 ký tự, không chứa chữ số).</div>
                         </div>
                         <!-- Giới tính -->
                         <div class="col-md-6">

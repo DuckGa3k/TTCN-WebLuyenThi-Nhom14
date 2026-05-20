@@ -64,7 +64,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="submit" class="btn btn-primary">Thêm học viên</button>
+                    <button type="submit" class="btn btn-primary">Thêm giáo viên</button>
                 </div>
             </form>
         </div>

@@ -11,8 +11,8 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Họ và tên <span class="text-danger">*</span></label>
-                            <input type="text" name="Hoten" id="editHoTen" class="form-control" required placeholder="Nguyễn Văn A" minlength="3">
-                            <div class="invalid-feedback">Họ tên tối thiểu 3 ký tự.</div>
+                            <input type="text" name="Hoten" id="editHoTen" class="form-control" required placeholder="Nguyễn Văn A" minlength="3" pattern="^[^0-9]+$">
+                            <div class="invalid-feedback">Họ tên tối thiểu 3 ký tự và không chứa chữ số.</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Giới tính <span class="text-danger">*</span></label>
