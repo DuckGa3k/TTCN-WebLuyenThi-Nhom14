@@ -34,6 +34,32 @@
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $postData = $_POST;
                 $postData['Vaitro'] = 'Giáo viên';
+
+                // Kiểm tra tính hợp lệ dữ liệu
+                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên giáo viên phải từ 3 ký tự trở lên')); exit;
+                }
+                if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Chưa chọn giới tính')); exit;
+                }
+                if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Số điện thoại không hợp lệ (phải có 10 chữ số)')); exit;
+                }
+                if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email không hợp lệ')); exit;
+                }
+
+                // Kiểm tra ngày sinh hợp lý (Từ 22 - 65 tuổi)
+                if (!empty($postData['Ngaysinh'])) {
+                    $dob = new DateTime($postData['Ngaysinh']);
+                    $now = new DateTime();
+                    $age = $now->diff($dob)->y;
+                    if ($dob > $now || $age < 22 || $age > 65) {
+                        header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Ngày sinh không hợp lệ (Giáo viên phải từ 22-65 tuổi)')); exit;
+                    }
+                } else {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Vui lòng chọn ngày sinh')); exit;
+                }
                 
                 // Kiểm tra email tồn tại
                 if ($this->GiaoVienModel->checkExistAccount($postData['Email'] ?? '')) {
@@ -56,6 +82,29 @@
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $id = $_POST['Manguoidung'] ?? '';
                 $postData = $_POST;
+
+                // Kiểm tra tính hợp lệ dữ liệu
+                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên')); exit;
+                }
+                if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;
+                }
+                if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email không hợp lệ')); exit;
+                }
+
+                // Kiểm tra ngày sinh hợp lý (Từ 22 - 65 tuổi)
+                if (!empty($postData['Ngaysinh'])) {
+                    $dob = new DateTime($postData['Ngaysinh']);
+                    $now = new DateTime();
+                    $age = $now->diff($dob)->y;
+                    if ($dob > $now || $age < 22 || $age > 65) {
+                        header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Ngày sinh không hợp lệ (Giáo viên phải từ 22-65 tuổi)')); exit;
+                    }
+                } else {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Vui lòng chọn ngày sinh')); exit;
+                }
                 
                 // Tạm thời loại bỏ Malop để không gây lỗi khi cập nhật bảng nguoidung
                 unset($postData['Malop']);

@@ -33,8 +33,10 @@
     <main class="main-content">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="h4 fw-bold">Quản lý Học viên</h2>
-            <button class="btn btn-gold shadow-sm" data-bs-toggle="modal" data-bs-target="#addHocVienModal">+ Thêm học viên</button>
-            <button class="btn btn-outline-secondary shadow-sm" data-bs-toggle="modal" data-bs-target="#importHocVienModal">Nhập từ Excel</button>
+            <div class="d-flex gap-2">
+                <button class="btn btn-gold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#addHocVienModal">+ Thêm mới</button>
+                <button class="btn btn-outline-success shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#importHocVienModal">📥 Nhập Excel</button>
+            </div>
         </div>
 
         <?php include_once 'app/views/admin/hocvien/filter.php'; ?>
@@ -123,6 +125,18 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     $(document).ready(function() {
+        // Xử lý validation chung cho các form có class .needs-validation
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+
         $('.edit-btn').click(function() {
             const id = $(this).data('id');
             const hoten = $(this).data('hoten');

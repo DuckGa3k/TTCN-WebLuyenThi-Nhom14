@@ -1,9 +1,9 @@
 <div class="modal fade" id="addHocVienModal" tabindex="-1" aria-labelledby="addHocVienModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="<?= _WEB_ROOT ?>/admin/hocvien/add" method="POST">
+            <form action="<?= _WEB_ROOT ?>/admin/hocvien/add" method="POST" class="needs-validation" novalidate id="addHocVienForm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addHocVienModalLabel">Thêm học viên</h5>
+                    <h5 class="modal-title fw-bold" id="addHocVienModalLabel">➕ Thêm học viên mới</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -11,30 +11,36 @@
                         <!-- Họ và tên -->
                         <div class="col-md-6">
                             <label for="tenHocVien" class="form-label small fw-bold">Họ và tên <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="tenHocVien" name="Hoten" required placeholder="Nguyễn Văn A">
+                            <input type="text" class="form-control" id="tenHocVien" name="Hoten" required placeholder="Nguyễn Văn A" minlength="3">
+                            <div class="invalid-feedback">Vui lòng nhập họ tên (tối thiểu 3 ký tự).</div>
                         </div>
                         <!-- Giới tính -->
                         <div class="col-md-6">
                             <label for="gioiTinh" class="form-label small fw-bold">Giới tính <span class="text-danger">*</span></label>
                             <select class="form-select" id="gioiTinh" name="Gioitinh" required>
+                                <option value="" selected disabled>Chọn giới tính</option>
                                 <option value="Nam">Nam</option>
                                 <option value="Nữ">Nữ</option>
                             </select>
+                            <div class="invalid-feedback">Vui lòng chọn giới tính.</div>
                         </div>
                         <!-- Số điện thoại -->
                         <div class="col-md-6">
                             <label for="sdt" class="form-label small fw-bold">Số điện thoại <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="sdt" name="SDT" required placeholder="0901234567">
+                            <input type="tel" class="form-control" id="sdt" name="SDT" required placeholder="0901234567" pattern="[0-9]{10}">
+                            <div class="invalid-feedback">SĐT phải là dãy 10 chữ số.</div>
                         </div>
                         <!-- Ngày sinh -->
                         <div class="col-md-6">
                             <label for="ngaySinh" class="form-label small fw-bold">Ngày sinh <span class="text-danger">*</span></label>
                             <input type="date" class="form-control" id="ngaySinh" name="Ngaysinh" required>
+                            <div class="invalid-feedback">Vui lòng chọn ngày sinh.</div>
                         </div>
                         <!-- Email -->
                         <div class="col-md-6">
                             <label for="email" class="form-label small fw-bold">Email (Tên tài khoản) <span class="text-danger">*</span></label>
                             <input type="email" class="form-control" id="email" name="Email" required placeholder="hocvien@example.com">
+                            <div class="invalid-feedback">Vui lòng nhập địa chỉ email hợp lệ.</div>
                         </div>
                         <!-- Mật khẩu mặc định -->
                         <div class="col-md-6">

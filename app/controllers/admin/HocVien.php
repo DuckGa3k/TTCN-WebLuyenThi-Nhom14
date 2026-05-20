@@ -44,11 +44,11 @@
                 if (empty($postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa nhập tên học viên')); exit;
                 }
-                if (empty($postData['Gioitinh'])) {
+                if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn giới tính')); exit;
                 }
-                if (empty($postData['SDT'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa nhập số điện thoại')); exit;
+                if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (phải có 10 chữ số)')); exit;
                 }
                 if (empty($postData['Ngaysinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn ngày sinh')); exit;
@@ -242,7 +242,31 @@
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $id = $_POST['Manguoidung'] ?? '';
                 $postData = $_POST;
-                
+
+                // Kiểm tra tính hợp lệ dữ liệu
+                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên')); exit;
+                }
+                if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;
+                }
+                if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email không hợp lệ')); exit;
+                }
+
+                // Kiểm tra ngày sinh hợp lý (Từ 5 - 100 tuổi)
+                if (!empty($postData['Ngaysinh'])) {
+                    $dob = new DateTime($postData['Ngaysinh']);
+                    $now = new DateTime();
+                    $age = $now->diff($dob)->y;
+                    if ($dob > $now || $age < 15 || $age > 19) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Ngày sinh không hợp lệ (Học viên phải từ 15-19 tuổi)')); 
+                        exit;
+                    }
+                } else {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng chọn ngày sinh')); exit;
+                }
+
                 $malop = $postData['Malop'] ?? [];
                 // Loại bỏ Malop để tránh lỗi khi cập nhật bảng nguoidung
                 unset($postData['Malop']);
