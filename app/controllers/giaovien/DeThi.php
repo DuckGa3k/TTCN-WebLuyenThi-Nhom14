@@ -273,7 +273,7 @@
                     $ma_de_thi = $result['ma_de_thi'];
 
                     //thêm đề thi câu hỏi
-                    $thu_tu_cau = 0;
+                    $thu_tu_cau = 1;
                     foreach($validCauHoi as $temp_question_id=>$cau_hoi){
                         //câu chọn từ ngân hàng câu hỏi
                         if(isset($cau_hoi['ma_cau_hoi'])){
