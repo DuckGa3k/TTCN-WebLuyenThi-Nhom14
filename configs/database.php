@@ -3,5 +3,5 @@
         'host'=>'localhost',
         'username'=>'root',
         'password'=>'',
-        'db_name'=>'csdl_luyen_thi'
+        'db_name'=>'luyen_thi 123'
     ];
