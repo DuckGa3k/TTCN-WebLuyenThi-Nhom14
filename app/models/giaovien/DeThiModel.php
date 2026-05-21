@@ -19,6 +19,16 @@
             $this->data = $this->query($sql, $params, true)->fetchAll();
             return $this->data;
         }
+        public function layDeThiTheoMa($ma_de_thi){
+            $sql = "SELECT dt.Madethi, dt.Tendethi, dt.Dokho, dt.Thoigianlam, 
+            dt.Thoigianbatdau, dt.Thoigianketthuc, dt.Ngaytao, dt.Trangthai,  
+            mh.Mamonhoc, mh.Tenmonhoc as Monhoc, 
+            nd.Hoten as Giaovienbiensoan FROM {$this->table} dt 
+            LEFT JOIN Nguoidung nd ON dt.Magiaovien = nd.Manguoidung 
+            LEFT JOIN Monhoc mh ON dt.Mamonhoc = mh.Mamonhoc WHERE dt.Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetch();
+            return $this->data;
+        }
         public function laySoBanGhi($search_conditions = []){
             // echo "<pre>"; print_r($search_conditions); echo "</pre>";
             $sql = "SELECT COUNT(dt.Madethi) as soluong FROM {$this->table} dt 

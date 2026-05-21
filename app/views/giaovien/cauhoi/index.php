@@ -168,7 +168,7 @@
 </div>
 <div class="row mb-2 mx-auto" style="width:95%">
     <div class="col-8 col-sm-6 col-md-4 col-lg-3 col-xl-2 mx-auto mx-lg-0 p-0">
-        <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/taocauhoi"; ?>" target="_blank" class="btn btn-primary w-100">
+        <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/taocauhoi"; ?>" class="btn btn-primary w-100">
             <i class="fa-solid fa-circle-plus me-2"></i>Tạo câu hỏi
         </a>
     </div>

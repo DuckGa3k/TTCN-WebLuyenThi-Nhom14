@@ -2,6 +2,13 @@
     class DeThiCauHoiModel extends Model{
         private $table = "dethi_cauhoi";
         private $data;
+        public function layChiTietDeThiCauHoiTheoMaDeThi($ma_de_thi){
+            $sql = "SELECT dtch.Madethicauhoi, dtch.Noidung, dtch.HinhAnh, dtch.Dokho, dtch.Dangcauhoi,  dtch.Sodiem, dtch.Loigiai, dtch.HinhanhLoigiai,
+            cd.Tenchuyende as Chuyende FROM {$this->table} dtch  
+            LEFT JOIN Chuyende cd ON cd.Machuyende = dtch.Machuyende WHERE dtch.Madethi = :ma_de_thi ORDER BY dtch.Thutucau ASC";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
+            return $this->data;
+        }
         public function themDeThiCauHoi($data){
             $sql = "INSERT INTO {$this->table}(Noidung, Dokho, Dangcauhoi, Thutucau, Sodiem, Loigiai, Macauhoi, Madethi, Machuyende) 
             VALUES(:noi_dung_cau_hoi, :do_kho, :dang_cau_hoi, :thu_tu_cau, :so_diem, :loi_giai, :ma_cau_hoi, :ma_de_thi, :ma_chuyen_de);";
@@ -35,4 +42,18 @@
             $this->data = $this->query($sql, $params, false);
             return $this->data;
         }
+        public function thongKeChuyenDe($ma_de_thi){
+            //Thống kế các chuyên đề của câu hỏi trong đề thi và số lượng câu 
+            $sql = "SELECT cd.Tenchuyende, COUNT(dtch.Machuyende) as Soluong FROM {$this->table} dtch 
+            LEFT JOIN chuyende cd ON dtch.Machuyende = cd.Machuyende  WHERE Madethi = :ma_de_thi  
+            GROUP BY cd.Machuyende, cd.Tenchuyende;";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
+            return $this->data;
+        }   
+        public function thongKeDoKho($ma_de_thi){
+            //Thống kế các chuyên đề của câu hỏi trong đề thi và số lượng câu 
+            $sql = "SELECT Dokho, COUNT(Dokho) as Soluong FROM {$this->table} WHERE Madethi = :ma_de_thi GROUP BY Dokho";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
+            return $this->data;
+        }   
     }

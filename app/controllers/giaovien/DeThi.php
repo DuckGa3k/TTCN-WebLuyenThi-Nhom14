@@ -781,4 +781,77 @@
             }
             return false;
         }
+
+        public function chitietdethi($ma_de_thi){
+            $this->data['content'] = "dethi/xemchitiet";
+            $this->data['title'] = "Chi tiết đề thi";
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['sub_content']["da_dang_nhap"] = true;
+            $this->data['custom_js'][0] = "xemchitietdethi";
+            $this->data['special_link'][0] = '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>';
+            $this->data['special_link'][1] = '<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>';
+            $thong_tin_de_thi = $this->DeThiModel->layDeThiTheoMa($ma_de_thi);
+            if($thong_tin_de_thi === false){
+                $this->render("layouts/giaovien_layout", $this->data);
+                return;
+            }
+            $thong_tin_de_thi['Tongdiem'] = 0;
+            $de_thi_cau_hoi = $this->DeThiCauHoiModel->layChiTietDeThiCauHoiTheoMaDeThi($ma_de_thi);
+            foreach($de_thi_cau_hoi as &$cau_hoi){
+                $cau_hoi['lua_chon'] = $this->DeThiCauHoiLuaChonModel->layLuaChonTheoMaDeThiCauHoi($cau_hoi['Madethicauhoi']);
+                $thong_tin_de_thi['Tongdiem'] += $cau_hoi['Sodiem'];
+            }
+            $this->data['sub_content']['thong_tin_de_thi'] = $thong_tin_de_thi;
+            $this->data['sub_content']['de_thi_cau_hoi'] = $de_thi_cau_hoi;
+            $this->render("layouts/giaovien_layout", $this->data);
+        }
+        public function thongkechuyende($ma_de_thi){
+            $result = $this->DeThiCauHoiModel->thongKeChuyenDe($ma_de_thi);
+            $response['status'] = false; 
+            if(!empty($result)){
+                $response['labels'] = [];
+                $response['count'] = [];
+                foreach($result as $chuyen_de){
+                    $response['labels'][] = $chuyen_de['Tenchuyende'];
+                    $response['count'][] = $chuyen_de['Soluong'];
+                }
+                $response['status'] = true; 
+            }
+            echo json_encode($response);
+        }
+        public function thongkedokho($ma_de_thi){
+            $result = $this->DeThiCauHoiModel->thongKeDoKho($ma_de_thi);
+            $response['status'] = false; 
+            
+
+            if(!empty($result)){
+                $defaulDoKho = [
+                    'Nhận biết' => 0,
+                    'Thông hiểu' => 0,
+                    'VD' => 0,
+                    'VDC' => 0,
+                ];
+                $dbDoKho = [];
+                foreach($result as $do_kho){
+                    $dbDoKho[$do_kho['Dokho']] = $do_kho['Soluong'];
+                }
+                $finalDoKho = array_replace($defaulDoKho, $dbDoKho);
+                //đổi VD thành Vận dụng và VDC thành Vận dụng cao
+                $finalDoKho['Vận dụng'] = $finalDoKho['VD'];
+                unset($finalDoKho['VD']);
+                $finalDoKho['Vận dụng cao'] = $finalDoKho['VDC'];
+                unset($finalDoKho['VDC']);
+                // Tách thành cấu hình labels và data chuẩn cho Chart.js
+                $response = [
+                    'labels' => array_keys($finalDoKho), // vd ['Nhận biết', 'Thông hiểu', 'Vận dung', 'Vận dụng cao']
+                    'count' => array_values($finalDoKho) // vd [4, 5, 0, 2]
+                ];
+                $response['status'] = true; 
+            }
+            echo json_encode($response);
+        }
     }

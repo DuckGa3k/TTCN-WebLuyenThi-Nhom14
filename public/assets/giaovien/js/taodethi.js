@@ -393,7 +393,7 @@ function layCauHoiVaThemVaoDSCauHoiDeThi(ma_cau_hoi){
                 } 
                 case "Điền đáp án":{
                     luachon = `<p class="my-1 text-success">
-                                <strong>Đáp án: </strong> ${data.Luachon[0]['Noidung']}
+                                <i class="fa-solid fa-key me-1"></i><strong>Đáp án: </strong> ${data.Luachon[0]['Noidung']}
                                 </p>`;
                     break;
                 } 
@@ -1201,12 +1201,12 @@ function thongKeChuyenDe(){
                 tenchuyende = "Chưa chọn chuyên đề";
             }
             statChuyenDe.innerHTML +=`
-            <div class="d-flex mb-1 gap-2">
+            <div class="d-flex align-items-center mb-1 gap-2 pb-2 border-bottom">
                 <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tenchuyende}</strong></p>
                 <div class="col-6 progress-container">
                     <div class="progress-bar" style="width: ${phantram}%;"><span class="fs-6">${phantram.toFixed(2)}%</span></div>
                 </div>
-                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
+                <p class="col-2 mb-0">[${soluong} câu]</p>
             </div>`; 
         }
     }
@@ -1255,14 +1255,35 @@ function thongKeDoKho(){
             if(tendokho == "-- Chọn độ khó --"){
                 tendokho = "Chưa chọn độ khó";
             }
-            statDoKho.innerHTML +=`
-            <div class="d-flex mb-1 gap-2">
-                <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tendokho}</strong></p>
-                <div class="col-6 progress-container">
-                    <div class="progress-bar" style="width: ${phantram}%;">${phantram.toFixed(2)}%</div>
-                </div>
-                <p class="phan-tram col-2 mb-0">(${soluong}/${tongsocau} câu)</p>
-            </div>`; 
+            let bg_color = '#4caf4f6d'; //màu gốc
+            switch(tendokho){
+                case "Nhận biết" : bg_color = 'rgba(54, 163, 235, 0.7)'; break;
+                case "Thông hiểu" : bg_color = 'rgba(75, 192, 192, 0.7)'; break;
+                case "Vận dụng" : bg_color = 'rgba(255, 206, 86, 0.7)'; break;
+                case "Vận dụng cao" : bg_color = 'rgba(255, 99, 132, 0.7)'; break;
+            }
+            if(tendokho != 'Chưa chọn độ khó'){
+                statDoKho.innerHTML +=`
+                <div class="d-flex align-items-center mb-1 gap-2 pb-2 border-bottom">
+                    <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tendokho}</strong></p>
+                    <div class="col-6 progress-container">
+                        <div class="progress-bar" style="width: ${phantram}%; background-color:${bg_color}">${phantram.toFixed(2)}%</div>
+                    </div>
+                    <p class="col-2 mb-0">[${soluong} câu]</p>
+                </div>`; 
+            }else{
+                if(soluong != 0){ //nếu số lượng = 0 thì ko hiển thị dòng Chưa chọn câu hỏi
+                    statDoKho.innerHTML +=`
+                    <div class="d-flex align-items-center mb-1 gap-2 pb-2 border-bottom">
+                        <p class="ten-chuyen-de col-4 mb-0 text-nowrap"><strong>${tendokho}</strong></p>
+                        <div class="col-6 progress-container">
+                            <div class="progress-bar" style="width: ${phantram}%; background-color:${bg_color}">${phantram.toFixed(2)}%</div>
+                        </div>
+                        <p class="col-2 mb-0">[${soluong} câu]</p>
+                    </div>`; 
+                }
+            }
+            
         }
     }
 }

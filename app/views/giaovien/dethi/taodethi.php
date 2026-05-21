@@ -284,8 +284,8 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body" id="stat-de-thi-body">
-        <p>Tổng số câu: <span id="stat-tong-cau" class="fw-bold">0</span></p>
-        <p>Tổng số điểm: <span id="stat-tong-diem" class="fw-bold">0</span></p>
+        <p>Tổng số câu: <span class="fw-bold text-primary" id="stat-tong-cau">0</span></p>
+        <p>Tổng số điểm: <span class="fw-bold text-danger" id="stat-tong-diem">0</span></p>
         <p>Tỷ lệ chuyên đề:</p>
         <div id="stat-chuyen-de" class="p-2"> 
         </div>

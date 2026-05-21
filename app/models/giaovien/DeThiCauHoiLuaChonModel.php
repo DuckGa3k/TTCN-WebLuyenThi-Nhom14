@@ -13,4 +13,9 @@
             false);
             return $this->data;
         }
+        public function layLuaChonTheoMaDeThiCauHoi($madethi_cauhoi){
+            $sql = "SELECT Madethi_cauhoi_luachon, Noidung, Ladapandung FROM {$this->table} WHERE Madethi_cauhoi = :madethi_cauhoi ORDER BY Thutu ASC";
+            $this->data = $this->query($sql, [":madethi_cauhoi"=>$madethi_cauhoi], true)->fetchAll();
+            return $this->data;
+        }
     }

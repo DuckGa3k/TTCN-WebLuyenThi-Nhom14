@@ -275,6 +275,7 @@
             $this->data['sub_content']['la_ban_nhap'] = $la_ban_nhap;
 
             //Dữ liệu câu hỏi
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $chi_tiet_cau_hoi = $this->CauHoiModel->layChiTietCauHoi($ma_cau_hoi);
             if($chi_tiet_cau_hoi === false){ //nếu ko tìm thấy câu hỏi, chứng tỏ người dùng cx ko đc sửa câu hỏi đó
                 $this->render("layouts/giaovien_layout", $this->data); 
@@ -282,7 +283,6 @@
             }
             $chi_tiet_cau_hoi["Luachon"] = $this->LuaChonModel->layLuaChonTheoMaCauHoi($chi_tiet_cau_hoi['Macauhoi']);
             $this->data['sub_content']['cau_hoi'] = $chi_tiet_cau_hoi;
-            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->data['sub_content']['dsChuyenDe'] = $this->ChuyenDeModel->layDSChuyenDeCungMonHoc();
             $this->render("layouts/giaovien_layout", $this->data);
         }
@@ -436,6 +436,7 @@
             $this->data['custom_js'][0] = "taobansaocauhoi";
 
             //Dữ liệu câu hỏi
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $chi_tiet_cau_hoi = $this->CauHoiModel->layChiTietCauHoi($ma_cau_hoi);
             if($chi_tiet_cau_hoi === false){ //nếu ko tìm thấy câu hỏi, chứng tỏ người dùng cx ko đc sửa câu hỏi đó
                 $this->render("layouts/giaovien_layout", $this->data); 
@@ -443,7 +444,6 @@
             }
             $chi_tiet_cau_hoi["Luachon"] = $this->LuaChonModel->layLuaChonTheoMaCauHoi($chi_tiet_cau_hoi['Macauhoi']);
             $this->data['sub_content']['cau_hoi'] = $chi_tiet_cau_hoi;
-            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
             $this->data['sub_content']['dsChuyenDe'] = $this->ChuyenDeModel->layDSChuyenDeCungMonHoc();
             $this->render("layouts/giaovien_layout", $this->data);
         }
