@@ -37,7 +37,14 @@
                     header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học đã tồn tại'));
                     exit;
                 }
-                
+                if(empty($tenLop) || mb_strlen($tenLop) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học phải từ 3 ký tự trở lên'));
+                    exit;
+                }
+                if(htmlspecialchars($tenLop) !== $tenLop) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
+                    exit;
+                }
                 // Chuẩn hóa dữ liệu POST để khớp với tên cột CSDL (viết hoa chữ cái đầu)
                 $postData = [
                     'Tenlop'    => $tenLop,
@@ -85,6 +92,14 @@
         if (!empty($giangVienId)) {
             $this->LopHocModel->updateGiaoVien($id, $giangVienId);
         }
+        if(htmlspecialchars($postData['Tenlop']) !== $postData['Tenlop']) {
+            header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
+            exit;
+        }
+         if(empty($postData['Tenlop']) || mb_strlen($postData['Tenlop']) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học phải từ 3 ký tự trở lên'));
+                    exit;
+                }
 
         // Cập nhật danh sách học viên
         $hocvienIds = $_POST['hocvien'] ?? [];

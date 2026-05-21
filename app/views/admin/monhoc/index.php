@@ -3,7 +3,7 @@
     $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
     
     $this->render('admin/monhoc/add', $data);
-    $this->render('admin/monhoc/update', $data);
+    $this->render('admin/monhoc/edit', $data);
 ?>
 <!doctype html>
 <html lang="vi">

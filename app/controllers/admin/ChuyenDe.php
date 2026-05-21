@@ -29,6 +29,21 @@
                     $this->render('admin/chuyende/add', $this->data);
                     return;
                 }
+                if(htmlspecialchars($_POST['Tenchuyende']) !== $_POST['Tenchuyende'] || !preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])) {
+                    $this->data['error'] = 'Tên chuyên đề không được chứa ký tự đặc biệt hoặc biểu tượng';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
+                 if(empty($_POST['Tenchuyende']) || mb_strlen($_POST['Tenchuyende']) < 3) {
+                    $this->data['error'] = 'Tên chuyên đề phải từ 3 ký tự trở lên';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
+                 if(empty($_POST['Mamonhoc'])) {
+                    $this->data['error'] = 'Vui lòng chọn môn học cho chuyên đề';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
 
                 $check = $this->ChuyenDeModel->addChuyenDe($_POST);
                 if ($check) {
@@ -47,7 +62,25 @@
                     'Tenchuyende' => $_POST['Tenchuyende'] ?? '',
                     'Mamonhoc'    => $_POST['Mamonhoc'] ?? ''
                 ];
-
+                if ($this->ChuyenDeModel->checkExistTopicName($postData['Tenchuyende'], $postData['Mamonhoc'], $id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Tên chuyên đề đã tồn tại trong môn học này'));
+                    exit;
+                }
+                if( htmlspecialchars($_POST['Tenchuyende']) !== $_POST['Tenchuyende'] || !preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])||!preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])) {
+                    $this->data['error'] = 'Tên chuyên đề không được chứa ký tự đặc biệt';
+                    $this->render('admin/chuyende/index', $this->data);
+                    return;
+                }
+                 if(empty($_POST['Tenchuyende']) || mb_strlen($_POST['Tenchuyende']) < 3) {
+                    $this->data['error'] = 'Tên chuyên đề phải từ 3 ký tự trở lên';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
+                 if(empty($_POST['Mamonhoc'])) {
+                    $this->data['error'] = 'Vui lòng chọn môn học cho chuyên đề';
+                    $this->render('admin/chuyende/add', $this->data);
+                    return;
+                }
                 $check = $this->ChuyenDeModel->updateChuyenDe($id, $postData);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende');

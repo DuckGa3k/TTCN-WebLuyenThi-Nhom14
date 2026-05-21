@@ -68,7 +68,7 @@
                                     <td><?= $giaovien['Email'] ?></td>
                                     <td><?= $giaovien['SDT'] ?></td>
                                     <td><?= $giaovien['Gioitinh'] ?></td>
-                                    <td><?= $giaovien['Ngaysinh'] ?></td>
+                                    <td><?= date('d/m/Y', strtotime($giaovien['Ngaysinh'])) ?></td>
                                     <td>
                                         <?php $isActive = ($giaovien['Trangthai'] === 'Đang hoạt động'); ?>
                                         <form action="<?= _WEB_ROOT ?>/admin/giaovien/toggleStatus/<?= $giaovien['Manguoidung'] ?>" method="POST" class="d-inline">
@@ -87,7 +87,7 @@
                                             data-email="<?= htmlspecialchars($giaovien['Email']) ?>"
                                             data-sdt="<?= htmlspecialchars($giaovien['SDT'] ?? '') ?>"
                                             data-gioitinh="<?= htmlspecialchars($giaovien['Gioitinh'] ?? '') ?>"
-                                            data-ngaysinh="<?= htmlspecialchars($giaovien['Ngaysinh'] ?? '') ?>"
+                                            data-ngaysinh="<?= htmlspecialchars($giaovien['Ngaysinh'] ?? 'd') ?>"
                                         >
                                             Sửa
                                         </button>

@@ -21,7 +21,15 @@
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học đã tồn tại'));
                     exit;
                 }
-
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenmonhoc'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học không được chứa ký tự đặc biệt'));
+                    exit;
+                }
+                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 3 ký tự trở lên'));
+                    exit;   
+                }
+                
                 $check = $this->MonHocModel->addMonHoc($_POST);
                 if ($check) {
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc');
@@ -38,6 +46,14 @@
                 if ($this->MonHocModel->checkExistSubjectName($_POST['Tenmonhoc'], $id)) {
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học đã tồn tại'));
                     exit;
+                }
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenmonhoc'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học không được chứa ký tự đặc biệt'));
+                    exit;
+                }
+                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 1) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 1 ký tự trở lên'));
+                    exit;   
                 }
 
                 $check = $this->MonHocModel->updateMonHoc($id, $_POST);
@@ -59,4 +75,5 @@
             header('Location: ' . _WEB_ROOT . '/admin/monhoc');
             exit;
         }
+    
     }

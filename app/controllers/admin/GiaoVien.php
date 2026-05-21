@@ -36,8 +36,11 @@
                 $postData['Vaitro'] = 'Giáo viên';
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || preg_match('/[0-9]/', $postData['Hoten'])) {
+                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || !preg_match('/[0-9]/', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên giáo viên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
+                }
+                if(htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || !preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])    ) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Chưa chọn giới tính')); exit;
@@ -86,6 +89,12 @@
                 // Kiểm tra tính hợp lệ dữ liệu
                 if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || preg_match('/[0-9]/', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
+                }
+                if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Chưa chọn giới tính')); exit;
+                }
+                if(htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || !preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])    ) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
                 }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;

@@ -41,8 +41,11 @@
                 $postData = $_POST;
                 
                 // Luồng phụ 1: Kiểm tra tính hợp lệ
-                if (empty($postData['Hoten']) || preg_match('/[0-9]/', $postData['Hoten'])) {
+                if (empty($postData['Hoten']) || !preg_match('/[0-9]/', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên không được chứa chữ số')); exit;
+                }
+                if(empty($postData['Hoten']) || htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || !preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])    ) {
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn giới tính')); exit;
@@ -52,6 +55,14 @@
                 }
                 if (empty($postData['Ngaysinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn ngày sinh')); exit;
+                }
+                if (!empty($postData['Ngaysinh'])) {
+                    $dob = new DateTime($postData['Ngaysinh']);
+                    $now = new DateTime();
+                    $age = $now->diff($dob)->y;
+                    if ($dob > $now || $age < 15 || $age > 28) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Ngày sinh không hợp lệ (Học viên phải từ 15-28 tuổi)')); exit;
+                    }
                 }
                 if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email không hợp lệ')); exit;
@@ -185,6 +196,10 @@
                             $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' không được chứa chữ số.";
                             continue;
                         }
+                        if(preg_match('/^[\p{L}\s]+$/u', $studentData['Hoten']) === 0) {
+                            $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' không được chứa ký tự đặc biệt.";
+                            continue;
+                        }
                         if (!filter_var($studentData['Email'], FILTER_VALIDATE_EMAIL)) {
                             $errors[] = "Dòng {$row}: Email không hợp lệ.";
                             continue;
@@ -251,6 +266,9 @@
                 if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || preg_match('/[0-9]/', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
                 }
+                    if(htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
+                    }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;
                 }
@@ -263,8 +281,8 @@
                     $dob = new DateTime($postData['Ngaysinh']);
                     $now = new DateTime();
                     $age = $now->diff($dob)->y;
-                    if ($dob > $now || $age < 15 || $age > 19) {
-                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Ngày sinh không hợp lệ (Học viên phải từ 15-19 tuổi)')); 
+                    if ($dob > $now || $age < 15 || $age > 28) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Ngày sinh không hợp lệ (Học viên phải từ 15-28 tuổi)')); 
                         exit;
                     }
                 } else {

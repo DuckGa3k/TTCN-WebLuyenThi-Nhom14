@@ -29,8 +29,8 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Ngày sinh <span class="text-danger">*</span></label>
-                            <input type="date" name="Ngaysinh" id="editNgaySinh" class="form-control" required max="<?= date('Y-m-d', strtotime('-15 years')) ?>" min="<?= date('Y-m-d', strtotime('-19 years')) ?>">
-                            <div class="invalid-feedback">Ngày sinh không hợp lệ (Học viên từ 15-19 tuổi).</div>
+                            <input type="date" name="Ngaysinh" id="editNgaySinh" class="form-control" required max="<?= date('Y-m-d', strtotime('-15 years')) ?>" min="<?= date('Y-m-d', strtotime('-28 years')) ?>">
+                            <div class="invalid-feedback">Ngày sinh không hợp lệ (Học viên từ 15-28 tuổi).</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Email (Tên tài khoản) <span class="text-danger">*</span></label>

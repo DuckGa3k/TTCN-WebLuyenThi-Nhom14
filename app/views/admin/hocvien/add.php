@@ -33,8 +33,8 @@
                         <!-- Ngày sinh -->
                         <div class="col-md-6">
                             <label for="ngaySinh" class="form-label small fw-bold">Ngày sinh <span class="text-danger">*</span></label>
-                            <input type="date" class="form-control" id="ngaySinh" name="Ngaysinh" required>
-                            <div class="invalid-feedback">Vui lòng chọn ngày sinh.</div>
+                            <input type="date" class="form-control" id="ngaySinh" name="Ngaysinh" required max="<?= date('Y-m-d', strtotime('-15 years')) ?>" min="<?= date('Y-m-d', strtotime('-28 years')) ?>">
+                            <div class="invalid-feedback">Ngày sinh không hợp lệ (Học viên từ 15-28 tuổi).</div>
                         </div>
                         <!-- Email -->
                         <div class="col-md-6">
