@@ -29,7 +29,7 @@
                     $this->render('admin/chuyende/add', $this->data);
                     return;
                 }
-                if(htmlspecialchars($_POST['Tenchuyende']) !== $_POST['Tenchuyende'] || !preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])) {
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])) {
                     $this->data['error'] = 'Tên chuyên đề không được chứa ký tự đặc biệt hoặc biểu tượng';
                     $this->render('admin/chuyende/add', $this->data);
                     return;
@@ -47,7 +47,7 @@
 
                 $check = $this->ChuyenDeModel->addChuyenDe($_POST);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/chuyende');
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?success=' . urlencode('Thêm chuyên đề thành công'));
                     exit;
                 }
             }
@@ -66,7 +66,7 @@
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Tên chuyên đề đã tồn tại trong môn học này'));
                     exit;
                 }
-                if( htmlspecialchars($_POST['Tenchuyende']) !== $_POST['Tenchuyende'] || !preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])||!preg_match('/^[\p{L}\d\s]+$/u', $_POST['Tenchuyende'])) {
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $postData['Tenchuyende'])) {
                     $this->data['error'] = 'Tên chuyên đề không được chứa ký tự đặc biệt';
                     $this->render('admin/chuyende/index', $this->data);
                     return;
@@ -83,7 +83,7 @@
                 }
                 $check = $this->ChuyenDeModel->updateChuyenDe($id, $postData);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/chuyende');
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?success=' . urlencode('Cập nhật chuyên đề thành công'));
                     exit;
                 } else {
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Cập nhật chuyên đề thất bại'));
@@ -103,7 +103,7 @@
             }
 
             $this->ChuyenDeModel->deleteChuyenDe($id);
-            header('Location: ' . _WEB_ROOT . '/admin/chuyende');
+            header('Location: ' . _WEB_ROOT . '/admin/chuyende?success=' . urlencode('Xóa chuyên đề thành công'));
             exit;
         }
     }

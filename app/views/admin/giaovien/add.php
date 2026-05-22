@@ -42,6 +42,14 @@
                             <input type="text" class="form-control bg-light" value="123456" readonly disabled>
                             <input type="hidden" name="Matkhau" value="123456">
                         </div>
+                        <!-- Trạng thái -->
+                        <div class="col-md-6">
+                            <label for="trangThai" class="form-label small fw-bold">Trạng thái</label>
+                            <select class="form-select" id="trangThai" name="Trangthai">
+                                <option value="Đang hoạt động" selected>Đang hoạt động</option>
+                                <option value="Dừng hoạt động">Dừng hoạt động</option>
+                            </select>
+                        </div>
                         <!-- Lớp học -->
                         <div class="col-12">
                             <label class="form-label small fw-bold d-block">Lớp học (Chọn một hoặc nhiều)</label>

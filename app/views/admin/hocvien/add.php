@@ -66,6 +66,14 @@
                                 <?php endif; ?>
                             </div>
                         </div>
+                        <!-- Trạng thái -->
+                        <div class="col-md-6">
+                            <label for="trangThai" class="form-label small fw-bold">Trạng thái</label>
+                            <select class="form-select" id="trangThai" name="Trangthai">
+                                <option value="Đang hoạt động" selected>Đang hoạt động</option>
+                                <option value="Dừng hoạt động">Dừng hoạt động</option>
+                            </select>
+                        </div>  
                     </div>
                 </div>
                 <div class="modal-footer">

@@ -45,7 +45,7 @@ $this->render('admin/chuyende/edit', $data);
                 <table class="table table-hover mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">ID</th>
+                            <th class="ps-4">Mã chuyên đề</th>
                             <th>Tên chuyên đề</th>
                             <th>Thuộc môn học</th>
                             <th class="text-end pe-4">Hành động</th>

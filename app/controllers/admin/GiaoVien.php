@@ -36,11 +36,8 @@
                 $postData['Vaitro'] = 'Giáo viên';
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || !preg_match('/[0-9]/', $postData['Hoten'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên giáo viên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
-                }
-                if(htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || !preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])    ) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
+                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên giáo viên phải từ 3 ký tự trở lên và không chứa chữ số hay ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Chưa chọn giới tính')); exit;
@@ -74,7 +71,7 @@
 
                 $check = $this->GiaoVienModel->addNguoiDung($postData);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien');
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?success=' . urlencode('Thêm giáo viên thành công'));
                     exit;
                 }
             }
@@ -87,14 +84,11 @@
                 $postData = $_POST;
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || mb_strlen($postData['Hoten']) < 3 || preg_match('/[0-9]/', $postData['Hoten'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số')); exit;
+                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số hay ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Chưa chọn giới tính')); exit;
-                }
-                if(htmlspecialchars($postData['Hoten']) !== $postData['Hoten'] || !preg_match('/^[\p{L}\s]+$/u', $postData['Hoten'])    ) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên không được chứa ký tự đặc biệt')); exit;
                 }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;
@@ -102,7 +96,11 @@
                 if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email không hợp lệ')); exit;
                 }
-
+                 // Kiểm tra email tồn tại (trừ chính giáo viên đang sửa)   
+                 if ($this->GiaoVienModel->checkExistAccount($postData['Email'] ?? '', $id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email này đã được đăng ký cho một giáo viên khác.'));
+                    exit;
+                }
                 // Kiểm tra ngày sinh hợp lý (Từ 22 - 65 tuổi)
                 if (!empty($postData['Ngaysinh'])) {
                     $dob = new DateTime($postData['Ngaysinh']);
@@ -124,7 +122,7 @@
 
                 $check = $this->GiaoVienModel->updateNguoiDung($id, $postData);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien');
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?success=' . urlencode('Cập nhật thông tin giáo viên thành công'));
                     exit;
                 }
             }
@@ -132,7 +130,7 @@
         public function toggleStatus($id) {
             $status = $_POST['status'] ?? 'Khóa';
             $this->GiaoVienModel->updateStatus($id, $status);
-            header('Location: ' . _WEB_ROOT . '/admin/giaovien');
+            header('Location: ' . _WEB_ROOT . '/admin/giaovien?success=' . urlencode('Cập nhật trạng thái giáo viên thành công'));
             exit;
         }
         public function delete($id){
@@ -143,7 +141,7 @@
             }
 
             $this->GiaoVienModel->deleteNguoiDung($id);
-            header('Location: ' . _WEB_ROOT . '/admin/giaovien');
+            header('Location: ' . _WEB_ROOT . '/admin/giaovien?success=' . urlencode('Xóa giáo viên thành công'));
             exit;
         }
     }

@@ -44,17 +44,24 @@
             </div>
         <?php endif; ?>
 
+        <?php if (isset($_GET['success'])): ?>
+            <div class="alert alert-success alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
+                <i class="bi bi-check-circle-fill me-2"></i><strong>Thành công:</strong> <?= htmlspecialchars($_GET['success']) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
+
         <div class="card">
             <div class="card-body p-0">
                 <table class="table table-hover mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">ID</th>
+                            <th class="ps-4">Mã giáo viên</th>
                             <th>Họ tên</th>
                             <th>Email</th>
                             <th>Số điện thoại</th>
-                            <th>Giới tính</th>
                             <th>Ngày sinh</th>
+                            <th>Giới tính</th>
                             <th>Trạng thái</th>
                             <th class="text-end pe-4">Hành động</th>
                         </tr>
@@ -67,15 +74,15 @@
                                     <td class="fw-bold"><?= $giaovien['Hoten'] ?></td>
                                     <td><?= $giaovien['Email'] ?></td>
                                     <td><?= $giaovien['SDT'] ?></td>
-                                    <td><?= $giaovien['Gioitinh'] ?></td>
                                     <td><?= date('d/m/Y', strtotime($giaovien['Ngaysinh'])) ?></td>
+                                    <td><?= $giaovien['Gioitinh'] ?></td>
                                     <td>
                                         <?php $isActive = ($giaovien['Trangthai'] === 'Đang hoạt động'); ?>
                                         <form action="<?= _WEB_ROOT ?>/admin/giaovien/toggleStatus/<?= $giaovien['Manguoidung'] ?>" method="POST" class="d-inline">
                                             <input type="hidden" name="status" value="<?= $isActive ? 'Khóa' : 'Đang hoạt động' ?>">
                                             <button type="submit" class="border-0 bg-transparent p-0">
                                                 <span class="badge <?= $isActive ? 'badge-active' : 'badge-inactive' ?>" style="cursor: pointer;" title="Nhấn để đổi trạng thái">
-                                                    <?= $isActive ? 'Đang hoạt động' : 'Khóa' ?>
+                                                    <?= $isActive ? 'Đang hoạt động' : 'Dừng hoạt động' ?>
                                                 </span>
                                             </button>
                                         </form>

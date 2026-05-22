@@ -41,7 +41,7 @@
                     header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học phải từ 3 ký tự trở lên'));
                     exit;
                 }
-                if(htmlspecialchars($tenLop) !== $tenLop) {
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $tenLop)) {
                     header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
                     exit;
                 }
@@ -65,7 +65,7 @@
                     if (!empty($hocvienIds)) {
                         $this->LopHocModel->syncStudents($id, $hocvienIds);
                     }
-                    header('Location: ' . _WEB_ROOT . '/admin/lophoc');
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Thêm lớp học thành công'));
                     exit;
                 }
             }
@@ -92,7 +92,7 @@
         if (!empty($giangVienId)) {
             $this->LopHocModel->updateGiaoVien($id, $giangVienId);
         }
-        if(htmlspecialchars($postData['Tenlop']) !== $postData['Tenlop']) {
+        if(!preg_match('/^[\p{L}\d\s]+$/u', $postData['Tenlop'])) {
             header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
             exit;
         }
@@ -106,7 +106,7 @@
         $this->LopHocModel->syncStudents($id, $hocvienIds);
         
         // Đưa lệnh chuyển hướng ra ngoài câu điều kiện if để luôn luôn quay về trang danh sách
-        header('Location: ' . _WEB_ROOT . '/admin/lophoc');
+        header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Cập nhật thông tin lớp học thành công'));
         exit;
     }
 }
@@ -120,7 +120,7 @@
                 $newStatus = $isActive ? 'Dừng hoạt động' : 'Đang hoạt động';
                 $this->LopHocModel->updateStatus($id, $newStatus);
             }
-            header('Location: ' . _WEB_ROOT . '/admin/lophoc');
+            header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Cập nhật trạng thái lớp học thành công'));
             exit;
         }
 
@@ -133,7 +133,7 @@
             }
 
             $this->LopHocModel->deleteLopHoc($id);
-            header('Location: ' . _WEB_ROOT . '/admin/lophoc');
+            header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Xóa lớp học thành công'));
             exit;
         }
         

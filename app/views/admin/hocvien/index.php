@@ -59,7 +59,7 @@
                 <table class="table table-hover mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-4">ID</th>
+                            <th class="ps-4">Mã học viên</th>
                             <th>Họ tên</th>
                             <th>Email</th>
                             <th>Số điện thoại</th>

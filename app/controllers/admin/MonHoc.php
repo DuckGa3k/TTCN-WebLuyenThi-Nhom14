@@ -32,7 +32,7 @@
                 
                 $check = $this->MonHocModel->addMonHoc($_POST);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/monhoc');
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?success=' . urlencode('Thêm môn học thành công'));
                     exit;
                 }
             }
@@ -58,7 +58,7 @@
 
                 $check = $this->MonHocModel->updateMonHoc($id, $_POST);
                 if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/monhoc');
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?success=' . urlencode('Cập nhật thông tin môn học thành công'));
                     exit;
                 }
             }
@@ -72,7 +72,7 @@
             }
 
             $this->MonHocModel->deleteMonHoc($id);
-            header('Location: ' . _WEB_ROOT . '/admin/monhoc');
+            header('Location: ' . _WEB_ROOT . '/admin/monhoc?success=' . urlencode('Xóa môn học thành công'));
             exit;
         }
     
