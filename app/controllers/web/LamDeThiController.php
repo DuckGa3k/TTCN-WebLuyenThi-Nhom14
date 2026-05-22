@@ -15,6 +15,17 @@ class LamDeThiController extends Controller
 
     public function index($madethi = 0)
     {
+        if (!isset($_SESSION['user_id'])) {
+
+            echo "
+    <script>
+        alert('Bạn phải đăng nhập để làm bài thi!');
+        window.location.href = '" . _WEB_ROOT . "/login';
+    </script>
+    ";
+
+            exit;
+        }
         /*
         =========================
         DATA
@@ -115,72 +126,96 @@ class LamDeThiController extends Controller
         );
     }
     public function chuanBi($madethi = 0)
-{
-    // =========================
-    // LẤY THÔNG TIN ĐỀ
-    // =========================
-    $deThi =
-        $this->DeThiModel
+    {
+        // CHECK LOGIN
+        if (!isset($_SESSION['user_id'])) {
+
+            echo "
+    <script>
+        alert('Bạn phải đăng nhập để làm bài thi!');
+        window.location.href = '" . _WEB_ROOT . "/login';
+    </script>
+    ";
+
+            exit;
+        }
+
+        // =========================
+        // LẤY THÔNG TIN ĐỀ
+        // =========================
+        $deThi =
+            $this->DeThiModel
             ->layThongTinDeThi($madethi);
 
-    // =========================
-    // LẤY DANH SÁCH CÂU HỎI
-    // =========================
+        // =========================
+        // LẤY DANH SÁCH CÂU HỎI
+        // =========================
 
-    $dsCauHoi =
-        $this->DeThiModel
+        $dsCauHoi =
+            $this->DeThiModel
             ->layDanhSachCauHoi($madethi);
 
-    $soCau = count($dsCauHoi);
+        $soCau = count($dsCauHoi);
 
-    // =========================
-    // VIEW
-    // =========================
+        // =========================
+        // VIEW
+        // =========================
 
-    $this->data['title'] = 'Chuẩn bị làm bài';
+        $this->data['title'] = 'Chuẩn bị làm bài';
 
-    $this->data['content'] = 'lamdethi/chuanbi';
+        $this->data['content'] = 'lamdethi/chuanbi';
 
-    // =========================
-    // CSS
-    // =========================
+        // =========================
+        // CSS
+        // =========================
 
-    $this->data['custom_css'][] = 'header';
+        $this->data['custom_css'][] = 'header';
 
-    $this->data['custom_css'][] = 'footer';
+        $this->data['custom_css'][] = 'footer';
 
-    $this->data['custom_css'][] = 'lamdethi';
+        $this->data['custom_css'][] = 'lamdethi';
 
-    $this->data['custom_css'][] = 'chuanbi';
+        $this->data['custom_css'][] = 'chuanbi';
 
-    // =========================
-    // JS
-    // =========================
+        // =========================
+        // JS
+        // =========================
 
-    $this->data['custom_js'][] = 'header';
+        $this->data['custom_js'][] = 'header';
 
-    // =========================
-    // SUB CONTENT
-    // =========================
+        // =========================
+        // SUB CONTENT
+        // =========================
 
-    $this->data['sub_content'] = [
+        $this->data['sub_content'] = [
 
-        'deThi' => $deThi,
+            'deThi' => $deThi,
 
-        'soCau' => $soCau
-    ];
+            'soCau' => $soCau
+        ];
 
-    // =========================
-    // RENDER
-    // =========================
+        // =========================
+        // RENDER
+        // =========================
 
-    $this->render(
-        'layouts/client_layout',
-        $this->data
-    );
-}
+        $this->render(
+            'layouts/client_layout',
+            $this->data
+        );
+    }
     public function nopBai()
     {
+        if (!isset($_SESSION['user_id'])) {
+
+            echo "
+    <script>
+        alert('Bạn phải đăng nhập để làm bài thi!');
+        window.location.href = '" . _WEB_ROOT . "/login';
+    </script>
+    ";
+
+            exit;
+        }
         // =========================
         // LẤY DỮ LIỆU FORM
         // =========================
@@ -221,7 +256,7 @@ class LamDeThiController extends Controller
 
 
 
-           'Mahocvien' => $_SESSION['user_id'],
+            'Mahocvien' => $_SESSION['user_id'],
 
             'Madethi' => $madethi
         ];

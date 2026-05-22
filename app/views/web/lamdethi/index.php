@@ -2,7 +2,7 @@
 EXAM HEADER
 ========================= -->
 
-<<form method="POST"
+<form method="POST"
     action="<?php echo _WEB_ROOT ?>/LamDeThiController/nopBai">
     <!-- MÃ ĐỀ -->
 
@@ -277,38 +277,36 @@ EXAM HEADER
 
                                 <?php if ($cauHoi['Dangcauhoi'] == 'Nhận định'): ?>
 
-                                    <?php foreach ($cauHoi['luachon'] as $luaChon): ?>
+                                    <div class="tf-result-list">
 
-                                        <div class="true-false-item">
+                                        <?php foreach ($cauHoi['luachon'] as $luaChon): ?>
 
-                                            <!-- PHÁT BIỂU -->
+                                            <div class="tf-result-row">
 
-                                            <div class="statement-text">
+                                                <!-- NỘI DUNG -->
 
-                                                <?php echo $luaChon['Noidung']; ?>
+                                                <div class="tf-result-question">
 
-                                            </div>
+                                                    <div class="tf-result-text">
+                                                        <?php echo $luaChon['Noidung']; ?>
+                                                    </div>
 
+                                                </div>
 
-                                            <!-- ĐÚNG / SAI -->
-
-                                            <div class="true-false-options">
 
 
                                                 <!-- ĐÚNG -->
 
-                                                <label class="tf-option">
+                                                <label class="tf-result-option">
 
                                                     <input
                                                         type="radio"
-
                                                         name="nhandinh[<?php echo $luaChon['Madethi_cauhoi_luachon']; ?>]"
-
                                                         value="1">
 
-                                                    <span>
-                                                        Đúng
-                                                    </span>
+                                                    <div class="tf-circle"></div>
+
+                                                    <span>Đúng</span>
 
                                                 </label>
 
@@ -316,29 +314,26 @@ EXAM HEADER
 
                                                 <!-- SAI -->
 
-                                                <label class="tf-option">
+                                                <label class="tf-result-option">
 
                                                     <input
                                                         type="radio"
-
                                                         name="nhandinh[<?php echo $luaChon['Madethi_cauhoi_luachon']; ?>]"
-
                                                         value="0">
 
-                                                    <span>
-                                                        Sai
-                                                    </span>
+                                                    <div class="tf-circle"></div>
+
+                                                    <span>Sai</span>
 
                                                 </label>
 
                                             </div>
 
-                                        </div>
+                                        <?php endforeach; ?>
 
-                                    <?php endforeach; ?>
+                                    </div>
 
                                 <?php endif; ?>
-
 
 
 
