@@ -944,6 +944,9 @@ if(btnSaveDeThi != null){
             if(data.status){
                 toastBody.innerHTML = `<i class="fas fa-check-circle me-2" style="color: #28a745;"></i>${data.message}`;
                 toast.show();
+                toastEl.addEventListener('hidden.bs.toast', function () {
+                    location.reload();
+                });
             }else{
                 toastBody.innerHTML = `<i class="fa-solid fa-circle-exclamation me-2" style="color: red;"></i>${data.message}`;
                 toast.show();
