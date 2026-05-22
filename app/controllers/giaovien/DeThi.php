@@ -7,6 +7,7 @@
         private $CauHoiModel; 
         private $LopHocModel;
         private $LuaChonModel;
+        private $ChiTietGiaoDeModel;
         private $ChiTietGiangDayModel;
         private $MonHocModel;  
         private $ChuyenDeModel;
@@ -21,6 +22,7 @@
             $this->CauHoiModel = $this->model("giaovien", "CauHoiModel");
             $this->LopHocModel = $this->model("giaovien", "LopHocModel");
             $this->LuaChonModel = $this->model("giaovien", "LuaChonModel");
+            $this->ChiTietGiaoDeModel = $this->model("giaovien","ChiTietGiaoDeModel");
             $this->ChiTietGiangDayModel = $this->model("giaovien","ChiTietGiangDayModel");
             $this->MonHocModel = $this->model("giaovien", "MonHocModel");
             $this->ChuyenDeModel = $this->model("giaovien", "ChuyenDeModel");
@@ -272,6 +274,10 @@
                     }
                     $ma_de_thi = $result['ma_de_thi'];
 
+                    //giao đề cho lớp
+                    foreach($validDeThi['lop_lam_de'] as $lop_lam_de){
+                        $this->ChiTietGiaoDeModel->themChiTietGiaoDe($lop_lam_de, $ma_de_thi);
+                    }
                     //thêm đề thi câu hỏi
                     $thu_tu_cau = 1;
                     foreach($validCauHoi as $temp_question_id=>$cau_hoi){
@@ -433,12 +439,17 @@
             }
             // Lớp được làm đề
             $lop_lam_de = isset($postData['lop'])?$postData['lop'] : [];
+            $lop_hop_le = true;
             if(empty($lop_lam_de)){
                 $errors['lop_lam_de'] = "Thầy/Cô cần giao đề cho ít nhất 1 lớp";
             }else{
                 foreach($lop_lam_de as $index=>$ma_lop){
                     if(!$this->LopHocModel->layLopHocTheoMa($ma_lop)){
-                        $errors['lop_lam_de'] = "Lớp học không tồn tại, có thể nó đã bị xóa hoặc dữ liệu gửi lên không hợp lệ";                
+                        $errors['lop_lam_de'] = "Lớp học không tồn tại, có thể nó đã bị xóa hoặc dữ liệu gửi lên không hợp lệ";     
+                        $lop_hop_le = false;           
+                    }
+                    if($lop_hop_le){
+                        $validData['lop_lam_de'] = $lop_lam_de;
                     }
                 }
             }
@@ -853,5 +864,8 @@
                 $response['status'] = true; 
             }
             echo json_encode($response);
+        }
+        public function xoadethi($ma_de_thi){
+            
         }
     }
