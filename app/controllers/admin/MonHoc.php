@@ -25,8 +25,8 @@
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học không được chứa ký tự đặc biệt'));
                     exit;
                 }
-                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 3) {
-                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 3 ký tự trở lên'));
+                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 2) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 2 ký tự trở lên'));
                     exit;   
                 }
                 
@@ -51,8 +51,8 @@
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học không được chứa ký tự đặc biệt'));
                     exit;
                 }
-                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 1) {
-                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 1 ký tự trở lên'));
+                if(empty($_POST['Tenmonhoc']) || mb_strlen($_POST['Tenmonhoc']) < 2) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 2 ký tự trở lên'));
                     exit;   
                 }
 
