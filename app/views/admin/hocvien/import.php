@@ -6,6 +6,13 @@
                     <h5 class="modal-title" id="importHocVienModalLabel">Nhập học viên từ file Excel</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+                <div class="modal-body">    
+                    <?php if (isset($error_message)) : ?>
+                        <div class="alert alert-danger" role="alert">
+                            <?php echo $error_message; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="excelFile" class="form-label">Chọn file Excel (.xlsx)</label>
