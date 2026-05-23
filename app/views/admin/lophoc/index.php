@@ -92,11 +92,11 @@
                                     <td class="text-end pe-4">
                                         <button class="btn btn-sm btn-light border edit-btn"
                                             data-id="<?= $lophoc['Malop'] ?>" 
-                                            data-tenlop="<?= htmlspecialchars($lophoc['Tenlop']) ?>"
+                                            data-ten="<?= htmlspecialchars($lophoc['Tenlop']) ?>"
                                             data-mota="<?= htmlspecialchars($lophoc['Mota'] ?? '') ?>"
-                                            data-trangthai="<?= htmlspecialchars(trim($lophoc['Trangthai'] ?? '')) ?>"
-                                            data-mamonhoc="<?= $lophoc['Mamonhoc'] ?>"
-                                            data-magiaovien="<?= $lophoc['Magiaovien'] ?? '' ?>"
+                                            data-status="<?= htmlspecialchars(trim($lophoc['Trangthai'] ?? '')) ?>"
+                                            data-monhoc="<?= $lophoc['Mamonhoc'] ?>"
+                                            data-giaovien="<?= $lophoc['Magiaovien'] ?? '' ?>"
                                             data-students="<?= htmlspecialchars($lophoc['StudentIds'] ?? '') ?>">
                                             Sửa
                                         </button>
@@ -119,38 +119,6 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('.edit-btn').click(function() {
-            const id = $(this).data('id');
-            const tenlop = $(this).data('tenlop');
-            const mota = $(this).data('mota');
-            let trangthai = $(this).data('trangthai') ? $(this).data('trangthai').toString().trim() : 'Đang hoạt động';
-            const mamonhoc = $(this).data('mamonhoc');
-            const magiaovien = $(this).data('magiaovien');
-            const studentIds = $(this).data('students') ? $(this).data('students').toString().split(',') : [];
-
-            // Nếu trạng thái lấy ra bị rỗng hoặc lỗi, ép nó về giá trị mặc định để hiển thị chuẩn
-            if (!trangthai || trangthai.trim() === "") {
-                trangthai = 'Đang hoạt động';
-            }
-
-            $('#editLopHocId').val(id);
-            $('#editTenLopHoc').val(tenlop);
-            $('#editMota').val(mota);
-            $('#editTrangThai').val(trangthai);
-            $('#editMonHoc').val(mamonhoc);
-            $('#editGiangVien').val(magiaovien);
-
-            // Check các học viên thuộc lớp
-            $('.student-checkbox').prop('checked', false);
-            studentIds.forEach(id => {
-                $(`#edit_hv_${id}`).prop('checked', true);
-            });
-
-            $('#editLopHocModal').modal('show');
-        });
-    });
-</script>
+<script src="<?= _WEB_ROOT ?>/public/assets/admin/js/lophoc.js"></script>
 </body>
 </html>

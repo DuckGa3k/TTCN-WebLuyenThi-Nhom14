@@ -70,7 +70,7 @@ $this->render('admin/chuyende/edit', $data);
                                         <button class="btn btn-sm btn-light border edit-btn"
                                             data-id="<?= $chuyende['Machuyende'] ?>" 
                                             data-ten="<?= htmlspecialchars($chuyende['Tenchuyende']) ?>"
-                                            data-mon="<?= $chuyende['Mamonhoc'] ?>">
+                                            data-monhoc="<?= $chuyende['Mamonhoc'] ?>">
                                             Sửa
                                         </button>
                                         <a href="<?= _WEB_ROOT ?>/admin/chuyende/delete/<?= $chuyende['Machuyende'] ?>" 
@@ -91,21 +91,7 @@ $this->render('admin/chuyende/edit', $data);
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('.edit-btn').click(function() {
-            const id = $(this).data('id');
-            const ten = $(this).data('ten');
-            const mon = $(this).data('mon');
-
-            $('#editChuyenDeId').val(id);
-            $('#editTenChuyenDe').val(ten);
-            $('#editMaMonHoc').val(mon);
-            
-            $('#editChuyenDeModal').modal('show');
-        });
-    });
-</script>
+<script src="<?= _WEB_ROOT ?>/public/assets/admin/js/chuyende.js"></script>
 </body>
 </html>
 

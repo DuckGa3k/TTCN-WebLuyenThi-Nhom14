@@ -120,25 +120,6 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('.edit-btn').click(function() {
-            const id = $(this).data('id');
-            const hoten = $(this).data('hoten');
-            const email = $(this).data('email');
-            const sdt = $(this).data('sdt');
-            const gioitinh = $(this).data('gioitinh');
-            const ngaysinh = $(this).data('ngaysinh');
-
-            $('#editGiaoVienId').val(id);
-            $('#editTenGiaoVien').val(hoten);
-            $('#editEmail').val(email);
-            $('#editSdt').val(sdt);
-            $('#editGioiTinh').val(gioitinh);
-            $('#editNgaySinh').val(ngaysinh);
-            $('#editGiaoVienModal').modal('show');
-        });
-    });
-</script>
+<script src="<?= _WEB_ROOT ?>/public/assets/admin/js/giaovien.js"></script>
 </body>
 </html>

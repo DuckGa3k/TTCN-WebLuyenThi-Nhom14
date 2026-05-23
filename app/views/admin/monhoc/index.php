@@ -70,8 +70,8 @@
                                     <td class="fw-bold"><?= htmlspecialchars($monhoc['Tenmonhoc']) ?></td>
                                     <td class="text-end pe-4">
                                         <button class="btn btn-sm btn-light border edit-btn"
-                                            data-Mamonhoc="<?= $monhoc['Mamonhoc'] ?>" 
-                                            data-tenmon="<?= htmlspecialchars($monhoc['Tenmonhoc']) ?>">
+                                            data-id="<?= $monhoc['Mamonhoc'] ?>" 
+                                            data-ten="<?= htmlspecialchars($monhoc['Tenmonhoc']) ?>">
                                             Sửa
                                         </button>
                                         <a href="<?= _WEB_ROOT ?>/admin/monhoc/delete/<?= $monhoc['Mamonhoc'] ?>" 
@@ -93,16 +93,6 @@
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('.edit-btn').click(function() {
-            const Mamonhoc = $(this).data('Mamonhoc');
-            const ten = $(this).data('tenmon');
-            $('#editMonHocMamonhoc').val(Mamonhoc);
-            $('#editTenMonHoc').val(ten);
-            $('#editMonHocModal').modal('show');
-        });
-    });
-</script>
+<script src="<?= _WEB_ROOT ?>/public/assets/admin/js/monhoc.js"></script>
 </body>
 </html>

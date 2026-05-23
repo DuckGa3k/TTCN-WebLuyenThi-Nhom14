@@ -123,44 +123,6 @@
 <?php include _DIR_ROOT . '/app/views/admin/blocks/footer.php'; ?>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    $(document).ready(function() {
-        // Xử lý validation chung cho các form có class .needs-validation
-        const forms = document.querySelectorAll('.needs-validation');
-        Array.from(forms).forEach(form => {
-            form.addEventListener('submit', event => {
-                if (!form.checkValidity()) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-                form.classList.add('was-validated');
-            }, false);
-        });
-
-        $('.edit-btn').click(function() {
-            const id = $(this).data('id');
-            const hoten = $(this).data('hoten');
-            const email = $(this).data('email');
-            const sdt = $(this).data('sdt');
-            const ngaysinh = $(this).data('ngaysinh');
-            const gioitinh = $(this).data('gioitinh');
-            const classIds = $(this).data('classes') ? $(this).data('classes').toString().split(',') : [];
-
-            $('#editHocVienId').val(id);
-            $('#editHoTen').val(hoten);
-            $('#editEmail').val(email);
-            $('#editSdt').val(sdt);
-            $('#editNgaySinh').val(ngaysinh);
-            $('#editGioiTinh').val(gioitinh);
-            
-            $('.edit-class-checkbox').prop('checked', false);
-            classIds.forEach(cid => {
-                $(`#edit_lop_${cid}`).prop('checked', true);
-            });
-
-            $('#editHocVienModal').modal('show');
-        });
-    });
-</script>
+<script src="<?= _WEB_ROOT ?>/public/assets/admin/js/hocvien.js"></script>
 </body>
 </html>
