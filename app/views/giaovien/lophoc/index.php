@@ -19,7 +19,7 @@
     ?>
     <?php foreach($dsLopHoc as $lop){ ?>
     <div class="col-12 col-xl-6">
-        <div class="card shadow-sm border-bottom-0" style="border: 1px solid black; border-radius: 10px;">
+        <div class="card shadow-sm" style="border-left: 4px solid #198754 !important; border-radius: 10px;">
             <div class="card-body p-4">
                 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-2">
                     <h5 class="card-title text-primary fw-bold mb-0">

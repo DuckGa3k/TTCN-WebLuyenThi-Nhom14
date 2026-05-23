@@ -4,7 +4,7 @@
     </div>
     <div class="separate-line mx-auto bg-white"></div>
     <div id="sidebar-content" class="d-flex flex-column">
-        <a href="#" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-home fa-fw me-2"></i>Trang chủ</a>
+        <a href="<?php echo _WEB_ROOT . "/giaovien/dashboard/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-home fa-fw me-2"></i>Trang chủ</a>
         <a href="<?php echo _WEB_ROOT . "/giaovien/dethi/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-file-alt fa-fw me-2"></i>Đề thi</a>
         <a href="<?php echo _WEB_ROOT . "/giaovien/cauhoi/index" ?>" class="sidebar-content-item p-3 mx-1 text-white text-decoration-none"><i class="fas fa-folder fa-fw me-2"></i></i>Ngân hàng câu hỏi</a>
     <!--<li class=" mb-2 "> -->

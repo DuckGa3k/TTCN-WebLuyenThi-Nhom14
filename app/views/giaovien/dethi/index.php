@@ -170,7 +170,7 @@
             <i class="fa-solid fa-ellipsis-vertical"></i>
           </button>
           <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Xem chi tiết</a></li>
+            <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" class="btn dropdown-item">Xem chi tiết</a></li>
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/suadethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
             <li><button class="dropdown-item btn-delete" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/taobansaodethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
@@ -231,7 +231,7 @@
                         Tùy chọn
                       </button>
                       <ul class="dropdown-menu">
-                        <li><button class="dropdown-item btn-view-detail" data-question-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xem chi tiết</button></li>
+                        <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" class="btn dropdown-item">Xem chi tiết</a></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/suadethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
                         <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
                         <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Cập nhật trạng thái</button></li>

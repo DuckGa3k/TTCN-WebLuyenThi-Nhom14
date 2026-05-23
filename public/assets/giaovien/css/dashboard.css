@@ -1,0 +1,8 @@
+.stat-card{
+    transition: transform 0.3s;
+}
+.stat-card:hover{
+    cursor: pointer;
+    transform: translateY(-5px);
+}
+
