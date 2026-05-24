@@ -141,6 +141,20 @@ class Trangchu extends Controller {
         $teacherLabels = array_column($teacherDistRaw, 'Tenmonhoc');
         $teacherCounts = array_map('intval', array_column($teacherDistRaw, 'Count'));
 
+        // 9. Thống kê hiệu suất biên soạn câu hỏi của giáo viên (Top 5)
+        $teacherPerfRaw = $nguoiDungModel->query("
+            SELECT nd.Hoten, COUNT(ch.Macauhoi) as Count
+            FROM nguoidung nd
+            LEFT JOIN cauhoi ch ON nd.Manguoidung = ch.Magiaovien
+            WHERE nd.Vaitro = 'Giáo viên'
+            GROUP BY nd.Manguoidung, nd.Hoten
+            ORDER BY Count DESC
+            LIMIT 5
+        ", [], true)->fetchAll();
+
+        $perfLabels = array_column($teacherPerfRaw, 'Hoten');
+        $perfCounts = array_map('intval', array_column($teacherPerfRaw, 'Count'));
+
         // 8. Lấy danh sách lớp học để phục vụ thống kê chi tiết theo yêu cầu
         $allLopHoc = $lopHocModel->getAllLopHoc();
 
@@ -166,6 +180,10 @@ class Trangchu extends Controller {
                 'teachers' => [
                     'labels' => $teacherLabels,
                     'data'   => $teacherCounts
+                ],
+                'teacher_performance' => [
+                    'labels' => $perfLabels,
+                    'data'   => $perfCounts
                 ]
             ]
         ];
