@@ -83,7 +83,7 @@ class Login extends Controller {
         } elseif ($selectedRole === 'giaovien') {
             $_SESSION['teacher_logged_in'] = true;
             $_SESSION['ma_giao_vien'] = $user['Manguoidung'];
-            header('Location: ' . _WEB_ROOT . '/giaovien/lophoc');
+            header('Location: ' . _WEB_ROOT . '/giaovien/dashboard');
         } else {
             $_SESSION['student_logged_in'] = true;
             header('Location: ' . _WEB_ROOT . '/web/trangchu');

@@ -36,7 +36,10 @@
                 $postData['Vaitro'] = 'Giáo viên';
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+                if (empty($postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Vui lòng nhập họ tên')); exit;
+                }
+                if (!preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên giáo viên phải từ 3 ký tự trở lên và không chứa chữ số hay ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
@@ -84,7 +87,10 @@
                 $postData = $_POST;
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+                if (empty($postData['Hoten'])) {
+                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Vui lòng nhập họ tên')); exit;
+                }
+                if (!preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số hay ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
@@ -97,10 +103,7 @@
                     header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email không hợp lệ')); exit;
                 }
                  // Kiểm tra email tồn tại (trừ chính giáo viên đang sửa)   
-                 if ($this->GiaoVienModel->checkExistAccount($postData['Email'] ?? '', $id)) {
-                    header('Location: ' . _WEB_ROOT . '/admin/giaovien?error=' . urlencode('Email này đã được đăng ký cho một giáo viên khác.'));
-                    exit;
-                }
+                 
                 // Kiểm tra ngày sinh hợp lý (Từ 22 - 65 tuổi)
                 if (!empty($postData['Ngaysinh'])) {
                     $dob = new DateTime($postData['Ngaysinh']);

@@ -14,12 +14,14 @@ class Trangchu extends Controller {
         
         // 1. Lấy con số thống kê tổng quan
         $countHocVien = $nguoiDungModel->query("SELECT COUNT(*) FROM nguoidung WHERE Vaitro = 'Học viên'", [], true)->fetchColumn();
+        $countGiaoVien = $nguoiDungModel->query("SELECT COUNT(*) FROM nguoidung WHERE Vaitro = 'Giáo viên'", [], true)->fetchColumn();
         $countChuyenDe = $nguoiDungModel->query("SELECT COUNT(*) FROM chuyende", [], true)->fetchColumn();
         $countLuotHocNay = $nguoiDungModel->query("SELECT COUNT(*) FROM lichsulamde WHERE DATE(Thoigianbatdau) = CURDATE()", [], true)->fetchColumn();
         $countCauHoi = $nguoiDungModel->query("SELECT COUNT(*) FROM cauhoi", [], true)->fetchColumn();
 
         $stats = [
             ['label' => 'Học viên',          'value' => number_format($countHocVien, 0, ',', '.'), 'change' => 'Tổng số học viên', 'color' => 'blue',  'icon' => '👥'],
+            ['label' => 'Giáo viên',         'value' => number_format($countGiaoVien, 0, ',', '.'), 'change' => 'Tổng số giáo viên', 'color' => 'indigo', 'icon' => '🎓'],
             ['label' => 'Chuyên đề học tập', 'value' => $countChuyenDe,    'change' => 'Tổng số chuyên đề', 'color' => 'gold',  'icon' => '📋'],
             ['label' => 'Lượt học hôm nay',  'value' => $countLuotHocNay,   'change' => 'Lượt thi hôm nay',    'color' => 'green', 'icon' => '✅'],
             ['label' => 'Câu hỏi trong kho', 'value' => number_format($countCauHoi, 0, ',', '.'), 'change' => 'Tổng số câu hỏi',    'color' => 'red',   'icon' => '❓'],
@@ -91,6 +93,53 @@ class Trangchu extends Controller {
             ];
         }
 
+        // 5. Dữ liệu cho biểu đồ: Lượt thi trong 7 ngày gần nhất (Biểu đồ Line/Bar)
+        $chartRaw = $nguoiDungModel->query("
+            SELECT DATE(Thoigianbatdau) as Date, COUNT(*) as Count
+            FROM lichsulamde
+            WHERE Thoigianbatdau >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+            GROUP BY DATE(Thoigianbatdau)
+            ORDER BY Date ASC
+        ", [], true)->fetchAll();
+
+        $chartLabels = [];
+        $chartData = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $date = date('Y-m-d', strtotime("-$i days"));
+            $chartLabels[] = date('d/m', strtotime($date));
+            
+            $val = 0;
+            foreach($chartRaw as $row) {
+                if ($row['Date'] == $date) { $val = (int)$row['Count']; break; }
+            }
+            $chartData[] = $val;
+        }
+
+        // 6. Thống kê tỷ lệ câu hỏi theo môn học (Biểu đồ Pie/Doughnut)
+        $questionDistRaw = $nguoiDungModel->query("
+            SELECT mh.Tenmonhoc, COUNT(ch.Macauhoi) as Count
+            FROM monhoc mh
+            LEFT JOIN chuyende cd ON mh.Mamonhoc = cd.Mamonhoc
+            LEFT JOIN cauhoi ch ON cd.Machuyende = ch.Machuyende
+            GROUP BY mh.Mamonhoc
+        ", [], true)->fetchAll();
+
+        $distLabels = array_column($questionDistRaw, 'Tenmonhoc');
+        $distCounts = array_map('intval', array_column($questionDistRaw, 'Count'));
+
+        // 7. Thống kê phân bố giáo viên theo môn (Dựa trên lớp đang phụ trách)
+        $teacherDistRaw = $nguoiDungModel->query("
+            SELECT mh.Tenmonhoc, COUNT(DISTINCT ctgd.Magiaovien) as Count
+            FROM monhoc mh
+            LEFT JOIN lophoc lh ON mh.Mamonhoc = lh.Mamonhoc
+            LEFT JOIN chitietgiangday ctgd ON lh.Malop = ctgd.Malop
+            WHERE ctgd.Magiaovien IS NOT NULL
+            GROUP BY mh.Mamonhoc
+        ", [], true)->fetchAll();
+
+        $teacherLabels = array_column($teacherDistRaw, 'Tenmonhoc');
+        $teacherCounts = array_map('intval', array_column($teacherDistRaw, 'Count'));
+
         $data = [
             'title'        => 'Bảng điều khiển ProEx',
             'role'         => $_SESSION['admin_role'] ?? 'Quản trị viên',
@@ -99,7 +148,21 @@ class Trangchu extends Controller {
             'stats'        => $stats,
             'topics'       => $topics,
             'top_students' => $top_students,
-            'activities'   => $activities
+            'activities'   => $activities,
+            'charts'       => [
+                'activities' => [
+                    'labels' => $chartLabels,
+                    'data'   => $chartData
+                ],
+                'distribution' => [
+                    'labels' => $distLabels,
+                    'data'   => $distCounts
+                ],
+                'teachers' => [
+                    'labels' => $teacherLabels,
+                    'data'   => $teacherCounts
+                ]
+            ]
         ];
         $this->render('admin/trangchu/index', $data);
     }
