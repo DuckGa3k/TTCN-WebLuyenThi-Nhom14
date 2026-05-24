@@ -128,6 +128,41 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
             </div>
         </div>
 
+        <!-- PHÂN TÍCH CHẤT LƯỢNG LỚP HỌC (CHUYỂN TỪ MÔ-ĐUN LỚP HỌC SANG) -->
+        <div class="panel mt-4">
+            <div class="panel-header d-flex justify-content-between align-items-center">
+                <span class="panel-title">📊 Phân tích chất lượng lớp học</span>
+                <div style="width: 250px;">
+                    <select id="selectLopHocStats" class="form-select form-select-sm">
+                        <option value="">-- Chọn lớp học để xem --</option>
+                        <?php foreach($listLopHoc as $lh): ?>
+                            <option value="<?= $lh['Malop'] ?>"><?= htmlspecialchars($lh['Tenmonhoc'] . ' - ' . $lh['Tenlop']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div id="noClassSelected" class="text-center py-4 text-muted small">
+                    Vui lòng chọn một lớp học để xem phổ điểm và tỷ lệ hoàn thành.
+                </div>
+                <div id="classStatsArea" class="row d-none">
+                    <div class="col-md-8">
+                        <h6 class="text-center mb-3 small fw-bold">Phổ điểm học viên (0-10)</h6>
+                        <div style="height: 250px;">
+                            <canvas id="scoreChartDashboard"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-4 border-start">
+                        <h6 class="text-center mb-3 small fw-bold">Tỷ lệ hoàn thành bài thi</h6>
+                        <div style="height: 180px; width: 180px; margin: 0 auto;">
+                            <canvas id="completionChartDashboard"></canvas>
+                        </div>
+                        <div id="completionText" class="text-center mt-2 small text-muted"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- KHU VỰC BIỂU ĐỒ -->
         <div class="two-col mt-4">
             <!-- Lượt thi 7 ngày qua -->
@@ -155,7 +190,7 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
                 </div>
             </div>
 
-            <!--hiệu suất biên soạn câu hỏi theo môn -->
+                
 
             <!-- Phân bổ câu hỏi -->
             <div class="panel">
@@ -239,6 +274,64 @@ document.addEventListener('DOMContentLoaded', function() {
             plugins: { legend: { display: false } }
         }
     });
+
+    // 4. Xử lý thống kê lớp học qua AJAX (Tính năng mới chuyển sang)
+    document.getElementById('selectLopHocStats').addEventListener('change', function() {
+        const malop = this.value;
+        if(!malop) {
+            document.getElementById('noClassSelected').classList.remove('d-none');
+            document.getElementById('classStatsArea').classList.add('d-none');
+            return;
+        }
+
+        fetch(_WEB_ROOT + '/admin/lophoc/getStatistics/' + malop)
+            .then(response => response.json())
+            .then(response => {
+                if (response.status === 'success') {
+                    document.getElementById('noClassSelected').classList.add('d-none');
+                    document.getElementById('classStatsArea').classList.remove('d-none');
+                    renderClassCharts(response.data);
+                }
+            });
+    });
+
+    function renderClassCharts(data) {
+        const scoreCtx = document.getElementById('scoreChartDashboard').getContext('2d');
+        const completionCtx = document.getElementById('completionChartDashboard').getContext('2d');
+
+        if (scoreChartInstance) scoreChartInstance.destroy();
+        if (completionChartInstance) completionChartInstance.destroy();
+
+        document.getElementById('completionText').innerHTML = 
+            `Đã thi: <strong>${data.completion.completed}</strong> / Tổng: ${data.completion.total}`;
+
+        scoreChartInstance = new Chart(scoreCtx, {
+            type: 'bar',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Số học viên',
+                    data: data.scores,
+                    backgroundColor: '#4e73df',
+                    borderRadius: 4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        });
+
+        completionChartInstance = new Chart(completionCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Đã thi', 'Chưa thi'],
+                datasets: [{
+                    data: [data.completion.completed, data.completion.total - data.completion.completed],
+                    backgroundColor: ['#1cc88a', '#ea4335'],
+                    borderWidth: 0
+                }]
+            },
+            options: { cutout: '75%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } } } }
+        });
+    }
 });
 </script>
 

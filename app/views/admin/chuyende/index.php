@@ -67,7 +67,9 @@ $this->render('admin/chuyende/edit', $data);
                                     <td class="fw-bold"><?= htmlspecialchars($chuyende['Tenchuyende']) ?></td>
                                     <td><span class="badge bg-info text-dark"><?= htmlspecialchars($chuyende['Tenmonhoc']) ?></span></td>
                                     <td class="text-end pe-4">
-                                        <button class="btn btn-sm btn-light border edit-btn"
+                                        <button class="btn btn-sm btn-light border edit-btn" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editChuyenDeModal"
                                             data-id="<?= $chuyende['Machuyende'] ?>" 
                                             data-ten="<?= htmlspecialchars($chuyende['Tenchuyende']) ?>"
                                             data-monhoc="<?= $chuyende['Mamonhoc'] ?>">

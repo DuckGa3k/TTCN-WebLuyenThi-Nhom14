@@ -95,6 +95,8 @@
                                     </td>
                                     <td class="text-end pe-4">
                                         <button class="btn btn-sm btn-light border edit-btn"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editHocVienModal"
                                             data-id="<?= $hocvien['Manguoidung'] ?>" 
                                             data-hoten="<?= htmlspecialchars($hocvien['Hoten']) ?>" 
                                             data-email="<?= htmlspecialchars($hocvien['Email']) ?>"
