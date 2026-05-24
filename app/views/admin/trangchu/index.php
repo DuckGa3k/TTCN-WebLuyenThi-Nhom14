@@ -183,14 +183,25 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
                     <span class="panel-title">Phân bố giáo viên theo môn</span>
                     <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="panel-action">Quản lý →</a>
                 </div>
-                <div class="panel-body d-flex justify-content-center align-items-center">
-                    <div style="max-width: 280px; width: 100%;">
+                <div class="panel-body">
+                    <div style="height: 300px;">
                         <canvas id="teacherDistChart"></canvas>
                     </div>
                 </div>
             </div>
-
-                
+            
+            <!-- Hiệu suất giáo viên -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Hiệu suất biên soạn câu hỏi</span>
+                    <a href="<?= _WEB_ROOT ?>/admin/giaovien" class="panel-action">Chi tiết →</a>
+                </div>
+                <div class="panel-body">
+                    <div style="height: 300px;">
+                        <canvas id="teacherPerfChart"></canvas>
+                    </div>
+                </div>
+            </div>
 
             <!-- Phân bổ câu hỏi -->
             <div class="panel">
@@ -198,8 +209,8 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
                     <span class="panel-title">Phân bổ câu hỏi theo môn</span>
                     <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="panel-action">Quản lý →</a>
                 </div>
-                <div class="panel-body d-flex justify-content-center align-items-center">
-                    <div style="max-width: 280px; width: 100%;">
+                <div class="panel-body">
+                    <div style="height: 300px;">
                         <canvas id="distChart"></canvas>
                     </div>
                 </div>
@@ -209,6 +220,10 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
 </div>
 
 <script>
+// Khai báo toàn cục để có thể destroy và vẽ lại khi đổi lớp
+let scoreChartInstance = null;
+let completionChartInstance = null;
+
 document.addEventListener('DOMContentLoaded', function() {
     // 1. Dữ liệu biểu đồ đường (Lượt thi)
     const activityData = <?= json_encode($charts['activities'] ?? ['labels' => [], 'data' => []]) ?>;
@@ -250,7 +265,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }]
         },
         options: {
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } } }
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } } 
+            }
         }
     });
 
@@ -274,6 +293,27 @@ document.addEventListener('DOMContentLoaded', function() {
             plugins: { legend: { display: false } }
         }
     });
+     //Thống kê hiệu suất biên soạn câu hỏi của giáo viên
+     const teacherPerfData = <?= json_encode($charts['teacher_performance'] ?? ['labels' => [], 'data' => []]) ?>;
+     const ctxTeacherPerf = document.getElementById('teacherPerfChart').getContext('2d');
+    new Chart(ctxTeacherPerf, {
+        type: 'bar',
+        data: {
+            labels: teacherPerfData.labels,
+            datasets: [{
+                label: 'Số câu hỏi đã biên soạn',
+                data: teacherPerfData.data,
+                backgroundColor: '#1cc88a',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+
 
     // 4. Xử lý thống kê lớp học qua AJAX (Tính năng mới chuyển sang)
     document.getElementById('selectLopHocStats').addEventListener('change', function() {
@@ -298,9 +338,6 @@ document.addEventListener('DOMContentLoaded', function() {
     function renderClassCharts(data) {
         const scoreCtx = document.getElementById('scoreChartDashboard').getContext('2d');
         const completionCtx = document.getElementById('completionChartDashboard').getContext('2d');
-
-        if (scoreChartInstance) scoreChartInstance.destroy();
-        if (completionChartInstance) completionChartInstance.destroy();
 
         document.getElementById('completionText').innerHTML = 
             `Đã thi: <strong>${data.completion.completed}</strong> / Tổng: ${data.completion.total}`;

@@ -70,6 +70,8 @@
                                     <td class="fw-bold"><?= htmlspecialchars($monhoc['Tenmonhoc']) ?></td>
                                     <td class="text-end pe-4">
                                         <button class="btn btn-sm btn-light border edit-btn"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#editMonHocModal"
                                             data-id="<?= $monhoc['Mamonhoc'] ?>" 
                                             data-ten="<?= htmlspecialchars($monhoc['Tenmonhoc']) ?>">
                                             Sửa
