@@ -89,7 +89,7 @@
             <div class="result-actions">
 
                 <a
-                    href="<?php echo _WEB_ROOT; ?>"
+                     href="<?= _WEB_ROOT ?>/web/trangchu"
                     class="btn-result btn-home">
 
                     <i class="fas fa-house"></i>

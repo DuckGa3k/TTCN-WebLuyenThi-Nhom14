@@ -1,6 +1,6 @@
-.result-page {
+.result-page{
 
-    padding: 140px 20px 80px;
+    padding: 120px 20px 40px;
 
     background:
         radial-gradient(circle at top,
@@ -33,7 +33,7 @@
 
     backdrop-filter: blur(10px);
 
-    margin-bottom: 80px;
+   
 }
 
 /* TOP */
@@ -295,4 +295,10 @@
 
         font-size: 34px;
     }
+}
+html, body {
+    background: #020617 !important;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
 }

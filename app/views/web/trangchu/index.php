@@ -276,7 +276,7 @@
                     <!-- RIGHT -->
                     <div class="exam-right">
 
-                        <a href="" class="btn-exam">
+                        <a href="<?php echo _WEB_ROOT; ?>/LamDeThiController/chuanbi/<?php echo $deThi['Madethi']; ?>" class="btn-exam">
                             Làm bài
                         </a>
 
