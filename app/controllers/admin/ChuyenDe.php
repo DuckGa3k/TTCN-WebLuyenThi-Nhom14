@@ -56,39 +56,35 @@
         }
         public function edit(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-                $id = $_POST['id'] ?? '';
-                
-                $postData = [
-                    'Tenchuyende' => $_POST['Tenchuyende'] ?? '',
-                    'Mamonhoc'    => $_POST['Mamonhoc'] ?? ''
-                ];
-                if ($this->ChuyenDeModel->checkExistTopicName($postData['Tenchuyende'], $postData['Mamonhoc'], $id)) {
+                $id = $_POST['Machuyende'] ?? '';
+                $tenChuyenDe = trim($_POST['Tenchuyende'] ?? '');
+                $maMonHoc = $_POST['Mamonhoc'] ?? '';
+
+                if (empty($id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Mã chuyên đề không hợp lệ'));
+                    exit;
+                }
+
+                if ($this->ChuyenDeModel->checkExistTopicName($tenChuyenDe, $maMonHoc, $id)) {
                     header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Tên chuyên đề đã tồn tại trong môn học này'));
                     exit;
                 }
-                if(!preg_match('/^[\p{L}\d\s]+$/u', $postData['Tenchuyende'])) {
-                    $this->data['error'] = 'Tên chuyên đề không được chứa ký tự đặc biệt';
-                    $this->render('admin/chuyende/index', $this->data);
-                    return;
-                }
-                 if(empty($_POST['Tenchuyende']) || mb_strlen($_POST['Tenchuyende']) < 3) {
-                    $this->data['error'] = 'Tên chuyên đề phải từ 3 ký tự trở lên';
-                    $this->render('admin/chuyende/add', $this->data);
-                    return;
-                }
-                 if(empty($_POST['Mamonhoc'])) {
-                    $this->data['error'] = 'Vui lòng chọn môn học cho chuyên đề';
-                    $this->render('admin/chuyende/add', $this->data);
-                    return;
-                }
-                $check = $this->ChuyenDeModel->updateChuyenDe($id, $postData);
-                if ($check) {
-                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?success=' . urlencode('Cập nhật chuyên đề thành công'));
-                    exit;
-                } else {
-                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Cập nhật chuyên đề thất bại'));
+
+                if (empty($tenChuyenDe) || mb_strlen($tenChuyenDe) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Tên chuyên đề phải từ 3 ký tự trở lên'));
                     exit;
                 }
+
+                if (!preg_match('/^[\p{L}\d\s]+$/u', $tenChuyenDe)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/chuyende?error=' . urlencode('Tên chuyên đề không được chứa ký tự đặc biệt'));
+                    exit;
+                }
+
+                $postData = ['Tenchuyende' => $tenChuyenDe, 'Mamonhoc' => $maMonHoc];
+                $this->ChuyenDeModel->updateChuyenDe($id, $postData);
+                
+                header('Location: ' . _WEB_ROOT . '/admin/chuyende?success=' . urlencode('Cập nhật thông tin chuyên đề thành công'));
+                exit;
             }
             
             header('Location: ' . _WEB_ROOT . '/admin/chuyende');

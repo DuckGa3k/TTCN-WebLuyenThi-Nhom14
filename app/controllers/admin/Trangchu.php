@@ -11,6 +11,7 @@ class Trangchu extends Controller {
 
     public function index() {
       $nguoiDungModel = $this->model('admin', 'NguoiDungModel');
+      $lopHocModel = $this->model('admin', 'LopHocModel');
         
         // 1. Lấy con số thống kê tổng quan
         $countHocVien = $nguoiDungModel->query("SELECT COUNT(*) FROM nguoidung WHERE Vaitro = 'Học viên'", [], true)->fetchColumn();
@@ -140,6 +141,9 @@ class Trangchu extends Controller {
         $teacherLabels = array_column($teacherDistRaw, 'Tenmonhoc');
         $teacherCounts = array_map('intval', array_column($teacherDistRaw, 'Count'));
 
+        // 8. Lấy danh sách lớp học để phục vụ thống kê chi tiết theo yêu cầu
+        $allLopHoc = $lopHocModel->getAllLopHoc();
+
         $data = [
             'title'        => 'Bảng điều khiển ProEx',
             'role'         => $_SESSION['admin_role'] ?? 'Quản trị viên',
@@ -148,6 +152,7 @@ class Trangchu extends Controller {
             'stats'        => $stats,
             'topics'       => $topics,
             'top_students' => $top_students,
+            'listLopHoc'   => $allLopHoc,
             'activities'   => $activities,
             'charts'       => [
                 'activities' => [
@@ -165,6 +170,8 @@ class Trangchu extends Controller {
             ]
         ];
         $this->render('admin/trangchu/index', $data);
+    //
+
     }
     public function logout() {
         // Hủy tất cả session liên quan đến đăng nhập

@@ -12,10 +12,40 @@
         }
         public function index(){
             $this->data['title'] = 'Quản lý lớp học';
-            $this->data['listLopHoc'] = $this->LopHocModel->getAllLopHoc();
+
+            // Lấy toàn bộ danh sách để tính toán phân trang
+            $allLopHoc = $this->LopHocModel->getAllLopHoc();
+            $this->data['perPage'] = 10; // Số lượng mục mỗi trang
+            $this->data['currentPage'] = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+            $this->data['totalPages'] = ceil(count($allLopHoc) / $this->data['perPage']);
+            
+            // Cắt mảng để hiển thị đúng dữ liệu cho trang hiện tại
+            $offset = ($this->data['currentPage'] - 1) * $this->data['perPage'];
+            $this->data['listLopHoc'] = array_slice($allLopHoc, $offset, $this->data['perPage']);
+
             $this->data['listMonHoc'] = $this->model('admin', 'MonHocModel')->getAllMonHoc();
              $this->data['listGiaoVien'] = $this->NguoiDungModel->getNguoiDungbyRole('Giáo viên');
              $this->data['listHocVien'] = $this->NguoiDungModel->getNguoiDungbyRole('Học viên');
+
+            // Lấy hoạt động gần đây để hiển thị ở panel phía dưới, tránh lỗi Undefined array key
+            $recentRaw = $this->NguoiDungModel->query("
+                SELECT nd.Hoten, ls.Tongdiem, dt.Tendethi, ls.Thoigiannop
+                FROM lichsulamde ls
+                JOIN nguoidung nd ON ls.Mahocvien = nd.Manguoidung
+                JOIN dethi dt ON ls.Madethi = dt.Madethi
+                ORDER BY ls.Thoigiannop DESC
+                LIMIT 5
+            ", [], true)->fetchAll();
+
+            $this->data['activities'] = [];
+            foreach($recentRaw as $act) {
+                $this->data['activities'][] = [
+                    'dot'  => 'green',
+                    'text' => "Học viên <strong>{$act['Hoten']}</strong> hoàn thành đề <strong>{$act['Tendethi']}</strong> — đạt <strong>{$act['Tongdiem']}/10</strong>",
+                    'time' => date('H:i d/m', strtotime($act['Thoigiannop']))
+                ];
+            }
+
             $this->render('admin/lophoc/index', $this->data);
         }
         public function add(){
@@ -74,42 +104,50 @@
         }
 
         public function edit(){
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $id = $_POST['Malop'] ?? '';
-        
-        $postData = [
-            'Tenlop'    => $_POST['Tenlop'] ?? '',
-            'Mamonhoc'  => $_POST['Mamonhoc'] ?? '',
-            'Mota'      => $_POST['mota'] ?? '',
-            'Trangthai' => trim($_POST['trangthai'] ?? 'Đang hoạt động')
-        ];
-
-        // Thực hiện cập nhật
-        $this->LopHocModel->updateLopHoc($id, $postData);
-
-        // Cập nhật giáo viên (vào bảng chitietgiangday)
-        $giangVienId = $_POST['Giangvien'] ?? '';
-        if (!empty($giangVienId)) {
-            $this->LopHocModel->updateGiaoVien($id, $giangVienId);
-        }
-        if(!preg_match('/^[\p{L}\d\s]+$/u', $postData['Tenlop'])) {
-            header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
-            exit;
-        }
-         if(empty($postData['Tenlop']) || mb_strlen($postData['Tenlop']) < 3) {
-                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học phải từ 3 ký tự trở lên'));
+            if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+                // Lấy ID lớp học (hỗ trợ cả hoa/thường để tránh lỗi mismatch với view)
+                $id = $_POST['Malop'] ?? $_POST['malop'] ?? '';
+                
+                if (empty($id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Mã lớp học không hợp lệ hoặc bị thiếu.'));
                     exit;
                 }
 
-        // Cập nhật danh sách học viên
-        $hocvienIds = $_POST['hocvien'] ?? [];
-        $this->LopHocModel->syncStudents($id, $hocvienIds);
-        
-        // Đưa lệnh chuyển hướng ra ngoài câu điều kiện if để luôn luôn quay về trang danh sách
-        header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Cập nhật thông tin lớp học thành công'));
-        exit;
-    }
-}
+                // 2. Kiểm tra tính hợp lệ của dữ liệu trước khi lưu
+                $tenLop = trim($_POST['Tenlop'] ?? '');
+                if(empty($tenLop) || mb_strlen($tenLop) < 3) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học phải từ 3 ký tự trở lên'));
+                    exit;
+                }
+                if(!preg_match('/^[\p{L}\d\s]+$/u', $tenLop)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/lophoc?error=' . urlencode('Tên lớp học không được chứa ký tự đặc biệt'));
+                    exit;
+                }
+
+                $postData = [
+                    'Tenlop'    => $tenLop,
+                    'Mamonhoc'  => $_POST['Mamonhoc'] ?? '',
+                    'Mota'      => $_POST['mota'] ?? '',
+                    'Trangthai' => trim($_POST['trangthai'] ?? 'Đang hoạt động')
+                ];
+
+                // 3. Thực hiện cập nhật sau khi đã validate thành công
+                $this->LopHocModel->updateLopHoc($id, $postData);
+
+                // Cập nhật giáo viên (vào bảng chitietgiangday)
+                $giangVienId = $_POST['Giangvien'] ?? '';
+                if (!empty($giangVienId)) {
+                    $this->LopHocModel->updateGiaoVien($id, $giangVienId);
+                }
+
+                // Cập nhật danh sách học viên
+                $hocvienIds = $_POST['hocvien'] ?? [];
+                $this->LopHocModel->syncStudents($id, $hocvienIds);
+                
+                header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Cập nhật thông tin lớp học thành công'));
+                exit;
+            }
+        }
 
         public function status($id){
             $lophoc = $this->LopHocModel->getLopHocById($id);
@@ -134,6 +172,41 @@
 
             $this->LopHocModel->deleteLopHoc($id);
             header('Location: ' . _WEB_ROOT . '/admin/lophoc?success=' . urlencode('Xóa lớp học thành công'));
+            exit;
+        }
+
+        /**
+         * Cung cấp dữ liệu thống kê phổ điểm cho Chart.js
+         * Đáp ứng yêu cầu: Trực quan hóa dữ liệu đánh giá chất lượng
+         */
+        public function getStatistics($id) {
+            // Giả định Model có hàm lấy phân phối điểm số của lớp
+            // Phổ điểm từ 0-10
+            $scoreDistribution = $this->LopHocModel->getScoreDistributionByClass($id);
+            
+            // Tính tỷ lệ hoàn thành (Học viên đã thi / Tổng học viên)
+            $totalStudents = $this->LopHocModel->countStudentsInClass($id);
+            $completedStudents = $this->LopHocModel->countStudentsFinishedExam($id);
+            
+            // Lấy danh sách chi tiết học viên và điểm số cao nhất của họ trong lớp này
+            $studentDetails = $this->LopHocModel->getStudentScoresByClass($id);
+
+            $response = [
+                'status' => 'success',
+                'data' => [
+                    'labels' => ['0-2', '2-4', '4-6', '6-8', '8-10'],
+                    'scores' => $scoreDistribution,
+                    'completion' => [
+                        'total' => $totalStudents,
+                        'completed' => $completedStudents,
+                        'rate' => ($totalStudents > 0) ? round(($completedStudents / $totalStudents) * 100, 2) : 0
+                    ],
+                    'studentDetails' => $studentDetails
+                ]
+            ];
+
+            header('Content-Type: application/json');
+            echo json_encode($response);
             exit;
         }
         

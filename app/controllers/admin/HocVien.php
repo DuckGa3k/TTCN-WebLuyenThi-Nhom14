@@ -137,6 +137,8 @@
                     // Sử dụng identify để kiểm tra định dạng file thực tế trước khi load
                     $readerType = \PhpOffice\PhpSpreadsheet\IOFactory::identify($tempFilePath);
                     $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($readerType);
+                    // Tối ưu hóa: Chỉ đọc dữ liệu, không đọc định dạng để tiết kiệm RAM
+                    $reader->setReadDataOnly(true);
                     $spreadsheet = $reader->load($tempFilePath);
                     $worksheet = $spreadsheet->getActiveSheet();
                     $highestRow = $worksheet->getHighestRow();
@@ -237,6 +239,12 @@
                         $studentData['Ngaytao'] = date('Y-m-d');
                         $studentData['Matkhau'] = password_hash('123456', PASSWORD_DEFAULT); // Hash mật khẩu bảo mật
                         unset($studentData['Manguoidung']); // Xóa ID để hệ thống tự tăng khi thêm mới
+
+                        // Kiểm tra ràng buộc logic: Email trùng trong file hoặc DB
+                        if ($this->HocVienModel->checkExistAccount($studentData['Email'])) {
+                            $errors[] = "Dòng {$row}: Email '{$studentData['Email']}' đã tồn tại trên hệ thống.";
+                            continue;
+                        }
 
                         $hocvienId = $this->HocVienModel->addNguoiDung($studentData);
                         if ($hocvienId) {

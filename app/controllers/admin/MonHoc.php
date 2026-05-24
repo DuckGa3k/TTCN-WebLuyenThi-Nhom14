@@ -55,6 +55,10 @@
                     header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học phải từ 2 ký tự trở lên'));
                     exit;   
                 }
+                if($this->MonHocModel->checkSubjectInUse($id)) {
+                    header('Location: ' . _WEB_ROOT . '/admin/monhoc?error=' . urlencode('Tên môn học được gắn ở lớp học'));
+                    exit;
+                }
 
                 $check = $this->MonHocModel->updateMonHoc($id, $_POST);
                 if ($check) {
