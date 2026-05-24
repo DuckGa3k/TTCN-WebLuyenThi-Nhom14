@@ -15,16 +15,6 @@ document.addEventListener('DOMContentLoaded', function() {
             $('#editGiaoVienModal').modal('show');
         });
     });
-      //Phân trang
-    $('#perPageSelect').change(function() {
-        const perPage = $(this).val();
-        const page = 1;
-        const url = new URL(window.location.href);
-        url.searchParams.set('perPage', perPage);
-        url.searchParams.set('page', page);
-        window.location.href = url.toString();
-    });
-
     // 2. Xử lý hiển thị Modal Thêm mới
     const addBtn = document.getElementById('addGiaoVienBtn');
     if (addBtn) {
