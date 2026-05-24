@@ -5,19 +5,19 @@ $(document).ready(function() {
 
         $('#editMaMonHoc').val(id);
         $('#editTenMonHoc').val(ten);
-
         $('#editMonHocModal').modal('show');
     });
-        // Tự động ẩn thông báo thành công sau 4 giây
-        setTimeout(() => {
-            $('.alert-success').fadeOut('slow');
-        }, 4000);
-        // Tự động ẩn thông báo lỗi sau 4 giây
-        setTimeout(() => {
-            $('.alert-danger').fadeOut('slow');
-        }, 4000);
-        // Tự động ẩn thông báo cảnh báo sau 4 giây
-        setTimeout(() => {
-            $('.alert-warning').fadeOut('slow');
-        }, 4000);
+      //Phân trang
+    $('#perPageSelect').change(function() {
+        const perPage = $(this).val();
+        const page = 1;
+        const url = new URL(window.location.href);
+        url.searchParams.set('perPage', perPage);
+        url.searchParams.set('page', page);
+        window.location.href = url.toString();
+    });
+    // Tự động ẩn toàn bộ thông báo sau 4 giây
+    setTimeout(() => {
+        $('.alert').fadeOut('slow');
+    }, 4000);
 });

@@ -1,28 +1,43 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // 1. Xử lý hiển thị dữ liệu lên Modal Sửa
+    // 1. Xử lý đổ dữ liệu vào Modal Sửa
     const editButtons = document.querySelectorAll('.edit-btn');
     editButtons.forEach(button => {
         button.addEventListener('click', function() {
-            const id = this.dataset.id;
-            const hoten = this.dataset.hoten;
-            const email = this.dataset.email;
-            const sdt = this.dataset.sdt;
-            const gioitinh = this.dataset.gioitinh;
-            const ngaysinh = this.dataset.ngaysinh;
+            const data = this.dataset;
 
-            document.getElementById('editGiaoVienId').value = id;
-            document.getElementById('editTenGiaoVien').value = hoten;
-            document.getElementById('editEmail').value = email;
-            document.getElementById('editSdt').value = sdt;
-            document.getElementById('editGioiTinh').value = gioitinh;
-            document.getElementById('editNgaySinh').value = ngaysinh;
+            document.getElementById('editGiaoVienId').value = data.id;
+            document.getElementById('editTenGiaoVien').value = data.hoten;
+            document.getElementById('editEmail').value = data.email;
+            document.getElementById('editSdt').value = data.sdt;
+            document.getElementById('editGioiTinh').value = data.gioitinh;
+            document.getElementById('editNgaySinh').value = data.ngaysinh;
 
-            const modal = new bootstrap.Modal(document.getElementById('editGiaoVienModal'));
-            modal.show();
+            $('#editGiaoVienModal').modal('show');
         });
     });
+      //Phân trang
+    $('#perPageSelect').change(function() {
+        const perPage = $(this).val();
+        const page = 1;
+        const url = new URL(window.location.href);
+        url.searchParams.set('perPage', perPage);
+        url.searchParams.set('page', page);
+        window.location.href = url.toString();
+    });
 
-    // 2. Tự động ẩn toàn bộ thông báo sau 4 giây
+    // 2. Xử lý hiển thị Modal Thêm mới
+    const addBtn = document.getElementById('addGiaoVienBtn');
+    if (addBtn) {
+        addBtn.addEventListener('click', function() {
+            const addModal = document.getElementById('addGiaoVienModal');
+            if (addModal) {
+                $(addModal).find('form')[0].reset(); // Xóa trắng form trước khi nhập
+                $(addModal).modal('show');
+            }
+        });
+    }
+    
+    // 3. Tự động ẩn toàn bộ thông báo sau 4 giây
     setTimeout(() => {
         $('.alert').fadeOut('slow');
     }, 4000);

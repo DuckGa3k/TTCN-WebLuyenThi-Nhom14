@@ -1,24 +1,24 @@
 $(document).ready(function() {
-    $('.edit-btn').click(function() {
+    // Đổ dữ liệu vào Modal khi nhấn nút Sửa Lớp học
+    $('.edit-btn').on('click', function() {
         const btn = $(this);
-        $('#editMaLop').val(btn.data('id'));
-        $('#editTenLop').val(btn.data('ten'));
-        $('#editMaMonHoc').val(btn.data('monhoc'));
-        $('#editGiangVien').val(btn.data('giaovien'));
-        $('#editMoTa').val(btn.data('mota'));
+        // Điền các thông tin cơ bản
+        $('#editLopHocId').val(btn.data('id'));
+        $('#editTenLopHoc').val(btn.data('ten'));
+        $('#editMota').val(btn.data('mota'));
         $('#editTrangThai').val(btn.data('status'));
+        $('#editMonHoc').val(btn.data('monhoc'));
+        $('#editGiangVien').val(btn.data('giaovien'));
 
-        // Check danh sách học viên trong lớp
-        const studentIds = btn.data('students') ? btn.data('students').toString().split(',') : [];
-        $('.student-checkbox').prop('checked', false);
+        // Xử lý tick chọn danh sách học viên cũ (nếu có)
+        const rawStudents = btn.data('students');
+        const studentIds = rawStudents ? String(rawStudents).split(',') : [];
+        $('.student-checkbox').prop('checked', false); // Reset checkboxes
         studentIds.forEach(id => {
-            $(`#hocvien_${id}`).prop('checked', true);
+            if(id && id.trim()) $(`#edit_hv_${id.trim()}`).prop('checked', true);
         });
-
-        $('#editLopHocModal').modal('show');
     });
 
-    // Tự động ẩn thông báo sau 4 giây
     setTimeout(() => {
         $('.alert').fadeOut('slow');
     }, 4000);
