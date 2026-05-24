@@ -1,5 +1,5 @@
 <?php
-    class ThongKeModel extends Model{
+    class DashboardModel extends Model{
         private $data = [];
         public function layTongSoHocVienDangGiangDay($ma_giao_vien){
             //lấy các lớp giáo viên giảng dạy, đếm tổng số học viên trong các lớp đó 
@@ -37,9 +37,6 @@
             WHERE dt.Magiaovien = :ma_giao_vien ORDER BY Ngaytao DESC LIMIT 10 OFFSET 0";
             $this->data = $this->query($sql, [":ma_giao_vien"=>$ma_giao_vien], true)->fetchAll();
             return $this->data;
-        }
-        public function layTienDoLamDeThi(){
-
         }
         public function layKetQuaLamDeGanDay($ma_giao_vien){
             $sql = "SELECT lsld.Thoigiannop, lsld.Tongdiem, dt.Tendethi, nd.Hoten as Tenhocvien FROM `lichsulamde` lsld 
