@@ -20,7 +20,6 @@ class HoSoCaNhanController extends Controller
             );
             exit;
         }
-
         $this->HoSoCaNhanModel =
             $this->model("web", "HoSoCaNhanModel");
 
@@ -38,21 +37,19 @@ class HoSoCaNhanController extends Controller
 
         $this->data['sub_content']['thong_tin_hoc_vien'] =
             $this->HoSoCaNhanModel
-                ->layHocVienTheoMa(
-                    $this->ma_hoc_vien
-                );
+            ->layHocVienTheoMa(
+                $this->ma_hoc_vien
+            );
 
         $this->data['sub_content']['ten_hoc_vien'] =
             $this->HoSoCaNhanModel
-                ->layTenHocVienTheoMa(
-                    $this->ma_hoc_vien
-                );
-
+            ->layTenHocVienTheoMa(
+                $this->ma_hoc_vien
+            );
+ extract($this->data['sub_content']);
         $this->data['custom_css'][] = "header";
         $this->data['custom_css'][] = "footer";
         $this->data['custom_css'][] = "hosocanhan";
-        $this->data['custom_js'][] = "header";
-
         $this->render(
             "layouts/client_layout",
             $this->data
@@ -67,10 +64,36 @@ class HoSoCaNhanController extends Controller
 
         header(
             'Location: ' .
-            _WEB_ROOT .
-            '/dangnhap'
+                _WEB_ROOT .
+                '/dangnhap'
         );
 
         exit;
     }
+    public function deDaLamAJAX(){
+
+    $manguoidung = $_SESSION['user_id'];
+
+    $model =
+    $this->model("web", "BaiThiModel");
+
+    $data['dsDeDaLam'] =
+        $model->layDanhSachDeDaLam($manguoidung);
+
+    extract($data);
+
+    require_once
+"./app/views/web/hosocanhan/dedalam.php";
+}
+public function hoSoAJAX()
+{
+    $thong_tin_hoc_vien =
+        $this->HoSoCaNhanModel
+        ->layHocVienTheoMa(
+            $this->ma_hoc_vien
+        );
+
+    require_once
+    "./app/views/web/hosocanhan/thongtincanhan.php";
+}
 }

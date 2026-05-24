@@ -35,7 +35,7 @@ class HoSoCaNhanModel extends Model
         $sql = "SELECT 
                     Manguoidung,
                     Hoten,
-                    GioiTinh,
+                    GioiTinh ,
                     Email,
                     SDT,
                     Ngaysinh,

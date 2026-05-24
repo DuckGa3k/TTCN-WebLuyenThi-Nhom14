@@ -19,3 +19,225 @@ body {
     padding: 6px 12px;
     border-radius: 999px;
 }
+/* =========================
+PROFILE LAYOUT
+========================= */
+
+.profile-layout{
+    display:grid;
+
+    grid-template-columns:280px minmax(0, 1100px);
+
+    gap:28px;
+
+    align-items:start;
+
+    justify-content:center;
+}
+
+
+/* =========================
+SIDEBAR
+========================= */
+
+.profile-sidebar{
+    position:sticky;
+    top:110px;
+}
+
+.profile-menu{
+    background:#08142f;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.profile-menu-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 18px;
+    border-radius:16px;
+    text-decoration:none;
+    color:#dbeafe;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.profile-menu-item:hover{
+    background:rgba(59,130,246,0.12);
+    color:#38bdf8;
+}
+
+.profile-menu-item.active{
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+    color:#fff;
+}
+
+
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .profile-layout{
+        grid-template-columns:1fr;
+    }
+
+    .profile-sidebar{
+        position:relative;
+        top:0;
+    }
+
+}
+.exam-history-card{
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    width: 100%;
+}
+
+.exam-history-header{
+    margin-bottom: 24px;
+}
+
+.exam-history-header h3{
+    font-size: 30px;
+    font-weight: 700;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.custom-history-table{
+    margin-bottom: 0;
+}
+
+.custom-history-table thead th{
+    border-bottom: 2px solid #dbeafe;
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 14px;
+    white-space: nowrap;
+}
+
+.custom-history-table tbody td{
+    padding: 18px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.custom-history-table tbody tr{
+    transition: 0.25s;
+}
+
+.custom-history-table tbody tr:hover{
+    background: #f8fbff;
+}
+
+.score-badge{
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    display: inline-block;
+    min-width: 65px;
+    text-align: center;
+}
+
+.score-excellent{
+    background: #16a34a;
+}
+
+.score-good{
+    background: #2563eb;
+}
+
+.score-bad{
+    background: #dc2626;
+}
+
+.btn-detail-result{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.btn-detail-result:hover{
+    transform: translateY(-2px);
+    color: white;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+}
+
+.profile-content{
+    width: 100%;
+}
+/* =========================
+FULL WIDTH MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .container-fluid.py-4{
+        padding-left:12px !important;
+        padding-right:12px !important;
+    }
+
+    .profile-layout{
+        display:flex;
+        flex-direction:column;
+        gap:18px;
+        width:100%;
+    }
+
+    .profile-sidebar{
+        width:100%;
+    }
+
+    .profile-menu{
+        width:100%;
+        border-radius:18px;
+    }
+
+    .profile-content{
+        width:100%;
+    }
+
+    .exam-history-card{
+        width:100%;
+        padding:16px;
+        border-radius:18px;
+    }
+
+    .table-responsive{
+        width:100%;
+        overflow-x:auto;
+    }
+
+    .custom-history-table{
+        min-width:650px;
+    }
+
+    footer{
+        width:100%;
+        overflow:hidden;
+    }
+
+}
