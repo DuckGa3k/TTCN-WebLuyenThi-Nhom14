@@ -32,8 +32,9 @@
                     <div class="bg-light p-3 rounded border">
                         <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Ghi chú quan trọng:</h6>
                         <ul class="small text-muted mb-0">
-                            <li>Tiêu đề các cột bắt buộc (phải chính xác): <code class="text-danger">Họ tên</code>, <code class="text-danger">Email</code>, <code class="text-danger">Số điện thoại</code>, <code class="text-danger">Ngày sinh</code>, <code class="text-danger">Giới tính</code>.</li>
-                            <li>Cột không bắt buộc: <code class="text-primary">Tên lớp</code> (Hệ thống sẽ tự động gán vào lớp nếu tên lớp tồn tại).</li>
+                            <li>Đảm bảo định dạng file là Excel (.xlsx hoặc .xls).</li>
+                            <li>Tiêu đề các cột bắt buộc (phải chính xác): <code class="text-danger">Mã học viên</code>, <code class="text-danger">Họ tên</code>, <code class="text-danger">Email</code>, <code class="text-danger">Số điện thoại</code>, <code class="text-danger">Ngày sinh</code>, <code class="text-danger">Giới tính</code>, <code class="text-danger">Lớp học</code>.</li>
+                            <li>Cột không bắt buộc: <code class="text-primary">Lớp học</code> (Hệ thống sẽ tự động gán vào lớp nếu tên lớp tồn tại).</li>
                             <li>Đảm bảo học viên có độ tuổi từ <strong>15 đến 28 tuổi</strong>.</li>
                             <li>Họ tên không được chứa số hoặc ký tự đặc biệt.</li>
                         </ul>

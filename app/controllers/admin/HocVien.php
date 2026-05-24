@@ -41,17 +41,17 @@
                 $postData = $_POST;
                 
                 // Luồng phụ 1: Kiểm tra tính hợp lệ
-                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+                if (!preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên từ 3 ký tự trở lên, không chứa chữ số hay ký tự đặc biệt')); exit;
                 }
                 if (!isset($postData['Gioitinh']) || empty($postData['Gioitinh'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn giới tính')); exit;
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng chọn giới tính')); exit;
                 }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (phải có 10 chữ số)')); exit;
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng nhập số điện thoại hợp lệ (10 chữ số)')); exit;
                 }
                 if (empty($postData['Ngaysinh'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Chưa chọn ngày sinh')); exit;
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng chọn ngày sinh')); exit;
                 }
                 if (!empty($postData['Ngaysinh'])) {
                     $dob = new DateTime($postData['Ngaysinh']);
@@ -92,7 +92,19 @@
             } 
         }
 
-        public function import() { // Renamed from importExcel to match form action
+        private function sendImportResponse($type, $message) {
+            if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+                header('Content-Type: application/json');
+                echo json_encode(['status' => $type, 'message' => $message]);
+                exit;
+            } else {
+                $param = ($type === 'success') ? 'success=' : 'error=';
+                header('Location: ' . _WEB_ROOT . '/admin/hocvien?' . $param . urlencode($message));
+                exit;
+            }
+        }
+
+        public function import() { 
             if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['excelFile'])) {
                 $file = $_FILES['excelFile'];
 
@@ -131,8 +143,7 @@
                     $highestColumn = $worksheet->getHighestColumn();
 
                     if ($highestRow < 2) {
-                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('File Excel không có dữ liệu (trống hoặc chỉ có dòng tiêu đề).'));
-                        exit;
+                        $this->sendImportResponse('error', 'File Excel không có dữ liệu.');
                     }
 
                     // Read header row to map columns
@@ -140,38 +151,47 @@
 
                     // Define expected column headers and their internal field names
                     $columnMap = [
+                        'Mã học viên' => 'Manguoidung',
                         'Họ tên' => 'Hoten',
                         'Email' => 'Email',
                         'Số điện thoại' => 'SDT',
-                        'Ngày sinh' => 'Ngaysinh',
+                        'Lớp học' => 'Tenlop',
                         'Giới tính' => 'Gioitinh',
-                        'Tên lớp' => 'Tenlop' // Assuming class name is provided in Excel
+                        'Ngày sinh' => 'Ngaysinh'
                     ];
 
-                    $requiredColumns = ['Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính'];
+                    $requiredColumns = ['Mã học viên', 'Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính', 'Lớp học'];
                     $missingColumns = [];
                     foreach ($requiredColumns as $reqCol) {
-                        if (!in_array($reqCol, $header)) {
+                        if (!in_array($reqCol, array_map('trim', $header))) {
                             $missingColumns[] = $reqCol;
                         }
                     }
                     if (!empty($missingColumns)) {
-                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('File Excel thiếu các cột bắt buộc: ' . implode(', ', $missingColumns)));
-                        exit;
+                        $this->sendImportResponse('error', 'File Excel thiếu các cột: ' . implode(', ', $missingColumns));
                     }
 
                     $importedCount = 0;
                     $errors = [];
 
                     for ($row = 2; $row <= $highestRow; $row++) { // Start from row 2 to skip header
-                        $rowData = $worksheet->rangeToArray('A' . $row . ':' . $highestColumn . $row, NULL, TRUE, FALSE)[0];
                         $studentData = [];
                         $classNames = [];
 
                         foreach ($header as $colIndex => $colName) {
+                            $colName = trim((string)$colName); // Loại bỏ khoảng trắng ở tiêu đề cột
                             $mappedName = $columnMap[$colName] ?? null;
                             if ($mappedName) {
-                                $cellValue = isset($rowData[$colIndex]) ? trim((string)$rowData[$colIndex]) : '';
+                                // Sử dụng mảng tọa độ [cột, hàng] thay cho getCellByColumnAndRow
+                                $cell = $worksheet->getCell([$colIndex + 1, $row]);
+                                
+                                if ($mappedName === 'Ngaysinh' && \PhpOffice\PhpSpreadsheet\Shared\Date::isDateTime($cell)) {
+                                    // Chuyển đổi số serial của Excel sang định dạng Y-m-d chuẩn
+                                    $cellValue = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($cell->getValue())->format('Y-m-d');
+                                } else {
+                                    // Các trường khác lấy giá trị đã format hiển thị
+                                    $cellValue = trim((string)$cell->getFormattedValue());
+                                }
 
                                 if ($mappedName === 'Tenlop') {
                                     $classNames[] = $cellValue;
@@ -182,18 +202,19 @@
                         }
 
                         // Basic validation for student data
-                        if (empty($studentData['Hoten']) || empty($studentData['Email']) || empty($studentData['SDT']) || empty($studentData['Ngaysinh']) || empty($studentData['Gioitinh'])) {
+                        // Kiểm tra các trường bắt buộc, loại bỏ 'Mã học viên' vì hệ thống tự tăng và 'Tenlop' vì nằm ở mảng riêng
+                        if (empty($studentData['Hoten']) || empty($studentData['Email']) || empty($studentData['SDT']) || empty($studentData['Ngaysinh']) || empty($studentData['Gioitinh']) || empty(array_filter($classNames))) {
                             $errors[] = "Dòng {$row}: Thiếu thông tin bắt buộc.";
                             continue;
                         }
-                        if (preg_match('/[0-9]/', $studentData['Hoten'])) {
-                            $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' không được chứa chữ số.";
+
+                        // Kiểm tra họ tên (giống add/edit)
+                        if (!preg_match('/^[\p{L}\s]{3,}$/u', $studentData['Hoten'])) {
+                            $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' phải từ 3 ký tự trở lên, không chứa chữ số hay ký tự đặc biệt.";
                             continue;
                         }
-                        if(preg_match('/^[\p{L}\s]+$/u', $studentData['Hoten']) === 0) {
-                            $errors[] = "Dòng {$row}: Họ tên '{$studentData['Hoten']}' không được chứa ký tự đặc biệt.";
-                            continue;
-                        }
+
+                        // Kiểm tra định dạng Email
                         if (!filter_var($studentData['Email'], FILTER_VALIDATE_EMAIL)) {
                             $errors[] = "Dòng {$row}: Email không hợp lệ.";
                             continue;
@@ -203,9 +224,19 @@
                             continue;
                         }
 
+                        // Kiểm tra độ tuổi (15-28 tuổi)
+                        $dob = date_create($studentData['Ngaysinh']);
+                        $now = new DateTime();
+                        $age = $dob ? $now->diff($dob)->y : 0;
+                        if (!$dob || $dob > $now || $age < 15 || $age > 28) {
+                            $errors[] = "Dòng {$row}: Ngày sinh '{$studentData['Ngaysinh']}' không hợp lệ (Học viên phải từ 15-28 tuổi).";
+                            continue;
+                        }
+
                         $studentData['Vaitro'] = 'Học viên';
                         $studentData['Ngaytao'] = date('Y-m-d');
-                        $studentData['Matkhau'] = '123456'; // Default password
+                        $studentData['Matkhau'] = password_hash('123456', PASSWORD_DEFAULT); // Hash mật khẩu bảo mật
+                        unset($studentData['Manguoidung']); // Xóa ID để hệ thống tự tăng khi thêm mới
 
                         $hocvienId = $this->HocVienModel->addNguoiDung($studentData);
                         if ($hocvienId) {
@@ -231,37 +262,82 @@
 
                     if (!empty($errors)) {
                         $errorMessage = "Đã nhập thành công {$importedCount} học viên. Tuy nhiên, có lỗi ở các dòng sau: " . implode('; ', $errors);
-                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode($errorMessage));
-                        exit;
+                        $this->sendImportResponse('error', $errorMessage);
                     } else {
-                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?success=' . urlencode("Đã nhập thành công {$importedCount} học viên từ file Excel."));
-                        exit;
+                        $this->sendImportResponse('success', "Đã nhập thành công {$importedCount} học viên.");
                     }
 
                 } catch (\PhpOffice\PhpSpreadsheet\Exception $e) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Lỗi đọc file Excel: ' . $e->getMessage()));
-                    exit;
+                    $this->sendImportResponse('error', 'Lỗi Excel: ' . $e->getMessage());
                 } catch (Exception $e) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Lỗi hệ thống: ' . $e->getMessage()));
-                    exit;
+                    $this->sendImportResponse('error', 'Lỗi hệ thống: ' . $e->getMessage());
                 }
             } else {
-                header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Không có file nào được tải lên hoặc phương thức không hợp lệ.'));
-                exit;
+                $this->sendImportResponse('error', 'Yêu cầu không hợp lệ.');
             }
         }
+        public function exportTemplate() {
+            // Nạp autoloader của Composer để sử dụng các class của PhpSpreadsheet
+            if (file_exists(_DIR_ROOT . '/vendor/autoload.php')) {
+                require_once _DIR_ROOT . '/vendor/autoload.php';
+            }
 
+            // Tạo file Excel mẫu
+            $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+            $sheet = $spreadsheet->getActiveSheet();
+            $sheet->setTitle('Mẫu nhập học viên');
+
+            // Thiết lập tiêu đề các cột
+            $headers = ['Mã học viên', 'Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính', 'Lớp học', 'Trạng thái'];
+            foreach ($headers as $index => $headerTitle) {
+                $sheet->setCellValue([$index + 1, 1], $headerTitle);
+            }
+
+            // Lấy danh sách 10 học viên mới nhất từ database để làm dữ liệu mẫu
+            $filters = ['Vaitro' => 'Học viên', 'Sort' => 'newest'];
+            $students = $this->HocVienModel->getNguoiDungWithFilters($filters);
+            $sampleStudents = array_slice($students, 0, 10);
+
+            $row = 2;
+            foreach ($sampleStudents as $hv) {
+                $sheet->setCellValue('A' . $row, $hv['Manguoidung']);
+                $sheet->setCellValue('B' . $row, $hv['Hoten']);
+                $sheet->setCellValue('C' . $row, $hv['Email']);
+                $sheet->setCellValue('D' . $row, $hv['SDT']);
+                $sheet->setCellValue('E' . $row, $hv['Ngaysinh']);
+                $sheet->setCellValue('F' . $row, $hv['Gioitinh']);
+                $sheet->setCellValue('G' . $row, $hv['Tenlop'] ?? '');
+                $sheet->setCellValue('H' . $row, $hv['Trangthai']);
+                $row++;
+            }
+
+            // Định dạng: in đậm dòng tiêu đề và tự động giãn độ rộng cột
+            $sheet->getStyle('A1:H1')->getFont()->setBold(true);
+            foreach(range('A','H') as $columnID) {
+                $sheet->getColumnDimension($columnID)->setAutoSize(true);
+            }
+
+            // Gửi file về trình duyệt để tải xuống
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            header('Content-Disposition: attachment; filename="mau_import_hocvien.xlsx"');
+            header('Cache-Control: max-age=0');
+            
+            $writer = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($spreadsheet, 'Xlsx');
+            $writer->save('php://output');
+            exit;
+        }
         public function edit(){
             if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $id = $_POST['Manguoidung'] ?? '';
                 $postData = $_POST;
 
                 // Kiểm tra tính hợp lệ dữ liệu
-                if (empty($postData['Hoten']) || !preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
+               
+                if (!preg_match('/^[\p{L}\s]{3,}$/u', $postData['Hoten'])) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Họ tên phải từ 3 ký tự trở lên và không chứa chữ số hay ký tự đặc biệt')); exit;
                     }
                 if (empty($postData['SDT']) || !preg_match('/^[0-9]{10}$/', $postData['SDT'])) {
-                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Số điện thoại không hợp lệ (10 chữ số)')); exit;
+                    header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng nhập số điện thoại hợp lệ (10 chữ số)')); exit;
                 }
                 if (!filter_var($postData['Email'], FILTER_VALIDATE_EMAIL)) {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Email không hợp lệ')); exit;

@@ -39,7 +39,7 @@
             </div>
         </div>
 
-        <?php include_once 'app/views/admin/hocvien/filter.php'; ?>
+     <?php include_once 'app/views/admin/hocvien/filter.php'; ?>
         <?php if (isset($_GET['error'])): ?>
             <div class="alert alert-danger alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
                 <strong>Lỗi:</strong> <?= htmlspecialchars($_GET['error']) ?>
