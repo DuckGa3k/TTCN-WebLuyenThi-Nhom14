@@ -401,7 +401,7 @@
  TOP STUDENT
 ========================= -->
 
-<section class="student-section">
+<section class="student-section" id="thanhtich">
 
     <div class="container">
 
