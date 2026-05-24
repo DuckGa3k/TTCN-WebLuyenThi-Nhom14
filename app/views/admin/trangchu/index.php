@@ -19,6 +19,7 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= _WEB_ROOT ?>/public/assets/admin/css/admin_global.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -127,8 +128,119 @@ $initials     = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
             </div>
         </div>
 
+        <!-- KHU VỰC BIỂU ĐỒ -->
+        <div class="two-col mt-4">
+            <!-- Lượt thi 7 ngày qua -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Lượt thi 7 ngày gần nhất</span>
+                    <a href="#" class="panel-action">Chi tiết →</a>
+                </div>
+                <div class="panel-body">
+                    <div style="height: 300px;">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Phân bố giáo viên-->
+             <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Phân bố giáo viên theo môn</span>
+                    <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="panel-action">Quản lý →</a>
+                </div>
+                <div class="panel-body d-flex justify-content-center align-items-center">
+                    <div style="max-width: 280px; width: 100%;">
+                        <canvas id="teacherDistChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!--hiệu suất biên soạn câu hỏi theo môn -->
+
+            <!-- Phân bổ câu hỏi -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Phân bổ câu hỏi theo môn</span>
+                    <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="panel-action">Quản lý →</a>
+                </div>
+                <div class="panel-body d-flex justify-content-center align-items-center">
+                    <div style="max-width: 280px; width: 100%;">
+                        <canvas id="distChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Dữ liệu biểu đồ đường (Lượt thi)
+    const activityData = <?= json_encode($charts['activities'] ?? ['labels' => [], 'data' => []]) ?>;
+    const ctxActivity = document.getElementById('activityChart').getContext('2d');
+    new Chart(ctxActivity, {
+        type: 'line',
+        data: {
+            labels: activityData.labels,
+            datasets: [{
+                label: 'Số lượt làm bài',
+                data: activityData.data,
+                borderColor: '#4e73df',
+                backgroundColor: 'rgba(78, 115, 223, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 5,
+                pointBackgroundColor: '#4e73df'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // 2. Dữ liệu biểu đồ tròn (Phân bổ câu hỏi)
+    const distData = <?= json_encode($charts['distribution'] ?? ['labels' => [], 'data' => []]) ?>;
+    const ctxDist = document.getElementById('distChart').getContext('2d');
+    new Chart(ctxDist, {
+        type: 'doughnut',
+        data: {
+            labels: distData.labels,
+            datasets: [{
+                data: distData.data,
+                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796'],
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15 } } }
+        }
+    });
+
+    // 3. Dữ liệu biểu đồ cột (Phân bố giáo viên)
+    const teacherData = <?= json_encode($charts['teachers'] ?? ['labels' => [], 'data' => []]) ?>;
+    const ctxTeacher = document.getElementById('teacherDistChart').getContext('2d');
+    new Chart(ctxTeacher, {
+        type: 'bar',
+        data: {
+            labels: teacherData.labels,
+            datasets: [{
+                label: 'Số giáo viên',
+                data: teacherData.data,
+                backgroundColor: '#f6c23e',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+});
+</script>
 
 <!-- FOOTER -->
 <?php include _DIR_ROOT . '/app/views/admin/blocks/footer.php'; ?>
