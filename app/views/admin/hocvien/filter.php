@@ -15,6 +15,19 @@
                     <input type="text" name="sdt" class="form-control" placeholder="SĐT..." value="<?= htmlspecialchars($_GET['sdt'] ?? '') ?>">
                 </div>
                 <div class="col-md-2">
+                    <label class="form-label small fw-bold">Lớp</label>
+                    <select name="malop" class="form-select">
+                        <option value="">Tất cả lớp</option>
+                        <?php if (!empty($listLopHoc)): ?>
+                            <?php foreach ($listLopHoc as $lop): ?>
+                                <option value="<?= $lop['Malop'] ?>" <?= (isset($_GET['malop']) && $_GET['malop'] == $lop['Malop']) ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($lop['Tenlop']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
+                </div>
+                <div class="col-md-2">
                     <label class="form-label small fw-bold">Trạng thái</label>
                     <select name="trangthai" class="form-select">
                         <option value="">Tất cả</option>
@@ -51,10 +64,10 @@
 </div>
 
 <!-- Hiển thị số lượng kết quả khi có lọc -->
-<?php if (!empty($_GET['search']) || !empty($_GET['email']) || !empty($_GET['sdt']) || !empty($_GET['trangthai'])): ?>
+<?php if (!empty($_GET['search']) || !empty($_GET['email']) || !empty($_GET['sdt']) || !empty($_GET['malop']) || !empty($_GET['trangthai'])): ?>
     <div class="alert alert-light border shadow-sm py-2 mb-4 d-flex align-items-center" style="border-radius: 10px;">
         <span class="small text-muted"> 
             <i class="bi bi-info-circle-fill text-primary me-2"></i>Tìm thấy <strong><?= count($data['listHocVien'] ?? []) ?></strong> kết quả phù hợp.
         </span>
     </div>
-<?php endif; ?>
+<?php endif;?>
