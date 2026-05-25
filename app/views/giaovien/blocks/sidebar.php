@@ -1,6 +1,7 @@
 <div id="sidebar-wrapper" class="d-flex flex-column bg-dark">
     <div id="sidebar-header" class="w-100 p-3">
-        <p class="text-center mb-0"><i class="fas fa-graduation-cap me-2"></i>TRANG GIÁO VIÊN</p>
+        <p class="d-flex justify-content-center mb-1"><a href="<?php echo _WEB_ROOT . "/giaovien/dashboard/index"; ?>" class="text-white navbar-brand"><i class="fas fa-graduation-cap me-2"></i>ProEx</a></p>
+        <p class="text-center mb-0 navbar-brand">Trang Giáo Viên</i></p>
     </div>
     <div class="separate-line mx-auto bg-white"></div>
     <div id="sidebar-content" class="d-flex flex-column">

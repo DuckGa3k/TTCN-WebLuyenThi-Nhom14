@@ -2,6 +2,7 @@
     class LopHoc extends Controller{
         private $LopHocModel;
         private $ThongKeLopModel;
+        private $ThongKeHocVienModel;
         private $NguoiDungModel;
         private $ChiTietGiangDayModel;
         private $ChiTietLopHocModel;
@@ -11,6 +12,7 @@
         {
             $this->LopHocModel = $this->model("giaovien","LopHocModel");
             $this->ThongKeLopModel = $this->model("giaovien","ThongKeLopModel");
+            $this->ThongKeHocVienModel = $this->model("giaovien","ThongKeHocVienModel");
             $this->NguoiDungModel = $this->model("giaovien","NguoiDungModel");
             $this->ChiTietGiangDayModel = $this->model("giaovien","ChiTietGiangDayModel");
             $this->ChiTietLopHocModel = $this->model("giaovien","ChiTietLopHocModel");
@@ -111,7 +113,7 @@
             if(is_null($this->ma_giao_vien)){
                 exit;
             }
-            $reponse['status'] = false;
+            $response['status'] = false;
             $labelsDeThi = []; // Mảng chứa tên các đề
             $dataDiemTB = [];  // Mảng chứa điểm trung bình tương ứng
             $so_hoc_vien = $this->ThongKeLopModel->layTongSoHocVienTheoLop($ma_lop);
@@ -126,22 +128,22 @@
                         $labelsDeThi[] = $ten_de; // Ví dụ: "Đề số 1", "Đề số 2"
                         $dataDiemTB[] = $diem_trung_binh;  // Ví dụ: 6.5, 7.2
                     }
-                    $reponse['status'] = true;
-                    $reponse['labels_de_thi'] = $labelsDeThi;
-                    $reponse['labels_diem_tb'] = $dataDiemTB;
+                    $response['status'] = true;
+                    $response['labels_de_thi'] = $labelsDeThi;
+                    $response['labels_diem_tb'] = $dataDiemTB;
                 }else{
-                    $reponse['message'] = "Chưa có đề thi được giao cho lớp";
+                    $response['message'] = "Chưa có đề thi được giao cho lớp";
                 }   
             }else{
-                $reponse['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
+                $response['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
             }
-            echo json_encode($reponse);
+            echo json_encode($response);
         }
         public function layDiemTrungBinhCacLanLamDeCuaHocVien($ma_lop){
             if(is_null($this->ma_giao_vien)){
                 exit;
             }
-            $reponse['status'] = false;
+            $response['status'] = false;
             $labelsHocVien = []; // Mảng chứa tên các học viên
             $dataDiemTB = [];  // Mảng chứa điểm trung bình tương ứng
             $ds_hoc_vien = $this->ThongKeLopModel->layHocVienTrongLop($ma_lop);
@@ -156,19 +158,19 @@
                 if (!empty($dataDiemTB)) {
                     array_multisort($dataDiemTB, SORT_DESC, SORT_NUMERIC, $labelsHocVien);
                 }
-                $reponse['status'] = true;
-                $reponse['labels_hoc_vien'] = $labelsHocVien;
-                $reponse['labels_diem_tb'] = $dataDiemTB;
+                $response['status'] = true;
+                $response['labels_hoc_vien'] = $labelsHocVien;
+                $response['labels_diem_tb'] = $dataDiemTB;
             }else{
-                $reponse['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
+                $response['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
             }
-            echo json_encode($reponse);
+            echo json_encode($response);
         }
         public function layTyLeDungChuyenDe($ma_lop){
             if(is_null($this->ma_giao_vien)){
                 exit;
             }
-            $reponse['status'] = false;
+            $response['status'] = false;
             $labelsChuyenDe = []; // Mảng chứa tên các chuyên đề
             $dataTyLeDung = [];  // Mảng chứa tỷ lệ đúng tương ứng
             $ds_hoc_vien = $this->ThongKeLopModel->layHocVienTrongLop($ma_lop);
@@ -178,12 +180,76 @@
                     $labelsChuyenDe[] = $ket_qua['Tenchuyende'];
                     $dataTyLeDung[] = round($ket_qua['Tyledung'],2);
                 }
-                $reponse['status'] = true;
-                $reponse['labels_chuyen_de'] = $labelsChuyenDe;
-                $reponse['labels_ty_le_dung'] = $dataTyLeDung;
+                $response['status'] = true;
+                $response['labels_chuyen_de'] = $labelsChuyenDe;
+                $response['labels_ty_le_dung'] = $dataTyLeDung;
             }else{
-                $reponse['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
+                $response['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
             }
-            echo json_encode($reponse);
-        }  
+            echo json_encode($response);
+        }
+        
+        public function thongkehocvien($ma_lop, $ma_hoc_vien){
+            $this->data['content'] = "lophoc/thongkehocvien";
+            $this->data['title'] = "Thống kê học viên";
+            if(is_null($this->ma_giao_vien)){
+                $this->data['sub_content']["da_dang_nhap"] = false;
+                $this->render("layouts/giaovien_layout", $this->data);
+            }
+            $this->data['special_link'][0] = '<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>'; //thư viện chart.js
+            $this->data['custom_js'][0] = "thongkehocvien";
+            $this->data['sub_content']["da_dang_nhap"] = true;
+            $this->data['sub_content']['duoc_giang_day'] = $this->ChiTietGiangDayModel->kiemTraGiaoVienCoPhanCongGD($ma_lop, $this->ma_giao_vien);
+            $this->data['sub_content']['hoc_vien_co_thuoc_lop'] = $this->ChiTietLopHocModel->kiemTraHocVienCoTrongLop($ma_lop, $ma_hoc_vien);
+            $this->data['sub_content']['ma_lop'] = $ma_lop;
+            $this->data['sub_content']['ma_hoc_vien'] = $ma_hoc_vien;
+
+            $this->data['sub_content']['tong_so_lan_lam_de'] = $this->ThongKeHocVienModel->layTongSoLanLamDeTheoMaHocVien($ma_lop, $ma_hoc_vien);
+            $this->data['sub_content']['diem_trung_binh_hoc_vien'] = $this->ThongKeHocVienModel->layDiemTrungBinhTheoHocVien($ma_lop, $ma_hoc_vien);
+            $this->data['sub_content']['thoi_gian_luyen_de'] = $this->ThongKeHocVienModel->layThoiGianLuyenDeTrungBinhTheoHocVien($ma_lop, $ma_hoc_vien);
+            $this->data['sub_content']['ty_le_hoan_thanh_kiem_tra'] = $this->ThongKeHocVienModel->layTyLeHoanThanhKiemTra($ma_lop, $ma_hoc_vien);
+            
+            $ds_de_giao_cho_lop = $this->ThongKeLopModel->layDeThiDuocGiaoTheoLop($ma_lop);
+            $thong_tin_luyen_de = [];
+            if(!empty($ds_de_giao_cho_lop)){
+                $de_mac_dinh = $ds_de_giao_cho_lop[0]['Madethi'];
+                $this->data['sub_content']['de_mac_dinh'] = $de_mac_dinh; //xác định dữ liệu đề nào hiển thị đầu tiên khi mở trang
+
+                foreach($ds_de_giao_cho_lop as $index=>$de_thi){
+                    $thong_tin_luyen_de[] = $this->ThongKeHocVienModel->layThongTinLuyenDeHocVien($ma_hoc_vien, $de_thi['Madethi']);
+                    $thong_tin_luyen_de[$index]['Tendethi'] = $de_thi['Tendethi'];
+                    if($thong_tin_luyen_de[$index]['Solanlam'] > 0){
+                        $thong_tin_luyen_de[$index]['Diemlandau'] = $this->ThongKeHocVienModel->layDiemLamDeLanDauHocVien($ma_hoc_vien, $de_thi['Madethi']);
+                    }
+                }
+            }
+            $this->data['sub_content']['thong_tin_luyen_de'] = $thong_tin_luyen_de;
+            $this->data['sub_content']['lich_su_luyen_de'] = $this->ThongKeHocVienModel->layLichSuLuyenDe($ma_lop, $ma_hoc_vien);
+            $this->data['sub_content']['ds_de_duoc_giao'] = $ds_de_giao_cho_lop;
+            $this->data['sub_content']['ten_hoc_vien'] = $this->ThongKeHocVienModel->layTenHocVien($ma_hoc_vien);
+            $this->data['sub_content']['ten_giao_vien'] = $this->NguoiDungModel->layTenGiaoVienTheoMa($this->ma_giao_vien);
+            $this->render("layouts/giaovien_layout", $this->data);
+        }
+        public function layXuHuongDiemTheoThoiGian($ma_hoc_vien, $ma_de_thi){
+            if(is_null($this->ma_giao_vien)){
+                exit;
+            }
+            $response['status'] = false;
+            $labelsThoiGianNop = []; // Mảng chứa thời gian nộp bài
+            $dataTongdiem = [];  // Mảng chứa điểm lần nộp
+            $result = $this->ThongKeHocVienModel->layXuHuongDiemTheoThoiGian($ma_hoc_vien, $ma_de_thi);
+            foreach($result as $ket_qua){
+                $labelsThoiGianNop[] = $ket_qua['Thoigiannop'];
+                $dataTongdiem[] = round($ket_qua['Tongdiem'],2);
+                if(count($result) == 1){ //nếu làm duy nhất 1 lần thì tạo điểm thứ 2 tương tự thứ nhất
+                    $labelsThoiGianNop[] = $ket_qua['Thoigiannop'];
+                    $dataTongdiem[] = round($ket_qua['Tongdiem'],2);
+                }
+            }
+            
+            $response['status'] = true;
+            $response['lables_thoi_gian_nop'] = $labelsThoiGianNop;
+            $response['labels_tong_diem'] = $dataTongdiem;
+            echo json_encode($response);
+        }
     }

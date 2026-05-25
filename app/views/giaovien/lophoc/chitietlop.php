@@ -72,7 +72,7 @@ class="input-group my-3 mx-auto w-75">
           <?php echo $hocvien['Trangthai']; ?></span>
       </td>
       <td scope="row" style="max-width: 50px;">
-        <div class="d-flex justify-content-center"><button class="btn"><i class="fa-solid fa-chart-column me-1"></i></button></div>
+        <div class="d-flex justify-content-center"><a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/thongkehocvien/" . $malop . "/" . $hocvien['Mahocvien']; ?>" class="btn"><i class="fa-solid fa-chart-column me-1"></i></a></div>
     </td>
     </tr>
     <?php $stt_table++; } ?>
@@ -117,7 +117,7 @@ class="input-group my-3 mx-auto w-75">
                         <?php echo isset($hocvien['Trangthai'])?htmlspecialchars($hocvien['Trangthai']):""; ?></span>
                     </p>
                     <p class="mb-0">
-                        <button class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i><span class="d-none d-xl-inline">Thống kê</span>Thống kê</button>
+                        <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/thongkehocvien/" . $malop . "/" . $hocvien['Mahocvien']; ?>" class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i><span class="d-none d-xl-inline">Thống kê</span>Thống kê</a>
                     </p>
                 </div>
             </div>

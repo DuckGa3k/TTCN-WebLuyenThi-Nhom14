@@ -1,8 +1,6 @@
 <header class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
     <div class="container-fluid">
         <a class="navbar-brand d-flex align-items-center" href="<?php echo _WEB_ROOT; ?>/giaovien">
-            <img src="<?php echo _WEB_ROOT; ?>/public/assets/images/logo.png" alt="PROEX Logo" height="40" class="me-2">
-            <span class="fw-bold d-none d-md-inline">PROEX</span>
         </a>
         <button class="btn btn-outline-light me-3" id="sidebarCollapse"><i class="fas fa-bars"></i></button>
         <div class="ms-auto d-flex align-items-center">

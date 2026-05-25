@@ -11,7 +11,7 @@
             //search_conditions là 1 mảng có dạng [[0]=>[[0]=>"Tên cột",[1]=>"Phép toán",[2]=>"Giá trị"], [1]=>[[0]=>"Tên cột", [1]=>"Phép toán", [2]=>"Giá trị"]]
             //ví dụ [[0]=>["Hoten","LIKE","Nguyen An"], [1]=>["Gioitinh","=","Nam"]]
             // echo "<pre>"; print_r($search_conditions); echo "</pre>";
-            $sql = "SELECT hv.Hoten, hv.Gioitinh, hv.Email, hv.SDT, hv.Ngaysinh, ctlh.Ngaythamgia, hv.Trangthai FROM chitietlophoc ctlh 
+            $sql = "SELECT ctlh.Mahocvien, hv.Hoten, hv.Gioitinh, hv.Email, hv.SDT, hv.Ngaysinh, ctlh.Ngaythamgia, hv.Trangthai FROM chitietlophoc ctlh 
             LEFT JOIN nguoidung hv ON ctlh.Mahocvien = hv.Manguoidung WHERE ctlh.Malop = :ma_lop";
             $params = [":ma_lop"=>$ma_lop];
             $where_clauses = ""; 
@@ -66,5 +66,10 @@
             // echo $sql;
             $this->data = $this->query($sql, $params, true)->fetch();
             return $this->data['soluong'];
+        }
+        public function kiemTraHocVienCoTrongLop($ma_lop, $ma_hoc_vien){
+            $sql = "SELECT * FROM {$this->table} WHERE Malop = :ma_lop AND Mahocvien = :ma_hoc_vien";
+            $this->data = $this->query($sql, [":ma_lop"=>$ma_lop, ":ma_hoc_vien"=>$ma_hoc_vien], true)->fetch();
+            return $this->data;
         }
     }
