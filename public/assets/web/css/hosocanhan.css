@@ -241,3 +241,11 @@ FULL WIDTH MOBILE
     }
 
 }
+.btn-disabled{
+
+    background: #475569 !important;
+
+    cursor: not-allowed;
+
+    opacity: 0.85;
+}

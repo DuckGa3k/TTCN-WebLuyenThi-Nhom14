@@ -72,15 +72,40 @@
 
                         <td class="text-center">
 
-                            <a href="<?= _WEB_ROOT ?>/KetQuaController/index/<?= $de['Malichsulamde'] ?>"
-                               class="btn-detail-result">
+    <?php
 
-                                <i class="fa-solid fa-eye"></i>
-                                Xem chi tiết
+        $thoigianNop = strtotime($de['Thoigiannop']);
 
-                            </a>
+        $duocXem =
+            (time() - $thoigianNop) >= 86400;
 
-                        </td>
+    ?>
+
+    <?php if($duocXem): ?>
+
+        <a href="<?= _WEB_ROOT ?>/KetQuaController/index/<?= $de['Malichsulamde'] ?>"
+           class="btn-detail-result">
+
+            <i class="fa-solid fa-eye"></i>
+            Xem chi tiết
+
+        </a>
+
+    <?php else: ?>
+
+        <button
+            type="button"
+            class="btn-detail-result btn-disabled"
+            onclick="thongBaoKhoaChiTiet()">
+
+            <i class="fa-solid fa-lock"></i>
+            Chưa mở
+
+        </button>
+
+    <?php endif; ?>
+
+</td>
 
                     </tr>
 
@@ -108,3 +133,16 @@
     </div>
 
 </div>
+
+
+<script>
+
+function thongBaoKhoaChiTiet(){
+
+    alert(
+        "Bạn chỉ có thể xem chi tiết sau 24 giờ kể từ lúc nộp bài."
+    );
+
+}
+
+</script>
