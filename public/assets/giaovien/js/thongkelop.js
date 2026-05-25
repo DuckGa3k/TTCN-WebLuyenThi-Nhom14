@@ -222,4 +222,90 @@ if(maLopInput){
         })
 
     }
+    const bieuDoRadarTyLeDungChuyenDe = document.getElementById('radar-chart-chuyen-de').getContext('2d');
+    if(bieuDoRadarTyLeDungChuyenDe){
+        fetch(WEB_ROOT + "/giaovien/lophoc/layTyLeDungChuyenDe/" + maLop)
+        .then(response=>response.json())
+        .then(data=>{
+            console.log(data);
+            if(data.status){
+                new Chart(bieuDoRadarTyLeDungChuyenDe, {
+                    type: 'radar',
+                    data:{
+                        labels: data.labels_chuyen_de,
+                        datasets: [{
+                            label: 'Tỷ lệ đúng các chuyên đề',
+                            data: data.labels_ty_le_dung,
+                            // --- Thiết kế đường viền & Màu nền mạng nhện ---
+                            borderColor: '#06b6d4',          // Màu xanh Cyan thời thượng, tạo cảm giác công nghệ
+                            backgroundColor: 'rgba(6, 182, 212, 0.15)', // Màu phủ bên trong trong suốt nhẹ nhàng
+                            borderWidth: 2.5,
+                            tension: 0.1,                    // Độ uốn nhẹ ở các góc nối
+                            
+                            // --- Cấu hình điểm nút ---
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#06b6d4',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    }, 
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: { // 'r' là trục vòng tròn (Radial/Radar Scale)
+                                min: 0,
+                                max: 100, // Khóa cứng tỷ lệ từ 0 đến 100
+                                ticks: {
+                                    stepSize: 20,
+                                    display: true,       // Hiển thị các vòng điểm 2, 4, 6, 8, 10
+                                    color: '#94a3b8',    // Màu số điểm mờ gọn gàng
+                                    font: { size: 10 },
+                                    backdropColor: 'transparent' // Ẩn cái hộp nền trắng bọc quanh số điểm
+                                },
+                                grid: {
+                                    color: '#e2e8f0'     // Các đường lưới vòng nhện màu xám rất nhạt
+                                },
+                                angleLines: {
+                                    color: '#e2e8f0'     // Các đường trục chéo xuất phát từ tâm ra các góc
+                                },
+                                pointLabels: {           // Cấu hình nhãn chữ tên Chuyên đề ở các góc
+                                    color: '#1e293b',    // Màu chữ đậm đà, rõ ràng
+                                    font: {
+                                        family: "'Inter', 'Segoe UI', sans-serif",
+                                        size: 12,
+                                        weight: '600'    // Chữ hơi đậm để dễ đọc
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    boxWidth: 12,
+                                    boxHeight: 12,
+                                    useBorderRadius: true,
+                                    borderRadius: 6
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: '#1e293b',
+                                padding: 12,
+                                borderRadius: 8,
+                                callbacks: {
+                                    label: function(context) {
+                                        return ` Tỷ lệ đúng: ${context.formattedValue}%`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                
+            }
+        })
+
+    }
 }

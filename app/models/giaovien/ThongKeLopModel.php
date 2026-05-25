@@ -71,8 +71,19 @@
             $this->data = $this->query($sql, [":ma_lop"=>$ma_lop, ":ma_hoc_vien_1"=>$ma_hoc_vien, "ma_hoc_vien_2"=>$ma_hoc_vien], true)->fetch();
             return $this->data['diemtrungbinh'];
         }
-        public function layTienDoLamDeThi($ma_de_thi){
-            
+        public function layTyLeDungChuyenDe($ma_lop){
+            // Lấy ra toàn bộ câu hỏi thuộc về cái đề mà học viên đã làm ở lượt đó
+            // Khớp với câu trả lời thực tế của học viên TRONG CHÍNH LƯỢT LÀM ĐÓ
+            $sql = "SELECT cd.Tenchuyende, 
+            ROUND(SUM(CASE WHEN ctl.Cotraloidung = 1 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS Tyledung,
+            ROUND(SUM(CASE WHEN ctl.Cotraloidung = 0 OR ctl.Cotraloidung IS NULL THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS Tylesaihoacbotrong
+            FROM lichsulamde ls
+            INNER JOIN dethi_cauhoi dtch ON ls.Madethi = dtch.Madethi
+            LEFT JOIN cautraloihocvien ctl ON dtch.Madethicauhoi = ctl.Madethi_cauhoi AND ls.Malichsulamde = ctl.Malichsulamde 
+            LEFT JOIN Chuyende cd ON dtch.Machuyende = cd.Machuyende 
+            WHERE ls.Madethi IN (SELECT ctgd.Madethi FROM chitietgiaode ctgd WHERE ctgd.Malop = :ma_lop) 
+            GROUP BY cd.Tenchuyende;";
+            $this->data = $this->query($sql, [":ma_lop"=>$ma_lop], true)->fetchAll();
+            return $this->data;
         }
-
     }

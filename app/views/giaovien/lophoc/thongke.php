@@ -118,7 +118,7 @@
             </div>
         </div>
 
-        <div class="col-lg-12">
+        <div class="col-lg-6">
             <p class="text-muted text-uppercase small fw-bold mb-1">ĐIỂM TRUNG BÌNH TÍCH LŨY HỌC VIÊN</p>
             <!-- Biểu đồ điểm trung bình học viên  -->
              <div style="width: 100%; height: 400px;">
@@ -127,7 +127,11 @@
         </div>
 
         <div class="col-lg-6">
+            <p class="text-muted text-uppercase small fw-bold mb-1">TỶ LỆ ĐÚNG CHUYÊN ĐỀ</p>
             <!-- Biểu đồ mạng nhện tỷ lệ đúng theo chuyên đề -->
+             <div style="width: 100%; height: 400px;">
+                <canvas id="radar-chart-chuyen-de"></canvas>
+            </div>
         </div>
     </div>
 </div>
