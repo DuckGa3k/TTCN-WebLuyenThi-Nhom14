@@ -1,8 +1,10 @@
 <?php
 $isLoggedIn   = isset($_SESSION['student_logged_in']) && $_SESSION['student_logged_in'] === true;
 $display_name = htmlspecialchars($_SESSION['user_display'] ?? '');
-// Tạo initials (chữ cái đầu) nếu đã đăng nhập
-$initials     = $isLoggedIn ? mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8') : '';
+$avatar       = $_SESSION['user_avatar'] ?? ''; // Lấy đường dẫn avatar từ session
+$avatar_colors = ['bg-primary', 'bg-secondary', 'bg-success', 'bg-danger', 'bg-warning', 'bg-info', 'bg-dark'];
+$selected_avatar_color = $avatar_colors[crc32($display_name) % count($avatar_colors)]; // Chọn màu ngẫu nhiên dựa trên tên hiển thị
+$random_color_class = $avatar_colors[array_rand($avatar_colors)]; // Chọn màu ngẫu nhiên từ danh sách
 ?>
 <?php
 
@@ -91,10 +93,17 @@ function activeMenu($keyword)
                                 id="dropdownMenuLink"
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false">
-                                <span class="initials"><?= $initials ?></span>
+                                <span class="avatar">
+                                    <?php if (!empty($avatar)): ?>
+                                        <img src="<?= htmlspecialchars($avatar) ?>" alt="Avatar" class="avatar">
+                                    <?php else: ?>
+                                        <div class="avatar <?= $selected_avatar_color ?> text-white d-flex justify-content-center align-items-center">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                    <?php endif; ?>
+                                </span>
                                 <span><?= $display_name ?></span>
                             </a>
-
                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                                 <li>
                                     <a class="dropdown-item" href="<?= _WEB_ROOT ?>/HoSoCaNhanController">
