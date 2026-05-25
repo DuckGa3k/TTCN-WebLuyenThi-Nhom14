@@ -163,5 +163,27 @@
                 $reponse['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
             }
             echo json_encode($reponse);
+        }
+        public function layTyLeDungChuyenDe($ma_lop){
+            if(is_null($this->ma_giao_vien)){
+                exit;
+            }
+            $reponse['status'] = false;
+            $labelsChuyenDe = []; // Mảng chứa tên các chuyên đề
+            $dataTyLeDung = [];  // Mảng chứa tỷ lệ đúng tương ứng
+            $ds_hoc_vien = $this->ThongKeLopModel->layHocVienTrongLop($ma_lop);
+            if(count($ds_hoc_vien) > 0){
+                $result = $this->ThongKeLopModel->layTyLeDungChuyenDe($ma_lop);
+                foreach($result as $ket_qua){
+                    $labelsChuyenDe[] = $ket_qua['Tenchuyende'];
+                    $dataTyLeDung[] = round($ket_qua['Tyledung'],2);
+                }
+                $reponse['status'] = true;
+                $reponse['labels_chuyen_de'] = $labelsChuyenDe;
+                $reponse['labels_ty_le_dung'] = $dataTyLeDung;
+            }else{
+                $reponse['message'] = "Chưa có học viên trong lớp nên chưa có kết quả làm bài nào";
+            }
+            echo json_encode($reponse);
         }  
     }

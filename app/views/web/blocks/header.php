@@ -74,7 +74,10 @@ function activeMenu($keyword)
                             Thành tích
                         </a>
                     </li>
-
+                    <a class="nav-link <?= activeMenu('/HoSoCaNhanController') ?>"
+                        href="<?= _WEB_ROOT ?>/DashboardController">
+                        Thống kê học tập
+                    </a>
                 </ul>
 
                 <!-- RIGHT -->

@@ -50,6 +50,7 @@ class HoSoCaNhanController extends Controller
         $this->data['custom_css'][] = "header";
         $this->data['custom_css'][] = "footer";
         $this->data['custom_css'][] = "hosocanhan";
+        $this->data['custom_js'][] = "hosocanhan";
         $this->render(
             "layouts/client_layout",
             $this->data
