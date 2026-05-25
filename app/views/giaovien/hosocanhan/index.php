@@ -66,15 +66,19 @@
                     </button>
                     
                     <div class="collapse mt-3" id="collapsePassword">
-                        <div class="mb-2">
-                            <label class="form-label small fw-bold">Mật khẩu hiện tại</label>
-                            <input type="password" class="form-control form-control-sm" name="matkhau_cu">
-                        </div>
-                        <div class="mb-2">
-                            <label class="form-label small fw-bold">Mật khẩu mới</label>
-                            <input type="password" class="form-control form-control-sm" name="matkhau_moi">
-                        </div>
-                        <button type="button" class="btn btn-primary btn-sm w-100 mt-2">Cập nhật mật khẩu</button>
+                        <form id="form-doi-mat-khau">
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold">Mật khẩu hiện tại</label>
+                                <input type="password" class="form-control form-control-sm" name="mat-khau-cu" autocomplete="current-password">
+                                <small id="error-mat-khau-cu" class="text-danger"></small>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold">Mật khẩu mới</label>
+                                <input type="password" class="form-control form-control-sm" name="mat-khau-moi" autocomplete="new-password">
+                                <small id="error-mat-khau-moi" class="text-danger"></small>
+                            </div>
+                            <button id="btn-change-password" type="button" class="btn btn-primary btn-sm w-100 mt-2">Cập nhật mật khẩu</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -92,30 +96,42 @@
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Họ và tên <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" name="hoten" value="<?php echo $thong_tin_giao_vien['Hoten'] ?>" required>
+                                <small id="error-ho-ten" class="text-danger"></small>
                             </div>
                             
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Giới tính</label>
                                 <select class="form-select" name="gioitinh">
-                                    <option value="Nam" selected>Nam</option>
-                                    <option value="Nữ">Nữ</option>
-                                    <option value="Khác">Khác</option>
+                                    <?php 
+                                        $gioi_tinh = ["Nam", "Nữ", "Khác"];
+                                        foreach($gioi_tinh as $gt){
+                                            if($gt == $thong_tin_giao_vien['GioiTinh']){
+                                                echo '<option value="'. $gt . '" selected>'. $gt .'</option>';
+                                            }else{
+                                                echo '<option value="'. $gt . '">'. $gt .'</option>';
+                                            }
+                                        }
+                                    ?>
                                 </select>
+                                <small id="error-gioi-tinh" class="text-danger"></small>
                             </div>
 
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Thư điện tử (Email) <span class="text-danger">*</span></label>
                                 <input type="email" class="form-control" name="email" value="<?php echo $thong_tin_giao_vien['Email'] ?>" required>
+                                <small id="error-email" class="text-danger"></small>
                             </div>
 
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Số điện thoại</label>
                                 <input type="tel" class="form-control" name="sdt" value="<?php echo $thong_tin_giao_vien['SDT'] ?>">
+                                <small id="error-sdt" class="text-danger"></small>
                             </div>
 
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Ngày sinh</label>
                                 <input type="date" class="form-control" name="ngaysinh" value="<?php echo date("Y-m-d",strtotime($thong_tin_giao_vien['Ngaysinh'])); ?>">
+                                <small id="error-ngay-sinh" class="text-danger"></small>
                             </div>
                             
                             <div class="col-md-6">
@@ -127,7 +143,7 @@
                             <button type="reset" class="btn btn-outline-secondary px-4">
                                 <i class="fa-solid fa-rotate-left me-1"></i> Hủy thay đổi
                             </button>
-                            <button type="submit" class="btn btn-primary px-4">
+                            <button id="btn-save" type="submit" class="btn btn-primary px-4">
                                 <i class="fa-solid fa-floppy-disk me-1"></i> Lưu cấu hình
                             </button>
                         </div>
@@ -136,4 +152,15 @@
             </div>
         </div>
     </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="thongbaoToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Thông báo</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+    </div>
+  </div>
 </div>

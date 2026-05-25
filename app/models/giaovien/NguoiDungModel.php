@@ -21,4 +21,26 @@
             $this->data = $this->query($sql, [":vai_tro"=>$vai_tro], true)->fetchAll();
             return $this->data;
         }
+        public function capNhat($data){
+            //$data có dạng ['column'=>value]
+            $allowed_column = ["Hoten", "Gioitinh", "Email", "SDT", "Ngaysinh", "Matkhau"]; 
+            $fields = [];
+            $params[':ma_giao_vien'] = $data['Manguoidung'];
+            foreach($data as $column=>$value){
+                if(in_array($column, $allowed_column)){
+                    $placeholder = ":" . $column;
+                    $fields[] =  $column . "=" . $placeholder; 
+                    $params[$placeholder] = $value;
+                }
+            }
+            $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
+            $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Manguoidung = :ma_giao_vien";
+            $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }
+        public function layMatKhauGiaoVien($ma_giao_vien){
+            $sql = "SELECT Matkhau FROM {$this->table} WHERE Manguoidung = :ma_giao_vien AND Vaitro = :vai_tro";
+            $this->data = $this->query($sql, [":ma_giao_vien"=>$ma_giao_vien, ":vai_tro"=>"Giáo viên"], true)->fetch();
+            return $this->data['Matkhau'];
+        }
     }
