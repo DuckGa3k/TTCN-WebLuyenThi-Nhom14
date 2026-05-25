@@ -37,7 +37,7 @@
                     </span>
 
                     <span class="score-text">
-                       / 10 điểm
+                        / 10 điểm
                     </span>
 
                 </div>
@@ -89,7 +89,7 @@
             <div class="result-actions">
 
                 <a
-                     href="<?= _WEB_ROOT ?>/web/trangchu"
+                    href="<?= _WEB_ROOT ?>/web/trangchu"
                     class="btn-result btn-home">
 
                     <i class="fas fa-house"></i>
