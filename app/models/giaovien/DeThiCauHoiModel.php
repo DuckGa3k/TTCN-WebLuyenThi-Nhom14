@@ -4,7 +4,7 @@
         private $data;
         public function layChiTietDeThiCauHoiTheoMaDeThi($ma_de_thi){
             $sql = "SELECT dtch.Madethicauhoi, dtch.Noidung, dtch.HinhAnh, dtch.Dokho, dtch.Dangcauhoi,  dtch.Sodiem, dtch.Loigiai, dtch.HinhanhLoigiai,
-            cd.Tenchuyende as Chuyende FROM {$this->table} dtch  
+            dtch.Macauhoi, dtch.Machuyende, cd.Tenchuyende as Chuyende FROM {$this->table} dtch  
             LEFT JOIN Chuyende cd ON cd.Machuyende = dtch.Machuyende WHERE dtch.Madethi = :ma_de_thi ORDER BY dtch.Thutucau ASC";
             $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
             return $this->data;
@@ -70,6 +70,11 @@
         public function layCacMaDeThiCauHoiTrongDe($ma_de_thi){
             $sql = "SELECT Madethicauhoi, HinhAnh, HinhanhLoigiai FROM {$this->table} WHERE Madethi = :ma_de_thi";
             $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
+            return $this->data;
+        }
+        public function layDeThiCauHoi($madethi_cau_hoi){
+            $sql = "SELECT * FROM {$this->table} WHERE Madethicauhoi = :madethi_cau_hoi";
+            $this->data = $this->query($sql, [":madethi_cau_hoi"=>$madethi_cau_hoi], true)->fetch();
             return $this->data;
         }
     }

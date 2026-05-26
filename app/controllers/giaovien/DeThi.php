@@ -1168,4 +1168,92 @@
                 unlink($fullPath);
             }
         }
+        public function taobansao(){
+            header('Content-Type: application/json');
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+            $response['status'] = false;
+            //Lấy thông tin đề thi và tạo
+            if(is_null($this->ma_giao_vien)){
+                $response['message'] = "Người dùng chưa đăng nhập";
+                echo json_encode($response);
+                exit;
+            }
+            $ma_de_thi_cu = $data['ma_de_thi'];
+            $de_thi = $this->DeThiModel->layDeThiTheoMa($ma_de_thi_cu);
+            if($de_thi === false){
+                $response['message'] = "Không tìm thấy đề thi, có thể nó đã bị xóa hoặc dữ liệu gửi lên không hợp lệ";
+                echo json_encode($response);
+                exit;
+            }
+            $index = 1;
+            $ten_de_thi_moi = $de_thi['Tendethi'] . "(". $index .")";
+            while($this->DeThiModel->tenDeThiDaTonTai($ten_de_thi_moi)){ // tạo bản sao đề thi ko bị trùng tên
+                $ten_de_thi_moi = $de_thi['Tendethi'] . "(". ++$index .")";
+            }
+
+            $dataToInsertDeThi['ten_de_thi'] = $ten_de_thi_moi;
+            $dataToInsertDeThi['do_kho_de_thi'] = $de_thi['Dokho'];
+            $dataToInsertDeThi['thoi_gian_lam'] = $de_thi['Thoigianlam'];
+            $dataToInsertDeThi['thoi_han_bat_dau'] = $de_thi['Thoigianbatdau'];
+            $dataToInsertDeThi['thoi_han_ket_thuc'] = $de_thi['Thoigianketthuc'];
+            $dataToInsertDeThi['ma_giao_vien'] = $this->ma_giao_vien; //lấy giáo viên biên soạn là người dùng đang đăng nhập
+            $dataToInsertDeThi['ma_mon_hoc'] = $de_thi['Mamonhoc'];
+            $response['dethi'] = $dataToInsertDeThi;
+            $de_thi_moi = $this->DeThiModel->themDeThi($dataToInsertDeThi);
+            if($de_thi_moi['status']){
+                $ma_de_thi_moi = $de_thi_moi['ma_de_thi'];
+                $ds_cau_hoi_goc = $this->DeThiCauHoiModel->layChiTietDeThiCauHoiTheoMaDeThi($ma_de_thi_cu); //lấy danh sách các câu hỏi từ đề gốc
+                $response['ds_cau_hoi_goc'] = $ds_cau_hoi_goc;
+                $thu_tu_cau = 1;
+                foreach($ds_cau_hoi_goc as $cau_hoi_goc){
+                    $dataToInsertCauHoi['noi_dung_cau_hoi'] = $cau_hoi_goc['Noidung'];
+                    $dataToInsertCauHoi['do_kho'] = $cau_hoi_goc['Dokho'];
+                    $dataToInsertCauHoi['dang_cau_hoi'] = $cau_hoi_goc['Dangcauhoi'];
+                    $dataToInsertCauHoi['thu_tu_cau'] = $thu_tu_cau;
+                    $dataToInsertCauHoi['so_diem'] = $cau_hoi_goc['Sodiem'];
+                    $dataToInsertCauHoi['loi_giai'] = $cau_hoi_goc['Loigiai'];
+                    $dataToInsertCauHoi['ma_cau_hoi'] = $cau_hoi_goc['Macauhoi'];
+                    $dataToInsertCauHoi['ma_chuyen_de'] = $cau_hoi_goc['Machuyende'];
+                    $dataToInsertCauHoi['ma_de_thi'] = $ma_de_thi_moi;
+                    $path_to_anh_cau_hoi_goc = $cau_hoi_goc['HinhAnh'];
+                    $path_to_anh_loi_giai_goc = $cau_hoi_goc['HinhanhLoigiai'];
+                    // $response['cau_hoi_goc_insert'][] = $dataToInsertCauHoi;
+                    $resultThemDeThiCauHoi = $this->DeThiCauHoiModel->themDeThiCauHoi($dataToInsertCauHoi);
+                    if($resultThemDeThiCauHoi['success']){
+                        $madethi_cauhoi = $resultThemDeThiCauHoi['madethi_cauhoi'];
+                        if($path_to_anh_cau_hoi_goc != null){
+                            $path_to_anh_loi_giai_cau_hoi = $this->duplicatePhysicalFile($madethi_cauhoi, $path_to_anh_cau_hoi_goc, 'cauhoi');
+                            if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhAnh"=>$path_to_anh_loi_giai_cau_hoi], $madethi_cauhoi)){
+                                $response['errorsLuuDuLieu']["anh_cau_hoi"][] = 'Có lỗi khi lưu ảnh câu hỏi đề thi câu hỏi có id là {$madethi_cauhoi}';
+                            }
+                        }
+                        if($path_to_anh_loi_giai_goc != null){
+                                $path_to_new_anh_loi_giai = $this->duplicatePhysicalFile($madethi_cauhoi, $path_to_anh_loi_giai_goc, 'loigiai');
+                                if(!$this->DeThiCauHoiModel->capNhatDeThiCauHoi(["HinhanhLoigiai"=>$path_to_new_anh_loi_giai], $madethi_cauhoi)){
+                                $response['errorsLuuDuLieu']["anh_loi_giai"][] = 'Có lỗi khi lưu ảnh lời giải đề thi câu hỏi có id là {$madethi_cauhoi}';
+                            }
+                        }
+                        $lua_chon_cau_hoi_goc = $this->DeThiCauHoiLuaChonModel->layLuaChonTheoMaDeThiCauHoi($cau_hoi_goc['Madethicauhoi']); // lấy các lựa chọn từ đề thi câu hỏi gốc
+                        $thu_tu = 0;
+                        foreach($lua_chon_cau_hoi_goc as $lua_chon){
+                            $dataToInsertLuaChon['madethi_cau_hoi'] = $madethi_cauhoi;
+                            $dataToInsertLuaChon['noi_dung'] = $lua_chon['Noidung'];
+                            $dataToInsertLuaChon['la_dap_an_dung'] = $lua_chon['Ladapandung'];
+                            $dataToInsertLuaChon['thu_tu'] = $thu_tu++;
+                            if(!$this->DeThiCauHoiLuaChonModel->themDeThiCauHoiLuaChon($dataToInsertLuaChon)){
+                                $response['errorsLuuDuLieu']["lua_chon"][] = 'Có lỗi khi lưu lựa chọn cho đề thi câu hỏi có id là {$temp_question_id}';
+                            }
+                        }
+                    }
+                    $thu_tu_cau++;
+                }
+                $response['status'] = true;
+                $response['message'] = "Tạo bản sao thành công với tên đề thi mới là: " . $ten_de_thi_moi;
+            }else{
+                $response['message'] = "Có lỗi khi thêm bản sao đề thi";
+            }
+            
+            echo json_encode($response);
+        }
     }

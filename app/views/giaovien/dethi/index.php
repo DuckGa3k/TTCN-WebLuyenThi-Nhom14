@@ -173,7 +173,7 @@
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" class="btn dropdown-item">Xem chi tiết</a></li>
             <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/suadethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
             <li><button class="dropdown-item btn-delete" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
-            <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/taobansaodethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
+            <li><button class="dropdown-item btn-copy" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Tạo bản sao</button></li>
           </ul>
         </div>
       </td>
@@ -234,7 +234,7 @@
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" class="btn dropdown-item">Xem chi tiết</a></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/suadethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
                         <li><button class="dropdown-item btn-delete" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
-                        <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/taobansaodethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
+                        <li><button class="dropdown-item btn-copy" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Tạo bản sao</button></li>
                       </ul>
                     </div>
                 </div>
@@ -292,6 +292,35 @@
         <button id="btn-confirm-delete" data-id="" type="button" class="btn btn-danger">Xác nhận</button>
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal xác nhận tạo bản sao đề thi  -->
+<div class="modal" id="copyModal" tabindex="-1">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xác nhận xóa</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="copyModalContent">
+        
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-copy" data-id="" type="button" class="btn btn-primary">Xác nhận</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060; ">
+  <div id="taoBanSaoThanhCongToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Thông báo</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
     </div>
   </div>
 </div>
