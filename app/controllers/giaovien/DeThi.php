@@ -40,6 +40,7 @@
             $this->data['sub_content']["da_dang_nhap"] = true;
             $this->data['custom_css'][0] = 'pagination';
             $this->data['custom_js'][0] = 'pagination';
+            $this->data['custom_js'][1] = 'dethi';
             $this->data['custom_css'][1] = 'dethi';
 
             // Tạo điều kiện lọc
@@ -1119,8 +1120,52 @@
              }
             echo json_encode($response);
         }
-        public function xoadethi($ma_de_thi){
-            
+        public function xoadethi(){
+            header('Content-Type: application/json');
+            $json = file_get_contents('php://input');
+            $data = json_decode($json, true);
+            $response['status'] = false;
+            if(!isset($data['ma_de_thi'])){
+                $response['message'] = "Chưa nhận được dữ liệu về mã câu hỏi";
+                echo json_encode($response);
+                return;
+            }
+            $ma_de_thi = $data['ma_de_thi'];
+            if(!filter_var($ma_de_thi, FILTER_VALIDATE_INT)){
+                $response['message'] = "Mã đề thi không hợp lệ";
+                echo json_encode($response);
+                return;
+            }
+            if($this->DeThiModel->kiemTraGiaoVienCoBienSoanDeThi($ma_de_thi, $this->ma_giao_vien) === false){
+                $response['message'] = "Thầy/Cô chỉ có thể xóa đề thi do mình biên soạn";
+                echo json_encode($response);
+                return;
+            }
+            if($this->DeThiModel->kiemTraDeThiCoPhaiBanNhap($ma_de_thi) === false){
+                $response['message'] = "Thầy/Cô chỉ có thể xóa đề thi ở trạng thái Bản nháp";
+                echo json_encode($response);
+                return;
+            }
+            $cac_cau_hoi_trong_de = $this->DeThiCauHoiModel->layCacMaDeThiCauHoiTrongDe($ma_de_thi);
+            $response['cac_cau_hoi_trong_de'] = $cac_cau_hoi_trong_de;
+            foreach($cac_cau_hoi_trong_de as $cau_hoi){
+                if(!empty($cau_hoi['HinhAnh']))
+                    $this->deletePhysicalFile($cau_hoi['HinhAnh']); //xóa ảnh vật lý của câu hỏi
+                if(!empty($cau_hoi['HinhanhLoigiai']))
+                    $this->deletePhysicalFile($cau_hoi['HinhanhLoigiai']); //xóa lời giải ảnh vật lý của câu hỏi
+                $this->DeThiCauHoiLuaChonModel->xoaDeThiCauHoiLuaChon($cau_hoi['Madethicauhoi']); //xóa các lựa chọn
+                $this->DeThiCauHoiModel->xoaDeThiCauHoi($cau_hoi['Madethicauhoi']); //xóa câu hỏi
+            }
+            $this->ChiTietGiaoDeModel->xoaGiaoDe($ma_de_thi); //xóa giao đề
+            $this->DeThiModel->xoaDeThi($ma_de_thi);
+            $response['status'] = true;
+            $response['message'] = "Xóa thành công";
+            echo json_encode($response);
         }
-        
+        private function deletePhysicalFile($path) {
+            $fullPath = _DIR_ROOT . '/' . $path;
+            if (file_exists($fullPath)) {
+                unlink($fullPath);
+            }
+        }
     }

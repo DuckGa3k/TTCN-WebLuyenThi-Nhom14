@@ -128,4 +128,19 @@
             $this->data = $this->query($sql, $params, false);
             return $this->data;
         }   
+        public function kiemTraGiaoVienCoBienSoanDeThi($ma_de_thi, $ma_giao_vien){
+            $sql = "SELECT Madethi FROM {$this->table} WHERE Magiaovien = :ma_giao_vien AND Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, [":ma_giao_vien"=>$ma_giao_vien, ":ma_de_thi"=>$ma_de_thi], true)->fetch();
+            return $this->data;
+        }
+        public function kiemTraDeThiCoPhaiBanNhap($ma_de_thi){
+            $sql = "SELECT Madethi FROM {$this->table} WHERE Trangthai = :trang_thai AND Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, [":trang_thai"=>"Bản nháp", ":ma_de_thi"=>$ma_de_thi], true)->fetch();
+            return $this->data;
+        }
+        public function xoaDeThi($ma_de_thi){
+            $sql = "DELETE FROM {$this->table} WHERE Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], false);
+            return $this->data;
+        }
     }

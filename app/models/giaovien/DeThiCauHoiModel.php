@@ -67,4 +67,9 @@
             $this->data = $this->query($sql, [":madethi_cau_hoi"=>$madethi_cau_hoi], false);
             return $this->data;
         }
+        public function layCacMaDeThiCauHoiTrongDe($ma_de_thi){
+            $sql = "SELECT Madethicauhoi, HinhAnh, HinhanhLoigiai FROM {$this->table} WHERE Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
+            return $this->data;
+        }
     }

@@ -233,8 +233,7 @@
                       <ul class="dropdown-menu">
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/chitietdethi/" . $dethi['Madethi'] ?>" class="btn dropdown-item">Xem chi tiết</a></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/suadethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Chỉnh sửa</a></li>
-                        <li><button class="dropdown-item btn-delete" data-question-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
-                        <li><button class="dropdown-item" data-question-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Cập nhật trạng thái</button></li>
+                        <li><button class="dropdown-item btn-delete" data-exams-id="<?php echo htmlspecialchars($dethi['Madethi']); ?>">Xóa</button></li>
                         <li><a href="<?php echo _WEB_ROOT . "/giaovien/dethi/taobansaodethi/" . $dethi['Madethi'] ?>" target="_blank" class="btn dropdown-item">Tạo bản sao</a></li>
                       </ul>
                     </div>
