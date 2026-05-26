@@ -37,6 +37,10 @@
                             <input type="text" class="form-control" value="123456" readonly>
                             <input type="hidden" name="Matkhau" value="123456">
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Ngày đăng ký học viên <span class="text-danger">*</span></label>
+                            <input type="date" name="Ngaytao" id="editNgayTao" class="form-control" required>
+                        </div>
                         <div class="col-12">
                             <label class="form-label small fw-bold d-block">Lớp học (Chọn một hoặc nhiều)</label>
                             <div class="d-flex flex-wrap gap-3 p-3 border rounded bg-light" style="max-height: 150px; overflow-y: auto;">

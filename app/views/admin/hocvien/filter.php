@@ -64,7 +64,7 @@
 </div>
 
 <!-- Hiển thị số lượng kết quả khi có lọc -->
-<?php if (!empty($_GET['search']) || !empty($_GET['email']) || !empty($_GET['sdt']) || !empty($_GET['malop']) || !empty($_GET['trangthai'])): ?>
+<?php if (!empty($_GET['search']) || !empty($_GET['email']) || !empty($_GET['sdt']) || !empty($_GET['malop']) || !empty($_GET['trangthai']) || !empty($_GET['gioitinh']) || !empty($_GET['ngaysinh']) || !empty($_GET['sort'])): ?>
     <div class="alert alert-light border shadow-sm py-2 mb-4 d-flex align-items-center" style="border-radius: 10px;">
         <span class="small text-muted"> 
             <i class="bi bi-info-circle-fill text-primary me-2"></i>Tìm thấy <strong><?= count($data['listHocVien'] ?? []) ?></strong> kết quả phù hợp.

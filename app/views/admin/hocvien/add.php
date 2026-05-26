@@ -69,6 +69,11 @@
                                 <option value="Dừng hoạt động">Dừng hoạt động</option>
                             </select>
                         </div>  
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Ngày đăng ký học viên</label> 
+                            <input type="date" class="form-control" name="addNgaytao" required value="<?= date('Y-m-d') ?>" readonly>
+                        </div>
+
                     </div>
                 </div>
                 <div class="modal-footer">

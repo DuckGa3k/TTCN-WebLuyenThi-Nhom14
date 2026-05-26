@@ -66,7 +66,9 @@
                             <th>Lớp học</th>
                             <th>Giới tính</th>
                             <th>Ngày sinh</th>
+                            <th>Ngày đăng ký</th>
                             <th>Trạng thái</th>
+
                             
                             <th class="text-end pe-4">Hành động</th>
                         </tr>
@@ -82,6 +84,7 @@
                                     <td><?= $hocvien['Tenlop'] ?? '<span class="text-muted">Chưa gán lớp</span>' ?></td>
                                     <td><?= !empty($hocvien['Gioitinh']) ? htmlspecialchars($hocvien['Gioitinh']) : '<span class="text-muted">Chưa cập nhật</span>' ?></td>
                                     <td><?= !empty($hocvien['Ngaysinh']) ? date('d/m/Y', strtotime($hocvien['Ngaysinh'])) : '<span class="text-muted">Chưa cập nhật</span>' ?></td>
+                                    <td><?= !empty($hocvien['Ngaytao']) ? date('d/m/Y', strtotime($hocvien['Ngaytao'])) : '<span class="text-muted">Chưa cập nhật</span>' ?></td>
                                     <td>
                                         <?php $isActive = ($hocvien['Trangthai'] === 'Đang hoạt động'); ?>
                                         <form action="<?= _WEB_ROOT ?>/admin/hocvien/toggleStatus/<?= $hocvien['Manguoidung'] ?>" method="POST" class="d-inline">
@@ -103,6 +106,7 @@
                                             data-sdt="<?= htmlspecialchars($hocvien['SDT'] ?? '') ?>"
                                             data-gioitinh="<?= htmlspecialchars($hocvien['Gioitinh'] ?? '') ?>"
                                             data-ngaysinh="<?= htmlspecialchars($hocvien['Ngaysinh'] ?? '') ?>"
+                                            data-ngaytao="<?= htmlspecialchars($hocvien['Ngaytao'] ?? '') ?>" 
                                             data-classes="<?= htmlspecialchars($hocvien['ClassIds'] ?? '') ?>"
                                         >
                                             Sửa
