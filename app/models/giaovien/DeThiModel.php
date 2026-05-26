@@ -21,7 +21,7 @@
         }
         public function layDeThiTheoMa($ma_de_thi){
             $sql = "SELECT dt.Madethi, dt.Tendethi, dt.Dokho, dt.Thoigianlam, 
-            dt.Thoigianbatdau, dt.Thoigianketthuc, dt.Ngaytao, dt.Trangthai,  
+            dt.Thoigianbatdau, dt.Thoigianketthuc, dt.Ngaytao, dt.Trangthai, dt.Magiaovien, 
             mh.Mamonhoc, mh.Tenmonhoc as Monhoc, 
             nd.Hoten as Giaovienbiensoan FROM {$this->table} dt 
             LEFT JOIN Nguoidung nd ON dt.Magiaovien = nd.Manguoidung 
@@ -110,4 +110,22 @@
             ], false);
             return ["status"=>$this->data, "ma_de_thi"=>$this->lastInsertId()];
         }
+
+        public function capNhatDeThi($data){
+            //$data có dạng ['column'=>value]
+            $allowed_column = ["Tendethi", "Dokho", "Thoigianlam", "Thoigianbatdau", "Thoigianketthuc", "Trangthai"]; 
+            $fields = [];
+            $params[':ma_de_thi'] = $data['Madethi'];
+            foreach($data as $column=>$value){
+                if(in_array($column, $allowed_column)){
+                    $placeholder = ":" . $column;
+                    $fields[] =  $column . "=" . $placeholder; //Tạo mảng có dạng ["Noidung=:Noidung", "Hinhanh=:Hinhanh"]
+                    $params[$placeholder] = $value;
+                }
+            }
+            $fieldString = implode(",", $fields); //lấy các chuỗi trong mảng ghép lại, ngăn cách bởi dấu ,
+            $sql = "UPDATE {$this->table} SET " . $fieldString . " WHERE Madethi = :ma_de_thi";
+            $this->data = $this->query($sql, $params, false);
+            return $this->data;
+        }   
     }

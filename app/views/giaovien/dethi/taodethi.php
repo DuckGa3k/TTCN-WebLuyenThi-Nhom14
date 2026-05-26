@@ -123,7 +123,6 @@
                     </div>
                     <div class="card-footer text-end bg-white">
                         <button type="reset" class="btn btn-secondary">Reset</button>
-                        <button type="button" class="btn btn-info">Xem trước đề</button>
                         <button id="btn-save-de-thi" type="button" class="btn btn-primary">Lưu đề thi</button>
                     </div>
                 </div>

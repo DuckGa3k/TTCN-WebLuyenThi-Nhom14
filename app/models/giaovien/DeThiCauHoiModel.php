@@ -56,4 +56,15 @@
             $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetchAll();
             return $this->data;
         }   
+        public function layMaDeThiCauHoiLonNhatTrongDe($ma_de_thi){
+            $sql = "SELECT MAX(Madethicauhoi) as malonnhat FROM {$this->table} WHERE Madethi = :ma_de_thi;";
+            $this->data = $this->query($sql, [":ma_de_thi"=>$ma_de_thi], true)->fetch();
+            return $this->data['malonnhat'];
+        }
+
+        public function xoaDeThiCauHoi($madethi_cau_hoi){
+            $sql = "DELETE FROM {$this->table} WHERE Madethicauhoi = :madethi_cau_hoi";
+            $this->data = $this->query($sql, [":madethi_cau_hoi"=>$madethi_cau_hoi], false);
+            return $this->data;
+        }
     }
