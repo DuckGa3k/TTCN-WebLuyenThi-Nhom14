@@ -26,8 +26,10 @@
                 'Trangthai' => $_GET['trangthai'] ?? '',
                 'Gioitinh' => $_GET['gioitinh'] ?? '',
                 'Ngaysinh' => $_GET['ngaysinh'] ?? '',
+                'Ngaytao' => $_GET['ngaytao'] ?? '',    
                 'Vaitro' => 'Học viên',
                 'Sort' => $_GET['sort'] ?? 'newest'
+
             ];
 
             $this->data['listHocVien'] = $this->HocVienModel->getNguoiDungWithFilters($filters);
@@ -71,12 +73,17 @@
                     exit;
                 }
 
+
                 // Chuẩn bị dữ liệu lưu vào bảng nguoidung
                 $malop = $postData['Malop'] ?? [];
                 unset($postData['Malop']); 
                 
+                
+                unset($postData['addNgaytao']); // Loại bỏ trường ngày tạo từ form vì sẽ tự động gán
                 $postData['Vaitro'] = 'Học viên';
-                $postData['Ngaytao'] = date('Y-m-d'); // Ngày đăng ký học
+                if (empty($postData['Ngaytao'])) {
+                    $postData['Ngaytao'] = date('Y-m-d'); // Ngày đăng ký học mặc định
+                }
                 $postData['Matkhau'] = $postData['Matkhau'] ?? '123456'; // Mật khẩu mặc định
                 $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu
                 
@@ -159,7 +166,8 @@
                         'Số điện thoại' => 'SDT',
                         'Lớp học' => 'Tenlop',
                         'Giới tính' => 'Gioitinh',
-                        'Ngày sinh' => 'Ngaysinh'
+                        'Ngày sinh' => 'Ngaysinh',
+                        'Ngày tạo' => 'Ngaytao'
                     ];
 
                     $requiredColumns = ['Mã học viên', 'Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính', 'Lớp học'];
@@ -187,7 +195,7 @@
                                 // Sử dụng mảng tọa độ [cột, hàng] thay cho getCellByColumnAndRow
                                 $cell = $worksheet->getCell([$colIndex + 1, $row]);
                                 
-                                if ($mappedName === 'Ngaysinh' && \PhpOffice\PhpSpreadsheet\Shared\Date::isDateTime($cell)) {
+                                if (($mappedName === 'Ngaysinh' || $mappedName === 'Ngaytao') && \PhpOffice\PhpSpreadsheet\Shared\Date::isDateTime($cell)) {
                                     // Chuyển đổi số serial của Excel sang định dạng Y-m-d chuẩn
                                     $cellValue = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($cell->getValue())->format('Y-m-d');
                                 } else {
@@ -236,7 +244,9 @@
                         }
 
                         $studentData['Vaitro'] = 'Học viên';
-                        $studentData['Ngaytao'] = date('Y-m-d');
+                        if (empty($studentData['Ngaytao'])) {
+                            $studentData['Ngaytao'] = date('Y-m-d');
+                        }
                         $studentData['Matkhau'] = password_hash('123456', PASSWORD_DEFAULT); // Hash mật khẩu bảo mật
                         unset($studentData['Manguoidung']); // Xóa ID để hệ thống tự tăng khi thêm mới
 
@@ -296,7 +306,7 @@
             $sheet->setTitle('Mẫu nhập học viên');
 
             // Thiết lập tiêu đề các cột
-            $headers = ['Mã học viên', 'Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính', 'Lớp học', 'Trạng thái'];
+            $headers = ['Mã học viên', 'Họ tên', 'Email', 'Số điện thoại', 'Ngày sinh', 'Giới tính', 'Lớp học', 'Ngày tạo', 'Trạng thái'];
             foreach ($headers as $index => $headerTitle) {
                 $sheet->setCellValue([$index + 1, 1], $headerTitle);
             }
@@ -315,13 +325,15 @@
                 $sheet->setCellValue('E' . $row, $hv['Ngaysinh']);
                 $sheet->setCellValue('F' . $row, $hv['Gioitinh']);
                 $sheet->setCellValue('G' . $row, $hv['Tenlop'] ?? '');
-                $sheet->setCellValue('H' . $row, $hv['Trangthai']);
+                $sheet->setCellValue('H' . $row, $hv['Ngaytao']);
+                $sheet->setCellValue('I' . $row, $hv['Trangthai']);
+
                 $row++;
             }
 
             // Định dạng: in đậm dòng tiêu đề và tự động giãn độ rộng cột
-            $sheet->getStyle('A1:H1')->getFont()->setBold(true);
-            foreach(range('A','H') as $columnID) {
+            $sheet->getStyle('A1:I1')->getFont()->setBold(true);
+            foreach(range('A','I') as $columnID) {
                 $sheet->getColumnDimension($columnID)->setAutoSize(true);
             }
 
@@ -363,6 +375,17 @@
                 } else {
                     header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Vui lòng chọn ngày sinh')); exit;
                 }
+
+                // Kiểm tra ngày tạo (ngày đăng ký)
+                if (!empty($postData['Ngaytao'])) {
+                    if (!strtotime($postData['Ngaytao'])) {
+                        header('Location: ' . _WEB_ROOT . '/admin/hocvien?error=' . urlencode('Ngày đăng ký không hợp lệ')); exit;
+                    }
+                } else {
+                    $postData['Ngaytao'] = date('Y-m-d');
+                }
+
+                unset($postData['Ngaydangky']);
 
                 $malop = $postData['Malop'] ?? [];
                 // Loại bỏ Malop để tránh lỗi khi cập nhật bảng nguoidung
