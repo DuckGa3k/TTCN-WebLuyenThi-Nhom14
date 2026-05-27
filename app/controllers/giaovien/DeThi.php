@@ -839,6 +839,14 @@
                 $cau_hoi['lua_chon'] = $this->DeThiCauHoiLuaChonModel->layLuaChonTheoMaDeThiCauHoi($cau_hoi['Madethicauhoi']);
                 $thong_tin_de_thi['Tongdiem'] += $cau_hoi['Sodiem'];
             }
+            $this->data['sub_content']['lop_duoc_giao'] = "Chưa có";
+            $ds_lop_duoc_giao = $this->ChiTietGiaoDeModel->layTenLopDuocGiaoDe($ma_de_thi);
+            if(!empty($ds_lop_duoc_giao)){
+                $this->data['sub_content']['lop_duoc_giao'] = "";
+                foreach($ds_lop_duoc_giao as $lop){
+                    $this->data['sub_content']['lop_duoc_giao'] .= $lop['Tenlop'] . "; ";
+                }
+            }
             $this->data['sub_content']['thong_tin_de_thi'] = $thong_tin_de_thi;
             $this->data['sub_content']['de_thi_cau_hoi'] = $de_thi_cau_hoi;
             $this->render("layouts/giaovien_layout", $this->data);

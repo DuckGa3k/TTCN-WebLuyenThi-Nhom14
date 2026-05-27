@@ -28,6 +28,9 @@
                     <li class="mb-2 pb-2 border-bottom">Mã đề thi: <span class="fw-bold"><?php echo htmlspecialchars($thong_tin_de_thi['Madethi']); ?></span></li>
                     <li class="mb-2 pb-2 border-bottom">Tên đề thi: <span class="fw-bold"><?php echo htmlspecialchars($thong_tin_de_thi['Tendethi']); ?></span></li>
                     <li class="mb-2 pb-2 border-bottom">Độ khó: <span class="fw-bold"><?php echo htmlspecialchars($thong_tin_de_thi['Dokho']) ?></span></li>
+                    <li class="mb-2 pb-2 border-bottom">Đã giao cho lớp: <span class="fw-bold">
+                        <?php echo $lop_duoc_giao??""; ?></span>
+                    </li>
                     <li class="mb-2 pb-2 border-bottom">Thời gian làm bài: <span class="fw-bold"><?php echo htmlspecialchars($thong_tin_de_thi['Thoigianlam']); ?> phút</span></li>
                     <li class="mb-2 pb-2 border-bottom">Thời gian mở: <span class="fw-bold"><?php echo $thong_tin_de_thi['Thoigianbatdau'] != null?date('d-m-Y H:i:s',strtotime($thong_tin_de_thi['Thoigianbatdau'])):"Không giới hạn"; ?></span></li>
                     <li class="mb-2 pb-2 border-bottom">Thời gian đóng: <span class="fw-bold"><?php echo $thong_tin_de_thi['Thoigianketthuc'] != null?date('d-m-Y H:i:s',strtotime($thong_tin_de_thi['Thoigianketthuc'])):"Không giới hạn"; ?></span></li>
