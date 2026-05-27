@@ -1,5 +1,6 @@
 {
     "require": {
-        "ezyang/htmlpurifier": "^4.19"
+        "ezyang/htmlpurifier": "^4.19",
+        "phpoffice/phpspreadsheet": "^5.7"
     }
 }
