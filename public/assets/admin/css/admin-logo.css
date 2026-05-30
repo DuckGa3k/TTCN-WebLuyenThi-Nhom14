@@ -1,0 +1,19 @@
+/* Styles for admin logo to match student/teacher logo */
+
+.top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* text-decoration: none; */ /* Không cần thiết cho div, nhưng có thể thêm nếu .top-brand trở thành link */
+}
+
+.top-brand .logo-icon i {
+    font-size: 30px; /* Kích thước icon giống với logo web */
+    color: #38bdf8; /* Màu icon giống với logo web */
+}
+
+.top-brand .brand-name {
+    font-size: 30px; /* Kích thước chữ giống với logo web */
+    font-weight: 700; /* Độ đậm chữ giống với logo web */
+    color: white !important; /* Màu chữ giống với logo web */
+}

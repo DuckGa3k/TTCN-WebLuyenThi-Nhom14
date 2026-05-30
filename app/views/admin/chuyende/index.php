@@ -6,11 +6,13 @@ $this->render('admin/chuyende/edit', $data);
 <!doctype html>
 <html lang="en">
     <head>  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $data['title'] ?? 'Quản lý Chuyên đề' ?></title>
+     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= $data['title'] ?? 'Quản lý chuyên đề' ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
      <link rel="stylesheet" href="<?= _WEB_ROOT ?>/public/assets/admin/css/admin_global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="<?= _WEB_ROOT ?>/public/assets/admin/css/admin-logo.css">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -20,7 +22,7 @@ $this->render('admin/chuyende/edit', $data);
         <a href="<?= _WEB_ROOT ?>/admin/trangchu" class="nav-item">🏠 Trang chủ</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Quản lý chuyên môn</div>
         <a href="<?= _WEB_ROOT ?>/admin/lophoc" class="nav-item">🏫 Lớp học</a>
-        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item">📋 Chuyên đề</a>
+        <a href="<?= _WEB_ROOT ?>/admin/chuyende" class="nav-item active">📋 Chuyên đề</a>
         <a href="<?= _WEB_ROOT ?>/admin/monhoc" class="nav-item">📚 Môn học</a>
         <div class="px-3 mt-3 mb-2 small text-uppercase text-muted" style="font-size: 10px;">Người dùng</div>
         <a href="<?= _WEB_ROOT ?>/admin/hocvien" class="nav-item">👥 Học viên</a>
@@ -56,6 +58,7 @@ $this->render('admin/chuyende/edit', $data);
                             <th class="ps-4">Mã chuyên đề</th>
                             <th>Tên chuyên đề</th>
                             <th>Thuộc môn học</th>
+                            <th>Trình độ học vấn</th>
                             <th class="text-end pe-4">Hành động</th>
                         </tr>
                     </thead>
@@ -66,6 +69,7 @@ $this->render('admin/chuyende/edit', $data);
                                     <td class="ps-4 text-muted">#<?= $chuyende['Machuyende'] ?></td>
                                     <td class="fw-bold"><?= htmlspecialchars($chuyende['Tenchuyende']) ?></td>
                                     <td><span class="badge bg-info text-dark"><?= htmlspecialchars($chuyende['Tenmonhoc']) ?></span></td>
+                                    <td><span class="badge bg-secondary text-white"><?= htmlspecialchars($chuyende['Tentrinhdo']) ?></span></td>
                                     <td class="text-end pe-4">
                                         <button class="btn btn-sm btn-light border edit-btn" 
                                             data-bs-toggle="modal" 

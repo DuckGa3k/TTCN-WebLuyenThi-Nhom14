@@ -21,6 +21,15 @@
                                 <?php endforeach; endif; ?>
                             </select>
                     </div>
+                    <div class="mb-3">
+                            <label class="form-label small fw-bold">Trình độ học vấn<span class="text-danger">*</span></label>
+                            <select class="form-select" id="editTrinhDo" name="Tentrinhdo" required>
+                                <option value="">-- Chọn trình độ --</option>
+                                <option value="10/12">10/12</option>
+                                <option value="11/12">11/12</option>
+                                <option value="12/12">12/12</option>
+                            </select>
+                        </div>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary px-4">Lưu thay đổi chuyên đề</button>

@@ -84,8 +84,8 @@
                 if (empty($postData['Ngaytao'])) {
                     $postData['Ngaytao'] = date('Y-m-d'); // Ngày đăng ký học mặc định
                 }
-                $postData['Matkhau'] = $postData['Matkhau'] ?? '123456'; // Mật khẩu mặc định
-                $postData['Matkhau'] = password_hash($postData['Matkhau'], PASSWORD_DEFAULT); // Hash mật khẩu
+               //mật khẩu mặc định là 123456, không đổi
+                $postData['Matkhau'] = password_hash('123456', PASSWORD_DEFAULT); // Hash mật khẩu mặc định để bảo mật
                 
                 $hocvienId = $this->HocVienModel->addNguoiDung($postData);
                 if ($hocvienId) {
@@ -249,6 +249,7 @@
                         }
                         $studentData['Matkhau'] = password_hash('123456', PASSWORD_DEFAULT); // Hash mật khẩu bảo mật
                         unset($studentData['Manguoidung']); // Xóa ID để hệ thống tự tăng khi thêm mới
+                        $studentData['Matkhau'] = !empty($studentData['Matkhau']) ? password_hash($studentData['Matkhau'], PASSWORD_DEFAULT) : $studentData['Matkhau'];
 
                         // Kiểm tra ràng buộc logic: Email trùng trong file hoặc DB
                         if ($this->HocVienModel->checkExistAccount($studentData['Email'])) {

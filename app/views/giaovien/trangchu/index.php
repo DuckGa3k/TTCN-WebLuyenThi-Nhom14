@@ -32,6 +32,7 @@
     return $string ? implode(', ', $string) : 'vừa xong';
   }  
 ?>
+
 <div class="container-fluid py-4" style="background-color: #f8f9fa; min-height: 100vh;">
     <div class="row mb-4">
         <div class="col-12">

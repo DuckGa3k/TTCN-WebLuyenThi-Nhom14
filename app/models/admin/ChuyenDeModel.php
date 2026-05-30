@@ -9,7 +9,10 @@
                     ORDER BY mh.Tenmonhoc ASC, cd.Tenchuyende ASC";
             return $this->db->query($sql, [], true)->fetchAll();
         }
-
+        public function getAllTrinhDo() {
+            $sql = "SELECT DISTINCT Tentrinhdo FROM $this->table ORDER BY FIELD(Tentrinhdo, '10/12', '11/12', '12/12')";
+            return $this->db->query($sql, [], true)->fetchAll();
+        }
         public function getChuyenDeById($id){
             $sql = "SELECT * FROM $this->table WHERE Machuyende = :id";
             $result = $this->db->query($sql, [':id' => $id], true)->fetch();

@@ -90,11 +90,7 @@ class Login extends Controller {
         }
         exit;
     }
-
-    /**
-     * Hỗ trợ hàm chuyển hướng dựa trên vai trò trong session
-     */
-    private function redirectByRole() {
+   private function redirectByRole() {
         if (isset($_SESSION['selected_role'])) {
             $role = $_SESSION['selected_role'];
 

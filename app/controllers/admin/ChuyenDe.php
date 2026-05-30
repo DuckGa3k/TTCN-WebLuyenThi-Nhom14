@@ -17,6 +17,8 @@
             $this->data['title'] = 'Quản lý chuyên đề';
             $this->data['listChuyenDe'] = $this->ChuyenDeModel->getAllChuyenDe();
             $this->data['listMonHoc'] = $this->MonHocModel->getAllMonHoc();
+            $this->data['listTrinhDo'] = $this->ChuyenDeModel->getAllTrinhDo(); // Lấy danh sách trình độ học vấn để hiển thị
+            $this->render('admin/chuyende/index', $this->data);
             $this->render('admin/chuyende/index', $this->data);
         }
         public function add(){

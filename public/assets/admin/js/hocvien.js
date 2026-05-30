@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(document).ready(function(){
     // Đổ dữ liệu vào Modal khi nhấn nút Sửa Học viên
     $('.edit-btn').on('click', function() {
         const btn = $(this);
@@ -16,4 +16,8 @@ $(document).ready(function() {
             if(id.trim()) $(`#edit_lop_${id.trim()}`).prop('checked', true);
         });
     });
+        //Ẩn thông báo sau 4 giây
+    setTimeout(() => {
+        $('.alert').fadeOut('slow');
+    }, 4000);
 });

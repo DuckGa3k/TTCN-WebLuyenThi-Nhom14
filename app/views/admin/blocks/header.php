@@ -7,10 +7,11 @@ if (!isset($initials)) {
     $initials = mb_strtoupper(mb_substr($display_name, 0, 2, 'UTF-8'), 'UTF-8');
 }
 ?>
+
 <header class="top-bar">
     <div class="top-brand">
-        <div class="logo-icon">🎓</div>
-        <span class="brand-name">PROEX ADMIN</span>
+        <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <span class="brand-name">ProEx</span>
     </div>
     <div class="top-right">
         <div class="admin-badge">
