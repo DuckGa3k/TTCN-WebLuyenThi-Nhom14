@@ -48,7 +48,8 @@
         }
         public function layLichSuLuyenDe($ma_lop, $ma_hoc_vien){
             $sql = "SELECT *, dt.Tendethi FROM lichsulamde lsld LEFT JOIN Dethi dt ON lsld.Madethi = dt.Madethi WHERE Mahocvien = :ma_hoc_vien 
-            AND lsld.Madethi IN (SELECT ctgd.Madethi FROM chitietgiaode ctgd LEFT JOIN dethi dt ON ctgd.Madethi = dt.Madethi WHERE Malop = :ma_lop AND dt.Trangthai = 'Đã phát hành')";
+            AND lsld.Madethi IN (SELECT ctgd.Madethi FROM chitietgiaode ctgd LEFT JOIN dethi dt ON ctgd.Madethi = dt.Madethi WHERE Malop = :ma_lop AND dt.Trangthai = 'Đã phát hành') 
+            ORDER BY Thoigiannop DESC";
             $this->data = $this->query($sql, [":ma_hoc_vien"=>$ma_hoc_vien, ":ma_lop"=>$ma_lop], true)->fetchAll();
             return $this->data;
         }

@@ -56,9 +56,6 @@
                     <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/chitietlop/" . htmlspecialchars($lop['Malop']); ?>" class="btn btn-link text-primary text-decoration-none p-0 me-2 me-sm-4 me-md-5">
                         <i class="fas fa-eye"></i> Xem chi tiết
                     </a>
-                    <a href="#" class="btn btn-link text-warning text-decoration-none p-0 me-2 me-sm-4 me-md-5">
-                        <i class="fas fa-download"></i> Tải về
-                    </a>
                     <a href="<?php echo _WEB_ROOT . "/giaovien/lophoc/thongkelop/" . htmlspecialchars($lop['Malop']); ?>" class="btn btn-link text-info text-decoration-none p-0">
                         <i class="fa-solid fa-chart-column"></i> Thống kê lớp
                     </a>

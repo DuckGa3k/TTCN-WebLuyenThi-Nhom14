@@ -156,7 +156,7 @@
             <div class="card border-0 shadow-sm" style="border-radius: 10px; border-top: 3px solid #dc3545 !important;">
                 <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
                     <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-history text-muted me-2"></i>Nộp bài gần đây</h5>
-                    <a href="#" class="text-decoration-none small text-primary">Xem log →</a>
+                    <a href="#" class="text-decoration-none small text-primary"></a>
                 </div>
                 <div class="card-body pt-0">
                     <div class="d-flex flex-column gap-3">

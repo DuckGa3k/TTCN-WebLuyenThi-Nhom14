@@ -18,4 +18,9 @@
             $this->data = $this->query($sql, [":madethi_cauhoi"=>$madethi_cauhoi], true)->fetchAll();
             return $this->data;
         }
+        public function xoaDeThiCauHoiLuaChon($madethi_cau_hoi){ //xóa toàn bộ lựa chọn đi cùng đề thi câu hỏi
+            $sql = "DELETE FROM {$this->table} WHERE Madethi_cauhoi = :madethi_cau_hoi";
+            $this->data = $this->query($sql, [":madethi_cau_hoi"=>$madethi_cau_hoi], false);
+            return $this->data;
+        }
     }
