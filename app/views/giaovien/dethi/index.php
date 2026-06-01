@@ -278,7 +278,7 @@
 </div>
 
 <!-- Modal xác nhận xóa đề thi  -->
-<div class="modal" id="deleteModal" tabindex="-1">
+<div class="modal fade" id="deleteModal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">

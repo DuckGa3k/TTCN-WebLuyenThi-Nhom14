@@ -418,7 +418,7 @@
 </div>
 
 <!-- Model thống kê đề thi -->
-<div class="modal" id="modalThongKeDeThi" tabindex="-1" style="z-index: 2000;">
+<div class="modal fade" id="modalThongKeDeThi" tabindex="-1" style="z-index: 2000;">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -444,7 +444,7 @@
 
 
 <!-- Modal xem chi tiết câu hỏi, tái sử dụng từ Danh sách câu hỏi -->
-<div class="modal" id="detailModal" tabindex="-1" style="z-index: 2000;">
+<div class="modal fade" id="detailModal" tabindex="-1" style="z-index: 2000;">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
@@ -465,7 +465,7 @@
 </div>
 
 <!-- Preview ảnh câu hỏi -->
-<div class="modal" id="preview-anh-cau-hoi-modal" tabindex="-1">
+<div class="modal fade" id="preview-anh-cau-hoi-modal" tabindex="-1">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -482,7 +482,7 @@
   </div>
 </div>
 <!-- Preview ảnh lời giải -->
-<div class="modal" id="preview-anh-loi-giai-modal" tabindex="-1">
+<div class="modal fade" id="preview-anh-loi-giai-modal" tabindex="-1">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -499,7 +499,7 @@
   </div>
 </div>
 <!-- Preview toàn bộ thông tin câu hỏi -->
-<div class="modal" id="preview-cau-hoi-modal" tabindex="-1">
+<div class="modal fade" id="preview-cau-hoi-modal" tabindex="-1">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
