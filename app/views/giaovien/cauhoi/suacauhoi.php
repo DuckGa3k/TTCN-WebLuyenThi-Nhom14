@@ -220,7 +220,7 @@
 </div>
 
 <!-- Preview ảnh câu hỏi -->
-<div class="modal" id="preview-anh-cau-hoi-modal" tabindex="-1">
+<div class="modal fade" id="preview-anh-cau-hoi-modal" tabindex="-1">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -243,7 +243,7 @@
   </div>
 </div>
 <!-- Preview ảnh lời giải -->
-<div class="modal" id="preview-anh-loi-giai-modal" tabindex="-1">
+<div class="modal fade" id="preview-anh-loi-giai-modal" tabindex="-1">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
@@ -267,7 +267,7 @@
   </div>
 </div>
 <!-- Preview toàn bộ thông tin câu hỏi -->
-<div class="modal" id="preview-cau-hoi-modal" tabindex="-1">
+<div class="modal fade" id="preview-cau-hoi-modal" tabindex="-1">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">

@@ -307,7 +307,7 @@
 </div>
 
 <!-- Modal xem chi tiết câu hỏi -->
-<div class="modal" id="detailModal" tabindex="-1">
+<div class="modal fade" id="detailModal" tabindex="-1">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
@@ -328,7 +328,7 @@
 </div>
 
 <!-- Modal xác nhận xóa câu hỏi  -->
-<div class="modal" id="deleteModal" tabindex="-1">
+<div class="modal fade" id="deleteModal" tabindex="-1">
   <div class="modal-dialog modal-md">
     <div class="modal-content">
       <div class="modal-header">
