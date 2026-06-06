@@ -79,4 +79,5 @@ class HoSoCaNhanModel extends Model
 
         return $this->data;
     }
+    
 }

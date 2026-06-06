@@ -137,6 +137,8 @@ class KetQuaController extends Controller
 
             'lichSu' => $lichSu,
 
+            'diemTB' => $diemTB,
+
             // QUAN TRỌNG
             'chiTietTraLoi' => $chiTietTraLoi
         ];

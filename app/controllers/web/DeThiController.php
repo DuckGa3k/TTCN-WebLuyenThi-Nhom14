@@ -108,4 +108,5 @@ class DeThiController extends Controller
         $this->data
     );
 }
+
 }

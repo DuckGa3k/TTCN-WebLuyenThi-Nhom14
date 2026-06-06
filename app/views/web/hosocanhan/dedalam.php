@@ -27,87 +27,85 @@
 
             <tbody>
 
-                <?php if(!empty($dsDeDaLam)): ?>
+                <?php if (!empty($dsDeDaLam)): ?>
 
-                    <?php foreach($dsDeDaLam as $de): ?>
+                    <?php foreach ($dsDeDaLam as $de): ?>
 
-                    <tr>
+                        <tr>
 
-                        <td class="fw-semibold">
-                            <?= $de['Tendethi'] ?>
-                        </td>
+                            <td class="fw-semibold">
+                                <?= $de['Tendethi'] ?>
+                            </td>
 
-                        <td>
-                            <?= $de['Tenmonhoc'] ?>
-                        </td>
+                            <td>
+                                <?= $de['Tenmonhoc'] ?>
+                            </td>
 
-                        <td>
+                            <td>
 
-                            <?php
+                                <?php
                                 $diem = floatval($de['Tongdiem']);
 
-                                if($diem >= 8){
+                                if ($diem >= 8) {
                                     $class = "score-excellent";
-                                }
-                                elseif($diem >= 5){
+                                } elseif ($diem >= 5) {
                                     $class = "score-good";
-                                }
-                                else{
+                                } else {
                                     $class = "score-bad";
                                 }
-                            ?>
+                                ?>
 
-                            <span class="score-badge <?= $class ?>">
-                                <?= number_format($diem, 2) ?>
-                            </span>
+                                <span class="score-badge <?= $class ?>">
+                                    <?= number_format($diem, 2) ?>
+                                </span>
 
-                        </td>
+                            </td>
 
-                        <td>
-                            <?= date(
-                                "d/m/Y H:i",
-                                strtotime($de['Thoigiannop'])
-                            ) ?>
-                        </td>
+                            <td>
+                                <?= date(
+                                    "d/m/Y H:i",
+                                    strtotime($de['Thoigiannop'])
+                                ) ?>
+                            </td>
 
-                        <td class="text-center">
+                            <td class="text-center">
 
-    <?php
+                                <?php
 
-        $thoigianNop = strtotime($de['Thoigiannop']);
+                                $thoigianNop = strtotime($de['Thoigiannop']);
 
-        $duocXem =
-            (time() - $thoigianNop) >= 86400;
+                                $duocXem =
+                                    (time() - $thoigianNop) >= 86400;
 
-    ?>
+                                ?>
 
-    <?php if($duocXem): ?>
+                                <?php if ($duocXem): ?>
 
-        <a href="<?= _WEB_ROOT ?>/KetQuaController/index/<?= $de['Malichsulamde'] ?>"
-           class="btn-detail-result">
+                                    <a href="<?= _WEB_ROOT ?>/KetQuaController/index/<?= $de['Malichsulamde'] ?>"
+                                        class="btn-detail-result">
 
-            <i class="fa-solid fa-eye"></i>
-            Xem chi tiết
+                                        <i class="fa-solid fa-eye"></i>
+                                        Xem chi tiết
 
-        </a>
+                                    </a>
 
-    <?php else: ?>
+                                <?php else: ?>
 
-        <button
-            type="button"
-            class="btn-detail-result btn-disabled"
-            onclick="thongBaoKhoaChiTiet()">
+                                    <button
+                                        type="button"
+                                        class="btn-detail-result btn-disabled"
+                                        onclick="thongBaoKhoaChiTiet()">
 
-            <i class="fa-solid fa-lock"></i>
-            Chưa mở
+                                        <i class="fa-solid fa-lock"></i>
+                                        Chưa mở
 
-        </button>
+                                    </button>
 
-    <?php endif; ?>
+                                <?php endif; ?>
 
-</td>
+                            </td>
 
-                    </tr>
+                        </tr>
 
                     <?php endforeach; ?>
 
@@ -133,16 +131,3 @@
     </div>
 
 </div>
-
-
-<script>
-
-function thongBaoKhoaChiTiet(){
-
-    alert(
-        "Bạn chỉ có thể xem chi tiết sau 24 giờ kể từ lúc nộp bài."
-    );
-
-}
-
-</script>

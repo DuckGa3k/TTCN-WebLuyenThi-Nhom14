@@ -178,38 +178,47 @@
 
 
 
-                        <!-- META -->
+                       <!-- META -->
 
-                        <div class="exam-meta">
+<div class="exam-meta">
 
-                            <span>
-                                <i class="fas fa-user"></i>
+    <span>
+        <i class="fas fa-user"></i>
 
-                                GV: <?= $de['Hoten'] ?>
-                            </span>
+        GV: <?= $de['Hoten'] ?>
+    </span>
 
-                            <span>
-                                <i class="fas fa-clock"></i>
+    <span>
+        <i class="fas fa-clock"></i>
 
-                                <?= $de['Thoigianlam'] ?? 0 ?> phút
-                            </span>
+        <?= $de['Thoigianlam'] ?? 0 ?> phút
+    </span>
 
-                            <span>
-                                <i class="fas fa-calendar"></i>
+    <span>
+        <i class="fas fa-calendar"></i>
 
-                                <?= date(
-                                    'd/m/Y',
-                                    strtotime($de['Ngaytao'])
-                                ) ?>
-                            </span>
+        <?= date(
+            'd/m/Y',
+            strtotime($de['Ngaytao'])
+        ) ?>
+    </span>
 
-                            <span>
-                                <i class="fas fa-users"></i>
+    <span>
+        <i class="fas fa-users"></i>
 
-                                <?= $de['LuotLam'] ?> lượt làm
-                            </span>
+        <?= $de['LuotLam'] ?> lượt làm
+    </span>
 
-                        </div>
+    <span>
+        <i class="fas fa-star"></i>
+
+        <?= $de['DiemTrungBinh'] !== null
+            ? $de['DiemTrungBinh'] . '/10'
+            : 'Chưa có điểm'
+        ?>
+    </span>
+
+</div>
 
                     </div>
 
@@ -256,3 +265,4 @@
     </div>
 
 </section>
+

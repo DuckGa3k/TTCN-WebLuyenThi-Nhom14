@@ -107,4 +107,5 @@ class KetQuaModel extends Model
             true
         )->fetchAll();
     }
+    
 }

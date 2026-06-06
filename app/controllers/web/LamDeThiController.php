@@ -533,6 +533,8 @@ class LamDeThiController extends Controller
         // SUB CONTENT
         // =====================================================
 
+
+        $diemTB = $this -> lamDeThiModel-> layTrungBinhKetQuaLamDeCaoNhatCuaHocVien($madethi);
         $this->data['sub_content'] = [
 
             'tongDiem' => $tongdiem,
@@ -541,7 +543,9 @@ class LamDeThiController extends Controller
 
             'soCauDung' => $soCauDung,
 
-            'tongSoCau' => $tongSoCau
+            'tongSoCau' => $tongSoCau,
+
+            'diemTB' => $diemTB
         ];
 
 

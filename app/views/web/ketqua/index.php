@@ -41,97 +41,97 @@
                     <?php endif; ?>
 
                     <div class="answer-list mt-3">
-<?php if ($cauHoi['Dangcauhoi'] == 'Trắc nghiệm'): ?>
+                        <?php if ($cauHoi['Dangcauhoi'] == 'Trắc nghiệm'): ?>
 
-    <?php foreach ($cauHoi['luachon'] as $luaChon): ?>
+                            <?php foreach ($cauHoi['luachon'] as $luaChon): ?>
 
-        <?php
+                                <?php
 
-        $idLuaChon =
-            $luaChon['Madethi_cauhoi_luachon'];
+                                $idLuaChon =
+                                    $luaChon['Madethi_cauhoi_luachon'];
 
-        $isDung =
-            (int)$luaChon['Ladapandung'] === 1;
+                                $isDung =
+                                    (int)$luaChon['Ladapandung'] === 1;
 
-        $isChon = false;
+                                $isChon = false;
 
-        $traLoiDung = null;
+                                $traLoiDung = null;
 
-        if (isset($chiTietTraLoi[$idLuaChon])) {
+                                if (isset($chiTietTraLoi[$idLuaChon])) {
 
-            $isChon = true;
+                                    $isChon = true;
 
-            $traLoiDung =
-                (int)$chiTietTraLoi[$idLuaChon]['Cotraloidung'];
-        }
+                                    $traLoiDung =
+                                        (int)$chiTietTraLoi[$idLuaChon]['Cotraloidung'];
+                                }
 
-        $class = '';
+                                $class = '';
 
-        $icon = '';
+                                $icon = '';
 
 
 
-        /*
+                                /*
         =========================
         USER CHỌN SAI
         =========================
         */
 
-        if ($isChon && $traLoiDung === 0) {
+                                if ($isChon && $traLoiDung === 0) {
 
-            $class = 'wrong';
+                                    $class = 'wrong';
 
-            $icon = 'times';
-        }
+                                    $icon = 'times';
+                                }
 
 
 
-        /*
+                                /*
         =========================
         ĐÁP ÁN ĐÚNG
         =========================
         */
 
-        if ($isDung) {
+                                if ($isDung) {
 
-            $class = 'correct';
+                                    $class = 'correct';
 
-            $icon = 'check';
-        }
+                                    $icon = 'check';
+                                }
 
-        ?>
+                                ?>
 
 
 
-        <div class="result-answer-item <?php echo $class; ?>">
+                                <div class="result-answer-item <?php echo $class; ?>">
 
-            <div class="result-radio">
+                                    <div class="result-radio">
 
-                <?php if ($icon == 'check'): ?>
+                                        <?php if ($icon == 'check'): ?>
 
-                    <i class="fas fa-check"></i>
+                                            <i class="fas fa-check"></i>
 
-                <?php endif; ?>
+                                        <?php endif; ?>
 
-                <?php if ($icon == 'times'): ?>
+                                        <?php if ($icon == 'times'): ?>
 
-                    <i class="fas fa-times"></i>
+                                            <i class="fas fa-times"></i>
 
-                <?php endif; ?>
+                                        <?php endif; ?>
 
-            </div>
+                                    </div>
 
-            <div class="result-answer-text">
+                                    <div class="result-answer-text">
 
-                <?php echo $luaChon['Noidung']; ?>
+                                        <?php echo $luaChon['Noidung']; ?>
 
-            </div>
+                                    </div>
 
-        </div>
+                                </div>
 
-    <?php endforeach; ?>
+                            <?php endforeach; ?>
 
-<?php endif; ?>
+                        <?php endif; ?>
 
 
                         <?php if ($cauHoi['Dangcauhoi'] == 'Nhận định'): ?>

@@ -24,65 +24,70 @@
 
             </div>
 
-            <!-- SCORE -->
+           <div class="score-wrapper">
 
-            <div class="score-wrapper">
 
-                <div class="score-circle">
+<div class="score-circle main-score">
 
-                    <span class="score-number">
+    <div class="score-title">
+        Điểm của bạn
+    </div>
 
-                        <?php echo $tongDiem; ?>
+    <span class="score-number">
+        <?= $tongDiem ?>
+    </span>
 
-                    </span>
+    <span class="score-text">
+        / 10 điểm
+    </span>
 
-                    <span class="score-text">
-                        / 10 điểm
-                    </span>
+</div>
 
-                </div>
 
-            </div>
+</div>
 
-            <!-- STATS -->
+<div class="result-stats">
 
-            <div class="result-stats">
 
-                <div class="stat-item">
+<div class="stat-item">
 
-                    <span class="stat-label">
-                        Số câu đúng
-                    </span>
+    <span class="stat-label">
+        Số câu đúng
+    </span>
 
-                    <span class="stat-value">
+    <span class="stat-value">
+        <?= $soCauDung ?>/<?= $tongSoCau ?>
+    </span>
 
-                        <?php echo $soCauDung; ?>
-                        /
-                        <?php echo $tongSoCau; ?>
+</div>
 
-                    </span>
+<div class="stat-item">
 
-                </div>
+    <span class="stat-label">
+        Tỷ lệ đúng
+    </span>
 
-                <div class="stat-item">
+    <span class="stat-value">
+        <?= round(($soCauDung / $tongSoCau) * 100) ?>%
+    </span>
 
-                    <span class="stat-label">
-                        Tỷ lệ đúng
-                    </span>
+</div>
 
-                    <span class="stat-value">
+<div class="stat-item">
 
-                        <?php
-                        echo round(
-                            ($soCauDung / $tongSoCau) * 100
-                        );
-                        ?>%
+    <span class="stat-label">
+        Điểm trung bình đề thi
+    </span>
 
-                    </span>
+    <span class="stat-value">
+        <?= $diemTB ?>/10
+    </span>
 
-                </div>
+</div>
 
-            </div>
+
+</div>
+
 
             <!-- BUTTONS -->
 

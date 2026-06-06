@@ -116,27 +116,27 @@ DASHBOARD
 
             <!-- BAR CHART -->
 
-<div class="chart-card">
+            <div class="chart-card">
 
-    <h3>
-        Điểm trung bình theo môn
-    </h3>
+                <h3>
+                    Điểm trung bình theo môn
+                </h3>
 
-    <canvas id="barChart"></canvas>
+                <canvas id="barChart"></canvas>
 
-</div>
+            </div>
 
-<!-- DOUGHNUT -->
+            <!-- DOUGHNUT -->
 
-<div class="chart-card">
+            <div class="chart-card">
 
-    <h3>
-        Tỉ lệ đúng / sai
-    </h3>
+                <h3>
+                    Tỉ lệ đúng / sai
+                </h3>
 
-    <canvas id="doughnutChart"></canvas>
+                <canvas id="doughnutChart"></canvas>
 
-</div>
+            </div>
 
         </div>
 
@@ -144,300 +144,344 @@ DASHBOARD
 
 </section>
 
-<!-- =========================
-CHART JS
-========================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-/* =========================
+    /* =========================
 DATA
 ========================= */
 
-const lineLabels = [
+    const lineLabels = [
 
-    <?php foreach($lanThiGanNhat as $item): ?>
+        <?php foreach ($lanThiGanNhat as $item): ?>
 
-        "<?= $item['NgayThi'] ?>",
+            "<?= $item['NgayThi'] ?>",
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
-];
+    ];
 
-const lineData = [
+    const lineData = [
 
-    <?php foreach($lanThiGanNhat as $item): ?>
+        <?php foreach ($lanThiGanNhat as $item): ?>
 
-        <?= $item['Tongdiem'] ?>,
+            <?= $item['Tongdiem'] ?>,
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
-];
+    ];
 
-const radarLabels = [
+    const radarLabels = [
 
-    <?php foreach($thongKeTheoMonHoc as $item): ?>
+        <?php foreach ($thongKeTheoMonHoc as $item): ?>
 
-        "<?= $item['Tenmonhoc'] ?>",
+            "<?= $item['Tenmonhoc'] ?>",
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
-];
+    ];
 
-const radarData = [
+    const radarData = [
 
-    <?php foreach($thongKeTheoMonHoc as $item): ?>
+        <?php foreach ($thongKeTheoMonHoc as $item): ?>
 
-        <?= $item['DiemTB'] ?>,
+            <?= $item['DiemTB'] ?>,
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
-];
+    ];
 
-const dungSaiData = {
+    const dungSaiData = {
 
-    dung: <?= $tongCauDung ?? 0 ?>,
+        dung: <?= $tongCauDung ?? 0 ?>,
 
-    sai: <?= $tongCauSai ?? 0 ?>
+        sai: <?= $tongCauSai ?? 0 ?>
 
-};
-/* =========================
-LINE CHART
-========================= */
+    };
+    /* =========================
+    LINE CHART
+    ========================= */
 
-new Chart(
-    document.getElementById('lineChart'),
-    {
+    new Chart(
+        document.getElementById('lineChart'), {
 
-        type: 'line',
+            type: 'line',
 
-        data: {
+            data: {
 
-            labels: lineLabels,
+                labels: lineLabels,
 
-            datasets: [{
+                datasets: [{
 
-                label: 'Điểm số',
+                    label: 'Điểm số',
 
-                data: lineData,
+                    data: lineData,
 
-                borderColor: '#38bdf8',
+                    borderColor: '#38bdf8',
 
-                backgroundColor:
-                    'rgba(56,189,248,0.2)',
+                    backgroundColor: 'rgba(56,189,248,0.2)',
 
-                pointBackgroundColor:
-                    '#38bdf8',
+                    pointBackgroundColor: '#38bdf8',
 
-                pointRadius: 5,
+                    pointRadius: 5,
 
-                borderWidth: 3,
+                    borderWidth: 3,
 
-                tension: 0.4,
+                    tension: 0.4,
 
-                fill: true
+                    fill: true
 
-            }]
-        },
-
-        options: {
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            plugins: {
-
-                legend: {
-
-                    labels: {
-
-                        color: '#fff'
-                    }
-                }
+                }]
             },
 
-            scales: {
+            options: {
 
-                x: {
+                responsive: true,
 
-                    ticks: {
+                maintainAspectRatio: false,
 
-                        color: '#cbd5e1'
-                    },
+                plugins: {
 
-                    grid: {
+                    legend: {
 
-                        color:
-                        'rgba(255,255,255,0.05)'
+                        labels: {
+
+                            color: '#fff'
+                        }
                     }
                 },
 
-                y: {
+                scales: {
 
-                    beginAtZero: true,
+                    x: {
 
-                    max: 10,
+                        ticks: {
 
-                    ticks: {
+                            color: '#cbd5e1'
+                        },
 
-                        color: '#cbd5e1'
+                        grid: {
+
+                            color: 'rgba(255,255,255,0.05)'
+                        }
                     },
 
-                    grid: {
+                    y: {
 
-                        color:
-                        'rgba(255,255,255,0.05)'
+                        beginAtZero: true,
+
+                        max: 10,
+
+                        ticks: {
+
+                            color: '#cbd5e1'
+                        },
+
+                        grid: {
+
+                            color: 'rgba(255,255,255,0.05)'
+                        }
                     }
                 }
             }
         }
-    }
-);
+    );
 
-/* =========================
-BAR CHART
-========================= */
+    /* =========================
+    BAR CHART
+    ========================= */
 
-new Chart(
-    document.getElementById('barChart'),
-    {
+    new Chart(
+        document.getElementById('barChart'), {
 
-        type: 'bar',
+            type: 'bar',
 
-        data: {
+            data: {
 
-            labels: radarLabels,
+                labels: radarLabels,
 
-            datasets: [{
+                datasets: [{
 
-                label: 'Điểm trung bình',
+                    label: 'Điểm trung bình',
 
-                data: radarData,
+                    data: radarData,
 
-                backgroundColor: [
+                    backgroundColor: [
 
-                    '#38bdf8',
-                    '#22c55e',
-                    '#f59e0b',
-                    '#ef4444',
-                    '#8b5cf6'
-                ],
+                        '#38bdf8',
+                        '#22c55e',
+                        '#f59e0b',
+                        '#ef4444',
+                        '#8b5cf6'
+                    ],
 
-                borderRadius: 12
-            }]
-        },
-
-        options: {
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            plugins: {
-
-                legend: {
-
-                    labels: {
-
-                        color: '#fff'
-                    }
-                }
+                    borderRadius: 12
+                }]
             },
 
-            scales: {
+            options: {
 
-                x: {
+                responsive: true,
 
-                    ticks: {
+                maintainAspectRatio: false,
 
-                        color: '#fff'
-                    },
+                plugins: {
 
-                    grid: {
+                    legend: {
 
-                        color:
-                        'rgba(255,255,255,0.05)'
+                        labels: {
+
+                            color: '#fff'
+                        }
                     }
                 },
 
-                y: {
+                scales: {
 
-                    beginAtZero: true,
+                    x: {
 
-                    max: 10,
+                        ticks: {
 
-                    ticks: {
+                            color: '#fff'
+                        },
 
-                        color: '#fff'
+                        grid: {
+
+                            color: 'rgba(255,255,255,0.05)'
+                        }
                     },
 
-                    grid: {
+                    y: {
 
-                        color:
-                        'rgba(255,255,255,0.05)'
+                        beginAtZero: true,
+
+                        max: 10,
+
+                        ticks: {
+
+                            color: '#fff'
+                        },
+
+                        grid: {
+
+                            color: 'rgba(255,255,255,0.05)'
+                        }
                     }
                 }
             }
         }
-    }
-);
+    );
 
-/* =========================
-DOUGHNUT CHART
-========================= */
+    /* =========================
+    DOUGHNUT CHART
+    ========================= */
 
-new Chart(
-    document.getElementById('doughnutChart'),
-    {
+    new Chart(
+        document.getElementById('doughnutChart'), {
 
-        type: 'doughnut',
+            type: 'doughnut',
 
-        data: {
+            data: {
 
-            labels: [
+                labels: [
 
-                'Đúng',
-                'Sai'
-            ],
-
-            datasets: [{
-
-                data: [
-
-                    dungSaiData.dung,
-                    dungSaiData.sai
+                    'Đúng',
+                    'Sai'
                 ],
 
-                backgroundColor: [
+                datasets: [{
 
-                    '#22c55e',
-                    '#ef4444'
-                ],
+                    data: [
 
-                borderWidth: 0
-            }]
-        },
+                        dungSaiData.dung,
+                        dungSaiData.sai
+                    ],
 
-        options: {
+                    backgroundColor: [
 
-            responsive: true,
+                        '#22c55e',
+                        '#ef4444'
+                    ],
 
-            maintainAspectRatio: false,
+                    borderWidth: 0
+                }]
+            },
 
-            plugins: {
+            options: {
 
-                legend: {
+                responsive: true,
 
-                    labels: {
+                maintainAspectRatio: false,
 
-                        color: '#fff'
+                plugins: {
+
+                    legend: {
+
+                        labels: {
+
+                            color: '#fff'
+                        }
                     }
                 }
             }
         }
-    }
-);
-
+    );
 </script>

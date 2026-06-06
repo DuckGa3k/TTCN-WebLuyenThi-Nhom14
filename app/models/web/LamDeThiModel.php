@@ -161,4 +161,10 @@ public function layDapAnDien($madethicauhoi)
 
        return $this->query($sql, [$madethicauhoi], true)->fetch();
 }
+public function layTrungBinhKetQuaLamDeCaoNhatCuaHocVien($ma_de_thi){
+        // lấy ra trung bình điểm cao nhất của các học viên làm đề đó 
+        $sql = "SELECT ROUND(AVG(Tongdiem),2) as diemtrungbinh FROM lichsulamde ls1 WHERE Madethi = :ma_de_thi_1 
+        AND Tongdiem = (SELECT MAX(Tongdiem) FROM lichsulamde ls2 WHERE Mahocvien = ls1.Mahocvien AND Madethi = :ma_de_thi_2);";
+        return $this->query($sql, [":ma_de_thi_1"=>$ma_de_thi, ":ma_de_thi_2"=>$ma_de_thi], true)->fetch()['diemtrungbinh'];
+    }
 }
